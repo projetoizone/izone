@@ -1,6 +1,8 @@
 "use strict";
 import { TextNormalizer } from "./spelling/utils/TextNormalizer.js";
 import { EventEmitter } from "./spelling/utils/EventEmitter.js";
+import { BrailleCell } from "./spelling/braille/BrailleCell.js";
+import { Challenge } from "./spelling/challenge/Challenge.js";
 /* =============================================================================
  * Jogo de soletração com Braille — versão TAPOO
  *
@@ -19,46 +21,12 @@ import { EventEmitter } from "./spelling/utils/EventEmitter.js";
  * (apps/spelling/dicionario_aberto.py).
  * ========================================================================== */
 
-
-/* ----------------------------------------------------------------------------
- * Utilitários
- * -------------------------------------------------------------------------- */
-
-
-
 /* ----------------------------------------------------------------------------
  * Braille
  * -------------------------------------------------------------------------- */
 
-// Uma celula Braille: 6 pontos numerados 1-3 (coluna esquerda) e 4-6 (direita).
-class BrailleCell {
-   #dots;
 
-   constructor(dots = []) {
-      for (const dot of dots) {
-         if (!Number.isInteger(dot) || dot < 1 || dot > 6) {
-            throw new RangeError(`Ponto Braille inválido: ${dot}`);
-         }
-      }
-      this.#dots = new Set(dots);
-   }
-
-   get dots() {
-     return [...this.#dots].sort((a, b) => a - b);
-   }
-
-   has(dot) {
-     return this.#dots.has(dot);
-   }
-
-   // Caractere Unicode da celula (bloco Braille Patterns, U+2800–U+283F).
-   toUnicode() {
-     const mask = this.dots.reduce((m, dot) => m | (1 << (dot - 1)), 0);
-     return String.fromCodePoint(0x2800 + mask);
-   }
-}
-
-// Tabela de pontos por letra. Cria as celas e diz o que é suportado.
+// Tabela de pontos por letra. Cria as celulas e diz o que é suportado.
 class BrailleAlphabet {
    static #DOTS = Object.freeze({
       a: [1],
@@ -166,26 +134,7 @@ class BrailleRenderer {
  * Desafios
  * -------------------------------------------------------------------------- */
 
-// Classe abstrata: um desafio guarda os dados da palavra e sabe conferir a resposta.
-// Novos modos (ler Braille, escrever Braille) viram novas subclasses.
-class Challenge {
-  #data;
 
-   constructor(data) {
-      if (new.target === Challenge) {
-        throw new TypeError("Challenge é abstrata: use uma subclasse.");
-      }
-      this.#data = Object.freeze({ ...data });
-   }
-
-   get word() { return this.#data.word; }
-   get definition() { return this.#data.definition; }
-   get example() { return this.#data.example; }
-
-   check(answer) {
-      throw new Error("check() deve ser implementado pela subclasse.");
-   }
-}
 
 // Ouve a palavra e digita.
 class SpellingChallenge extends Challenge {
