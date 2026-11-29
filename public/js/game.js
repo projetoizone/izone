@@ -1,5 +1,6 @@
 "use strict";
-
+import { TextNormalizer } from "./spelling/utils/TextNormalizer.js";
+import { EventEmitter } from "./spelling/utils/EventEmitter.js";
 /* =============================================================================
  * Jogo de soletração com Braille — versão TAPOO
  *
@@ -23,34 +24,13 @@
  * Utilitários
  * -------------------------------------------------------------------------- */
 
-class TextNormalizer {
-  // NFC une letra + acento combinante; depois, minúsculas pt-BR.
-   static normalize(text) {
-      return text.normalize("NFC").toLocaleLowerCase("pt-BR");
-   }
-}
-
-// Observer: quem quiser saber o que acontece no jogo se inscreve com on().
-class EventEmitter {
-   #listeners = new Map();
-
-   on(event, listener) {
-      if (!this.#listeners.has(event)) this.#listeners.set(event, new Set());
-      this.#listeners.get(event).add(listener);
-      return () => this.#listeners.get(event).delete(listener); // cancela a inscrição
-   }
-
-   emit(event, payload) {
-      for (const listener of this.#listeners.get(event) ?? []) listener(payload);
-   }
-}
 
 
 /* ----------------------------------------------------------------------------
  * Braille
  * -------------------------------------------------------------------------- */
 
-// Uma cela Braille: 6 pontos numerados 1-3 (coluna esquerda) e 4-6 (direita).
+// Uma celula Braille: 6 pontos numerados 1-3 (coluna esquerda) e 4-6 (direita).
 class BrailleCell {
    #dots;
 
@@ -71,7 +51,7 @@ class BrailleCell {
      return this.#dots.has(dot);
    }
 
-   // Caractere Unicode da cela (bloco Braille Patterns, U+2800–U+283F).
+   // Caractere Unicode da celula (bloco Braille Patterns, U+2800–U+283F).
    toUnicode() {
      const mask = this.dots.reduce((m, dot) => m | (1 << (dot - 1)), 0);
      return String.fromCodePoint(0x2800 + mask);
@@ -120,7 +100,7 @@ class BrailleAlphabet {
    }
 }
 
-// Desenha celas Braille no DOM.
+// Desenha celula Braille no DOM.
 class BrailleRenderer {
   #container;
   #alphabet;
