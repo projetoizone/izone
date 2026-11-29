@@ -3,6 +3,10 @@ import { TextNormalizer } from "./spelling/utils/TextNormalizer.js";
 import { EventEmitter } from "./spelling/utils/EventEmitter.js";
 import { BrailleCell } from "./spelling/braille/BrailleCell.js";
 import { Challenge } from "./spelling/challenge/Challenge.js";
+import { ScoringStrategy } from "./spelling/scoring/ScoringStrategy.js";
+import { SpeechService } from "./spelling/speech/SpeechService.js";
+import { BrailleRenderer } from "./spelling/braille/BrailleRenderer.js";
+import { GameController } from "./spelling/ui/GameController.js";
 /* =============================================================================
  * Jogo de soletração com Braille — versão TAPOO
  *
@@ -68,66 +72,7 @@ class BrailleAlphabet {
    }
 }
 
-// Desenha celula Braille no DOM.
-class BrailleRenderer {
-  #container;
-  #alphabet;
 
-   constructor(container, alphabet) {
-      this.#container = container;
-      this.#alphabet = alphabet;
-   }
-
-   render(text) {
-      this.#container.replaceChildren();
-
-      for (const character of text.toLowerCase()) {
-         if (character === " ") {
-           this.#container.appendChild(this.#spaceElement());
-           continue;
-         }
-
-         const cell = this.#alphabet.cellFor(character);
-         this.#container.appendChild(
-            cell
-              ? this.#cellElement(character, cell)
-              // Não inventamos uma representação para caracteres ainda não suportados.
-              : this.#unsupportedElement(character)
-         );
-      }
-   }
-
-   #cellElement(character, cell) {
-     const element = document.createElement("div");
-     element.className = "braille-cell";
-     element.setAttribute("role", "img");
-     element.setAttribute("aria-label", `${character}: pontos ${cell.dots.join(", ")}`);
-
-      for (let dot = 1; dot <= 6; dot++) {
-         const point = document.createElement("span");
-         point.className = "braille-dot";
-         point.classList.toggle("active", cell.has(dot));
-         point.setAttribute("aria-hidden", "true");
-         element.appendChild(point);
-      }
-      return element;
-   }
-
-   #spaceElement() {
-      const space = document.createElement("span");
-      space.className = "word-space";
-      space.setAttribute("aria-hidden", "true");
-      return space;
-   }
-
-   #unsupportedElement(character) {
-      const element = document.createElement("span");
-      element.textContent = character;
-      element.setAttribute("role", "img");
-      element.setAttribute("aria-label", `${character}: representação Braille indisponível`);
-      return element;
-   }
-}
 
 
 /* ----------------------------------------------------------------------------
@@ -178,11 +123,7 @@ class ChallengeService {
  * Pontuação (Strategy)
  * -------------------------------------------------------------------------- */
 
-class ScoringStrategy {
-   pointsFor() {
-      throw new Error("pointsFor() deve ser implementado pela subclasse.");
-   }
-}
+
 
 // Cada acerto vale sempre o mesmo número de pontos (10, como no original).
 class FixedScoring extends ScoringStrategy {
@@ -203,65 +144,7 @@ class FixedScoring extends ScoringStrategy {
  * Voz
  * -------------------------------------------------------------------------- */
 
-// Usa a voz da barra de acessibilidade (accessibility.js): mesma velocidade e
-// idioma da leitura do site, sem cortar o "Ouvir página".
-class SpeechService {
-   static NO_SPEECH =
-     "A leitura em voz alta não é suportada neste navegador, então não é possível ouvir a palavra.";
 
-   #onStatus;
-   #onError;
-   #currentUtterance = null;
-
-   // onStatus(texto): aviso visual de que a palavra está tocando
-   // onError(texto): mensagem a mostrar para a pessoa
-   constructor({ onStatus, onError }) {
-     this.#onStatus = onStatus;
-     this.#onError = onError;
-   }
-
-   get supported() {
-     return "speechSynthesis" in window;
-   }
-
-   // fala o texto; devolve a fala, ou null quando o navegador não tem voz
-   say(text) {
-     return window.izone?.speak?.(text) || null;
-   }
-
-   // Fala a palavra da rodada mostrando na tela que ela está tocando: quem está
-   // com o som baixo ou desligado vê que o clique funcionou. O aviso é só visual
-   // (aria-hidden), para o leitor de tela não falar por cima da palavra; os erros
-   // vão para o feedback, que é lido.
-   speakWord(word) {
-      const utterance = this.say(word);
-      if (!utterance) {
-        this.#onError(SpeechService.NO_SPEECH);
-        return false;
-      }
-     
-      // só apaga o aviso se nenhuma fala mais nova o tiver mostrado de novo
-      this.#currentUtterance = utterance;
-      this.#onStatus("Tocando a palavra…");
-      const done = () => {
-        if (this.#currentUtterance === utterance) this.#onStatus("");
-      };
-     
-      utterance.addEventListener("end", done);
-      utterance.addEventListener("error", event => {
-        done();
-        // "interrupted" e "canceled": outra fala tomou o lugar desta, não é um erro
-        if (event.error === "interrupted" || event.error === "canceled") return;
-        // o Chrome não deixa falar antes de a pessoa interagir com a página
-        this.#onError(
-          event.error === "not-allowed"
-            ? "Selecione “Ouvir palavra novamente” para ouvir a palavra."
-            : "Não foi possível tocar a palavra. Verifique o volume e tente de novo."
-        );
-      });
-      return true;
-   }
-}
 
 
 /* ----------------------------------------------------------------------------
@@ -422,111 +305,7 @@ class GameView {
    }
 }
 
-// Liga eventos do DOM -> modelo e eventos do modelo -> tela.
-class GameController {
-   #game;
-   #view;
-   #speech;
-
-   constructor({ game, view, speech }) {
-     this.#game = game;
-     this.#view = view;
-     this.#speech = speech;
-
-     // sem voz no navegador não dá para ouvir a palavra; o botão fica desativado,
-     // como o "Ouvir página"
-     if (!speech.supported) {
-       view.setHearTitle("Leitura em voz alta não é suportada neste navegador");
-     }
-
-     game.on("roundStarted", challenge => this.#onRoundStarted(challenge));
-     game.on("answered", result => this.#onAnswered(result));
-
-     // O Braille acompanha a resposta digitada.
-     view.onInput(text => view.renderBraille(text));
-     view.onHear(() => this.#hearAgain());
-     view.onSubmit(answer => this.#submit(answer));
-     view.onNext(() => this.#loadRound(true));
-   }
-
-   // Inicia a primeira rodada.
-   start() {
-     this.#loadRound(false);
-   }
-
-   // startedByUser: a rodada foi pedida pelo botão "Próxima palavra" ou
-   // "Tentar novamente". Na primeira rodada, ao abrir a página, o foco não muda.
-   async #loadRound(startedByUser) {
-      const view = this.#view;
-      
-      view.setAnswerEnabled(false);
-      view.setHearEnabled(false);
-      view.hideNext();
-      view.hideLearning();
-      
-      view.showFeedback("Carregando palavra do dicionário...");
-      
-      try {
-        if (this.#game.current) {
-          await this.#game.nextRound(); // dispara "roundStarted"
-        } else {
-          await this.#game.startRound(); // dispara "roundStarted"
-        }
-       
-        view.setAnswerEnabled(true);
-        if (startedByUser) view.focusAnswerIfLost();
-      } catch (error) {
-        console.error(error);
-
-        view.showFeedback(error.message);
-        view.showNext("Tentar novamente");
-        if (startedByUser) view.focusNextIfLost();
-      } finally {
-        view.setHearEnabled(this.#speech.supported);
-      }
-   }
-
-   #onRoundStarted(challenge) {
-     this.#view.resetForRound();
-     this.#view.showFeedback("Ouça a palavra e digite sua resposta.");
-     this.#speech.speakWord(challenge.word);
-   }
-
-   #hearAgain() {
-      if (this.#game.current) {
-        this.#speech.speakWord(this.#game.current.word);
-      }
-   }
-
-   #submit(answer) {
-     const result = this.#game.checkAnswer(answer);
-
-      if (result.status === "invalid") {
-        this.#view.showFeedback("Esta rodada já foi concluída ou ainda não começou.");
-      }
-     // "correct" e "incorrect" chegam pelo evento "answered"
-   }
-
-   #onAnswered(result) {
-      const view = this.#view;
-      
-      if (result.status === "correct") {
-        view.showFeedback("Correto! Muito bem.");
-        view.showScore(result.score);
-        view.showLearning(result.challenge);
-        view.showNext("Próxima palavra");
-        view.setAnswerEnabled(false);
-        // a resposta foi desativada com o foco nela; o próximo passo é a próxima palavra
-        view.focusNextIfLost();
-
-        this.#speech.say("Correto! Muito bem.");
-      } else {
-        view.showFeedback("Ainda não está correto. Tente novamente.");
-
-        this.#speech.say("Resposta incorreta. Tente novamente.");
-      }
-   }
-}  
+  
 
 
 /* ----------------------------------------------------------------------------
