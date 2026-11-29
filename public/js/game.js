@@ -1,11 +1,11 @@
 "use strict";
 import { EventEmitter } from "./spelling/utils/EventEmitter.js";
-import { ScoringStrategy } from "./spelling/scoring/ScoringStrategy.js";
 import { SpeechService } from "./spelling/speech/SpeechService.js";
 import { BrailleRenderer } from "./spelling/braille/BrailleRenderer.js";
 import { GameController } from "./spelling/ui/GameController.js";
 import { BrailleAlphabet } from "./spelling/braille/BrailleAlphabet.js";
-import { SpellingChallenge } from "./spelling/challenge/SpellingChallenge.js";
+import { ChallengeService } from "./spelling/challenge/ChallengeService.js";
+import { FixedScoring } from "./spelling/scoring/FixedScoring.js";
 /* =============================================================================
  * Jogo de soletração com Braille — versão TAPOO
  *
@@ -23,61 +23,6 @@ import { SpellingChallenge } from "./spelling/challenge/SpellingChallenge.js";
  * A palavra vem do servidor, que consulta o Dicionário Aberto
  * (apps/spelling/dicionario_aberto.py).
  * ========================================================================== */
-
-/* ----------------------------------------------------------------------------
- * Desafios
- * -------------------------------------------------------------------------- */
-
-// Busca desafios no servidor e os entrega como objetos SpellingChallenge.
-class ChallengeService {
-  // a mensagem do erro é escrita para ser mostrada na página
-  static LOAD_ERROR = "Não foi possível carregar uma palavra. Tente novamente.";
-
-  #url;
-
-   constructor(url) {
-      this.#url = url;
-   }
-
-   async next() {
-      let response;
-      try {
-         response = await fetch(this.#url);
-      } catch {
-         throw new Error(ChallengeService.LOAD_ERROR); // sem conexão com o servidor
-      }
-
-     const data = await response.json().catch(() => ({}));
-
-      if (!response.ok || typeof data.word !== "string") {
-         throw new Error(data.error || ChallengeService.LOAD_ERROR);
-      }
-
-      return new SpellingChallenge(data);
-   }
-}
-
-
-/* ----------------------------------------------------------------------------
- * Pontuação (Strategy)
- * -------------------------------------------------------------------------- */
-
-
-
-// Cada acerto vale sempre o mesmo número de pontos (10, como no original).
-class FixedScoring extends ScoringStrategy {
-   #points;
-
-   constructor(points = 10) {
-      super();
-      this.#points = points;
-   }
-
-   pointsFor() {
-      return this.#points;
-   }
-}
-
 
 /* ----------------------------------------------------------------------------
  * Voz
