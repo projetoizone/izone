@@ -9,3 +9,16 @@ uv run coverage html                 # relatório completo em htmlcov/index.html
 ```
 
 O CI (`.github/workflows/ci.yml`) roda esses comandos em cada pull request e em cada push na `main`. O resumo da cobertura aparece na página de cada execução, e o relatório completo fica disponível para download como `coverage-html`.
+
+## Imagem Docker
+
+O `Dockerfile` monta a imagem do site para produção: o Django roda no gunicorn e o WhiteNoise serve os arquivos estáticos. Para testar a imagem localmente:
+
+```sh
+docker build -t izone .
+docker run --rm -p 8000:8000 -e DJANGO_SECRET_KEY=qualquer-chave -e DJANGO_ALLOWED_HOSTS=localhost izone
+```
+
+e abra http://localhost:8000/learning/. A imagem aceita as mesmas variáveis do `.env.example`, mais `PORT` (a porta, 8000 se não vier) e `WEB_CONCURRENCY` (o número de processos do gunicorn, 1 se não vier). O container roda as migrações ao iniciar. Sem `DATABASE_URL`, o banco é um SQLite dentro do container, que se perde quando o container é recriado.
+
+O CI monta a imagem e testa o container em cada pull request. Em cada push na `main`, depois que os testes e o container passam, ele publica a imagem em `ghcr.io/projetoizone/izone`, com as tags `sha-<commit>` e `latest`.

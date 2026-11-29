@@ -1,0 +1,21 @@
+# segredos e dados locais nunca vão para a imagem
+.env
+*.db
+db.*
+
+# o que não roda no servidor
+.git
+.github
+.venv
+.ruff_cache
+.pytest_cache
+.coverage
+htmlcov/
+staticfiles/
+**/__pycache__
+*.pyc
+prototype/
+index.html
+README.md
+Dockerfile
+.dockerignore
