@@ -7,6 +7,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, quote, urlsplit
 
+import requests
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
@@ -28,6 +29,7 @@ PAGES = (
     "learning:acessibilidade",
     "learning:astronomia",
     "learning:wikipedia",
+    "learning:dictionary",
     "accounts:login",
     "accounts:signup",
     "spelling:game",
@@ -43,6 +45,7 @@ class PublicPagesTests(TestCase):
         ("learning:acessibilidade", "learning/acessibilidade.html"),
         ("learning:astronomia", "learning/astronomia.html"),
         ("learning:wikipedia", "learning/wikipedia.html"),
+        ("learning:dictionary", "learning/dictionary.html"),
     )
 
     def test_pages_render(self):
@@ -1612,3 +1615,202 @@ class ReadAloudLanguageTests(TestCase):
 
         self.assertContains(response, "Trechos em inglês")
         self.assertContains(response, "As imagens têm texto alternativo.")
+
+
+DICTIONARY_GET = "apps.learning.views.requests.get"
+
+
+def dictionary_response(data, status=200):
+    """Uma resposta da Free Dictionary API, como o requests devolve."""
+    response = requests.Response()
+    response.status_code = status
+    response.url = "https://api.dictionaryapi.dev/api/v2/entries/en/word"
+    response._content = json.dumps(data).encode()
+    return response
+
+
+def dictionary_entry(word="hello", **data):
+    return {
+        "word": word,
+        "phonetics": [
+            {"text": "/həˈləʊ/", "audio": "https://example.org/hello-uk.mp3"},
+            {"text": "/həˈloʊ/"},
+            {},  # sem texto nem audio
+        ],
+        "meanings": [
+            {
+                "partOfSpeech": "noun",
+                "definitions": [
+                    {
+                        "definition": '"Hello!" or an equivalent greeting.',
+                        "example": "She gave me a warm hello.",
+                        "synonyms": ["greeting"],
+                        "antonyms": [],
+                    }
+                ],
+                "synonyms": ["greeting"],
+                "antonyms": ["goodbye"],
+            },
+            {
+                "partOfSpeech": "interjection",
+                "definitions": [{"definition": "A greeting."}],
+            },
+        ],
+        "license": {
+            "name": "CC BY-SA 3.0",
+            "url": "https://creativecommons.org/licenses/by-sa/3.0",
+        },
+        "sourceUrls": ["https://en.wiktionary.org/wiki/hello"],
+        **data,
+    }
+
+
+class DictionaryApiTests(TestCase):
+    """O controlador que consulta a Free Dictionary API para a página do dicionário."""
+
+    def define(self, word, answer):
+        with patch(DICTIONARY_GET, **answer) as get:
+            response = self.client.get(
+                reverse("learning:get_definition"), {"word": word}
+            )
+        return response, get
+
+    def test_returns_the_word_its_pronunciations_meanings_and_license(self):
+        response, _ = self.define(
+            "hello", {"return_value": dictionary_response([dictionary_entry()])}
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json(),
+            {
+                "word": "hello",
+                "phonetics": [
+                    {"text": "/həˈləʊ/", "audio": "https://example.org/hello-uk.mp3"},
+                    {"text": "/həˈloʊ/", "audio": None},
+                ],
+                "meanings": [
+                    {
+                        "part_of_speech": "noun",
+                        "definitions": [
+                            {
+                                "definition": '"Hello!" or an equivalent greeting.',
+                                "example": "She gave me a warm hello.",
+                                "synonyms": ["greeting"],
+                                "antonyms": [],
+                            }
+                        ],
+                        "synonyms": ["greeting"],
+                        "antonyms": ["goodbye"],
+                    },
+                    {
+                        "part_of_speech": "interjection",
+                        "definitions": [
+                            {
+                                "definition": "A greeting.",
+                                "example": None,
+                                "synonyms": [],
+                                "antonyms": [],
+                            }
+                        ],
+                        "synonyms": [],
+                        "antonyms": [],
+                    },
+                ],
+                "license": {
+                    "name": "CC BY-SA 3.0",
+                    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+                },
+                "source_urls": ["https://en.wiktionary.org/wiki/hello"],
+            },
+        )
+
+    def test_asks_the_api_for_the_word_with_a_timeout(self):
+        _, get = self.define(
+            "  ice cream/cone ",
+            {"return_value": dictionary_response([dictionary_entry("ice cream")])},
+        )
+
+        get.assert_called_once_with(
+            "https://api.dictionaryapi.dev/api/v2/entries/en/ice%20cream%2Fcone",
+            timeout=10,
+        )
+
+    def test_an_empty_word_is_refused_without_calling_the_api(self):
+        for word in ("", "   "):
+            with self.subTest(word=word):
+                response, get = self.define(word, {})
+
+                self.assertEqual(response.status_code, 400)
+                self.assertEqual(
+                    response.json(), {"error": "Digite uma palavra para pesquisar."}
+                )
+                get.assert_not_called()
+
+    def test_an_unknown_word_is_a_404(self):
+        response, _ = self.define(
+            "qwertyuiop",
+            {
+                "return_value": dictionary_response(
+                    {"title": "No Definitions Found"}, 404
+                )
+            },
+        )
+
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.json(), {"error": "Palavra não encontrada."})
+
+    def test_a_slow_api_is_a_504(self):
+        response, _ = self.define("hello", {"side_effect": requests.Timeout()})
+
+        self.assertEqual(response.status_code, 504)
+        self.assertEqual(
+            response.json(),
+            {"error": "A consulta ao dicionário demorou demais. Tente novamente."},
+        )
+
+    def test_a_network_or_server_error_is_a_502(self):
+        answers = {
+            "no connection": {"side_effect": requests.ConnectionError()},
+            "server error": {"return_value": dictionary_response({}, 500)},
+            "invalid JSON": {"return_value": dictionary_response(None)},
+        }
+        answers["invalid JSON"]["return_value"]._content = b"<html>"
+        for case, answer in answers.items():
+            with self.subTest(case=case):
+                response, _ = self.define("hello", answer)
+
+                self.assertEqual(response.status_code, 502)
+                self.assertEqual(
+                    response.json(),
+                    {"error": "Não foi possível acessar o serviço de dicionário."},
+                )
+
+    def test_an_unexpected_answer_is_a_502(self):
+        for case, data in {"empty list": [], "not a list": {"word": "hello"}}.items():
+            with self.subTest(case=case):
+                response, _ = self.define(
+                    "hello", {"return_value": dictionary_response(data)}
+                )
+
+                self.assertEqual(response.status_code, 502)
+                self.assertEqual(
+                    response.json(),
+                    {"error": "O serviço retornou uma resposta em formato inesperado."},
+                )
+
+    def test_only_answers_get(self):
+        with patch(DICTIONARY_GET) as get:
+            response = self.client.post(
+                reverse("learning:get_definition"), {"word": "hello"}
+            )
+
+        self.assertEqual(response.status_code, 405)
+        get.assert_not_called()
+
+    def test_the_page_form_uses_this_url(self):
+        response = self.client.get(reverse("learning:dictionary"))
+
+        self.assertContains(
+            response, f'data-definition-url="{reverse("learning:get_definition")}"'
+        )
