@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DJANGO_SECRET_KEY: "ci-dummy-secret-key-for-testing-only"
+      DJANGO_SECURE_SSL_REDIRECT: "False"
     steps:
       - uses: actions/checkout@v7
 
@@ -138,6 +139,7 @@ jobs:
           docker run --detach --name izone --publish 8000:8000
           --env DJANGO_SECRET_KEY=ci-dummy-secret-key-for-testing-only
           --env DJANGO_ALLOWED_HOSTS=localhost
+          --env DJANGO_SECURE_SSL_REDIRECT=False
           izone:ci
 
       - name: Check that the container serves the site
