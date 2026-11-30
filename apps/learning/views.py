@@ -44,6 +44,69 @@ class DicionarioView(TemplateView):
     template_name = "learning/dictionary.html"
 
 
+class SobreView(TemplateView):
+    template_name = "learning/sobre.html"
+
+
+class PrivacidadeView(TemplateView):
+    template_name = "learning/privacidade.html"
+
+
+class BuscaView(TemplateView):
+    template_name = "learning/busca.html"
+
+    RESOURCES = (
+        {
+            "title": "Astronomia (Acervo NASA)",
+            "description": "Pesquise imagens astronômicas da NASA com descrições e metadados acessíveis.",
+            "url_name": "learning:astronomia",
+            "keywords": "astronomia espaço nasa nebulosa galáxia planeta estrelas buraco negro",
+        },
+        {
+            "title": "Wikipédia em Português",
+            "description": "Consulte artigos da Wikipédia em texto limpo, com índice de seções e leitura em voz alta.",
+            "url_name": "learning:wikipedia",
+            "keywords": "wikipédia enciclopédia artigo pesquisa leitura história ciência geografia",
+        },
+        {
+            "title": "Dicionário de Inglês",
+            "description": "Busque definições, fonética, áudio de pronúncia, sinônimos e exemplos em inglês.",
+            "url_name": "learning:dictionary",
+            "keywords": "dicionário inglês vocabulário idiomas pronúncia definição sinônimos",
+        },
+        {
+            "title": "Soletrando em Braille",
+            "description": "Ouça palavras em português, pratique a ortografia e visualize cada letra em Braille.",
+            "url_name": "spelling:game",
+            "keywords": "soletrando braille jogo português ortografia áudio",
+        },
+        {
+            "title": "Acessibilidade no iZone",
+            "description": "Guia de navegação por teclado, leitores de tela, leitura em voz alta e temas de contraste.",
+            "url_name": "learning:acessibilidade",
+            "keywords": "acessibilidade wcag teclado leitor de tela contraste tema voz atalhos",
+        },
+    )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        query = self.request.GET.get("q", "").strip()
+        if query:
+            term = query.casefold()
+            matches = [
+                item
+                for item in self.RESOURCES
+                if term in item["title"].casefold()
+                or term in item["description"].casefold()
+                or term in item["keywords"].casefold()
+            ]
+        else:
+            matches = list(self.RESOURCES)
+
+        context.update(query=query, matches=matches)
+        return context
+
+
 @require_GET
 def get_definition(request):
     """Consulta a Free Dictionary API e retorna a primeira definição encontrada."""

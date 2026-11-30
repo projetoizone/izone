@@ -5,6 +5,7 @@ from . import views
 app_name = "learning"
 urlpatterns = [
     path("", views.HomeView.as_view(), name="home"),
+    path("busca", views.BuscaView.as_view(), name="busca"),
     path("cursos", views.CursosView.as_view(), name="cursos"),
     path("cursos/astronomia", views.AstronomiaView.as_view(), name="astronomia"),
     path(
@@ -25,5 +26,9 @@ urlpatterns = [
     # Dicionário
     path("cursos/dictionary", views.DicionarioView.as_view(), name="dictionary"),
     path("api/definition", views.get_definition, name="get_definition"),
+
+    # Páginas institucionais e acessibilidade
     path("acessibilidade", views.AcessibilidadeView.as_view(), name="acessibilidade"),
+    path("sobre", views.SobreView.as_view(), name="sobre"),
+    path("privacidade", views.PrivacidadeView.as_view(), name="privacidade"),
 ]

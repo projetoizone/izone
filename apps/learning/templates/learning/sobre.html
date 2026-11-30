@@ -1,0 +1,28 @@
+{% extends 'learning/base.html' %}
+
+{% block title %}Sobre o projeto{% endblock %}
+
+{% block content %}
+<main id="conteudo-principal">
+  <h1 class="page-title">SOBRE O IZONE</h1>
+
+  <p class="lede">O iZone é uma plataforma educacional construída com foco em acessibilidade digital (WCAG 2.2 AA) para apoiar estudantes com deficiência visual, baixa visão e demais necessidades de navegação assistida.</p>
+
+  <section aria-labelledby="missao-h">
+    <h2 id="missao-h">Objetivo social e acessibilidade</h2>
+    <p>A plataforma reúne recursos de aprendizagem gratuitos em uma interface padronizada, totalmente operável por teclado, compatível com leitores de tela, com ajuste progressivo de fonte (até 200%), seis temas de contraste e leitura em voz alta integrada.</p>
+    <p>Para conhecer todos os comandos e recursos disponíveis, consulte o <a href="{% url 'learning:acessibilidade' %}">guia de acessibilidade do iZone</a>.</p>
+  </section>
+
+  <section aria-labelledby="apis-h">
+    <h2 id="apis-h">APIs públicas integradas</h2>
+    <p>Os conteúdos educacionais do iZone são obtidos em tempo real a partir de APIs públicas e abertas, formatados pelo servidor para leitura limpa e acessível:</p>
+    <ul class="doc-list">
+      <li><strong>Astronomia:</strong> imagens e descrições científicas da <a href="https://images.nasa.gov/">NASA Image and Video Library</a>.</li>
+      <li><strong>Wikipédia:</strong> artigos enciclopédicos e mídias da <a href="https://pt.wikipedia.org/">Wikipédia em português</a> e do Wikimedia Commons.</li>
+      <li><strong>Dicionário de Inglês:</strong> definições, fonética e áudio da <a href="https://dictionaryapi.dev/">Free Dictionary API</a>.</li>
+      <li><strong>Soletrando em Braille:</strong> palavras em língua portuguesa do <a href="https://api.dicionario-aberto.net/">Dicionário Aberto</a>.</li>
+    </ul>
+  </section>
+</main>
+{% endblock %}
