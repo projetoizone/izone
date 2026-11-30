@@ -4,9 +4,11 @@
 
 .wiki-results { display: grid; gap: 1rem; margin: 1rem 0 1.5rem; }
 .wiki-result { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; }
+/* o cartão se destaca quando o ponteiro está no link do título */
+.wiki-result:has(a:hover) { border-color: var(--border); box-shadow: var(--shadow); }
 .wiki-result img {
   flex: 0 0 5rem; width: 5rem; aspect-ratio: 1; object-fit: cover;
-  border-radius: calc(var(--radius) / 2); background: var(--bg-input);
+  border-radius: var(--radius-sm); background: var(--bg-input);
 }
 .wiki-result div { flex: 1 1 16rem; }
 .wiki-result h3 { margin: 0 0 0.25rem; }

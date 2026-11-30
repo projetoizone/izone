@@ -7,10 +7,10 @@
 <main id="conteudo-principal">
   <h1 class="page-title">TUTORIAIS RÁPIDOS E FOCADOS</h1>
 
-  <form method="get" action="{% url 'learning:tutoriais' %}" style="display:flex;gap:1rem;flex-wrap:wrap;align-items:end;margin-bottom:1.5rem;">
-    <div class="field" style="margin-bottom:0;min-width:180px;">
+  <form class="filter-bar" method="get" action="{% url 'learning:tutoriais' %}">
+    <div class="field">
       <label for="filtro-tema">Tema</label>
-      <select id="filtro-tema" name="tema" style="width:100%;min-height:44px;background:var(--bg-input);color:var(--text);border:2px solid var(--border);border-radius:8px;padding:0 0.5rem;">
+      <select id="filtro-tema" name="tema">
         <option value="">Todos</option>
         <option value="leitor-tela" {% if selected_tema == "leitor-tela" %}selected{% endif %}>Leitor de tela</option>
         <option value="navegacao" {% if selected_tema == "navegacao" %}selected{% endif %}>Navegação</option>
@@ -18,9 +18,9 @@
       </select>
     </div>
 
-    <div class="field" style="margin-bottom:0;min-width:180px;">
+    <div class="field">
       <label for="filtro-dificuldade">Dificuldade</label>
-      <select id="filtro-dificuldade" name="dificuldade" style="width:100%;min-height:44px;background:var(--bg-input);color:var(--text);border:2px solid var(--border);border-radius:8px;padding:0 0.5rem;">
+      <select id="filtro-dificuldade" name="dificuldade">
         <option value="">Todas</option>
         <option value="iniciante" {% if selected_dificuldade == "iniciante" %}selected{% endif %}>Iniciante</option>
         <option value="intermediario" {% if selected_dificuldade == "intermediario" %}selected{% endif %}>Intermediário</option>

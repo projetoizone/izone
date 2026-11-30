@@ -4,7 +4,7 @@
 {% block title %}{% if form.errors %}Erro: {% elif results %}{{ form.cleaned_data.q }}, página {{ results.page }} de {{ results.pages }} - {% endif %}Imagens astronômicas{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/astronomia.css' %}">
+<link rel="stylesheet" href="{% static 'css/astronomia.css' %}?v=2">
 {% endblock %}
 
 {% block content %}
@@ -47,7 +47,7 @@
   </section>
 
   {% if error %}
-  <section class="card space-message" aria-labelledby="resultados-h">
+  <section class="card notice space-message" aria-labelledby="resultados-h">
     <h2 id="resultados-h" tabindex="-1" autofocus>Pesquisa não concluída</h2>
     <p>{{ error }}</p>
   </section>

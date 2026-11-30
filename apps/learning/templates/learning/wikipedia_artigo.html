@@ -4,7 +4,7 @@
 {% block title %}{% if article %}{{ article.title }}{% elif error %}Artigo indisponível{% else %}Artigo não encontrado{% endif %} - Wikipédia{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/wikipedia.css' %}">
+<link rel="stylesheet" href="{% static 'css/wikipedia.css' %}?v=2">
 {% endblock %}
 
 {% block content %}
