@@ -22,8 +22,6 @@ Algumas refatorações vieram junto com uma correção ou uma funcionalidade nov
 | R10 | Tirar a configuração do código | `config/settings.py` | #54, #56 |
 | R11 | Dividir o `game.js` em classes | `public/js/game.js`, `public/js/spelling/` | #55 |
 | R12 | Remover templates sem rota (*Código Morto*)| `learning/curso-detalhe.html`, `learning/tutorial-detalhe.html` e `learning/login.html` | #59 |
-| R13 | a | `p`, `p/` | #59 |
-| R14 | a | `p`, `p/` | #59 |
 
 ## R1. Dividir o backend em três apps
 
@@ -118,6 +116,14 @@ Algumas refatorações vieram junto com uma correção ou uma funcionalidade nov
 - **Resultado:** o `game.js` caiu de 338 para 44 linhas, que só montam as peças e as ligam. As 14 classes ficam em módulos JavaScript em `public/js/spelling/`, separadas em Braille, desafios, pontuação, fala, modelo (`SpellingGame`, que avisa a interface por eventos, no padrão *Observer*) e interface (`GameView` e `GameController`). Uma nova regra de pontuação vira uma nova estratégia, sem mexer no jogo.
 - **Garantia:** os testes automáticos do Soletrando passaram no CI antes e depois. Como o JavaScript não tem testes automáticos, o jogo foi conferido no Chrome em 30/11, com o Dicionário Aberto de verdade: errar e acertar a palavra, a pontuação, a definição depois do acerto, o foco indo para "Próxima palavra" e voltando ao campo de resposta na rodada seguinte, sem erros no console. O comportamento ficou o mesmo, inclusive a função `focusIfLost()` da R4, que virou um método da `GameView`.
 - **Pull request:** #55, feito para a disciplina de TAPOO e incorporado em 30/11.
+
+## R12. Remover templates sem rota (*Código Morto*)
+
+- **Problema:** `learning/curso-detalhe.html`, `learning/tutorial-detalhe.html` e `learning/login.html` nunca eram utilizados.
+- **Refatoração:** remocão dos arquivos.
+- **Resultado:** melhor organização de arquivos e sem necessidade de manter código não utilizado
+- **Garantia:**  os testes automáticos passaram no CI antes e depois.
+- **Pull request:** #59
 
 ## Próximas refatorações
 

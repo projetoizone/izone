@@ -1,6 +1,6 @@
 # Diagramas UML do iZone (Projeto A)
 
-Este documento reúne os quatro diagramas UML do Projeto A (`apps/learning/`, `apps/accounts/` e recursos compartilhados em `public/`), refletindo a implementação atual na `main`.
+Este documento reúne os diagramas UML do iZone, refletindo a implementação atual na `main`.
 
 ## 1. Diagrama de Classes
 
@@ -271,7 +271,7 @@ flowchart LR
   Wiki["«sistema externo»\nWikipédia / Commons"]
   Dict["«sistema externo»\nFree Dictionary API"]
 
-  subgraph iZone["Sistema iZone (Projeto A)"]
+  subgraph iZone["Sistema iZone"]
     UC01(["UC01: Ajustar fonte, tema e contraste"])
     UC02(["UC02: Ouvir página ou trecho em voz alta"])
     UC03(["UC03: Consultar guia de acessibilidade e tutoriais"])
