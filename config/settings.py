@@ -168,9 +168,14 @@ if not DEBUG:
         "https",
     )
 
-    SECURE_SSL_REDIRECT = True
-
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
 
     SECURE_HSTS_SECONDS = 3600
+
+SECURE_SSL_REDIRECT = (
+    os.getenv(
+        "DJANGO_SECURE_SSL_REDIRECT",
+        str(not DEBUG),
+    ).lower() == "true"
+)

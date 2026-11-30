@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DJANGO_SECRET_KEY: "ci-dummy-secret-key-for-testing-only"
+      DJANGO_SECURE_SSL_REDIRECT: "False"
     steps:
       - uses: actions/checkout@v7
 
