@@ -9,86 +9,65 @@
 
   <nav aria-label="Seções do perfil" style="margin-bottom:1.5rem;">
     <ul style="display:flex;gap:1rem;flex-wrap:wrap;">
-      <li><a class="btn btn-outline" href="#progresso">Progresso</a></li>
-      <li><a class="btn btn-outline" href="#certificados">Certificados e conquistas</a></li>
+      <li><a class="btn btn-outline" href="#modulos">Módulos de estudo</a></li>
       <li><a class="btn btn-outline" href="#acessibilidade">Configurações de acessibilidade</a></li>
     </ul>
   </nav>
 
-  <section id="progresso" aria-labelledby="progresso-h">
-    <h2 id="progresso-h">Visão geral do progresso</h2>
+  <section id="modulos" aria-labelledby="modulos-h">
+    <h2 id="modulos-h">Módulos disponíveis para estudo</h2>
     <div class="card-grid">
-      <div class="card">
-        <div class="progress-label"><span>Introdução à Programação</span><span>60%</span></div>
-        <div class="progress-track"><div class="progress-fill" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso em Introdução à Programação" style="width:60%;"></div></div>
-        <a class="btn btn-primary" style="margin-top:0.75rem;" href="curso-detalhe.html">Continuar<span class="sr-only">: Introdução à Programação</span></a>
-      </div>
-      
-      <div class="card">
-        <div class="progress-label"><span>História do Brasil</span><span>10%</span></div>
-        <div class="progress-track"><div class="progress-fill" role="progressbar" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso em História do Brasil" style="width:10%;"></div></div>
-        <a class="btn btn-primary" style="margin-top:0.75rem;" href="curso-detalhe.html">Continuar<span class="sr-only">: História do Brasil</span></a>
-      </div>
-      
-      <div class="card">
-        <div class="progress-label"><span>Geografia Global</span><span>20%</span></div>
-        <div class="progress-track"><div class="progress-fill" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso em Geografia Global" style="width:20%;"></div></div>
-        <a class="btn btn-primary" style="margin-top:0.75rem;" href="curso-detalhe.html">Continuar<span class="sr-only">: Geografia Global</span></a>
-      </div>
-    </div>
-  </section>
+      <article class="card">
+        <h3>Astronomia (Acervo NASA)</h3>
+        <p>Pesquise imagens astronômicas e descrições científicas.</p>
+        <a class="btn btn-primary btn-block" href="{% url 'learning:astronomia' %}">Acessar módulo<span class="sr-only">: Astronomia</span></a>
+      </article>
 
-  <section id="certificados" aria-labelledby="certificados-h" style="margin-top:2.5rem;">
-    <h2 id="certificados-h">Certificados e conquistas</h2>
-    
-    <div class="card-grid">
-      <div class="card badge">
-        <div class="badge-icon" aria-hidden="true">🥇</div>
-        <h3>Mestre de Python</h3>
-        
-        <a class="btn btn-outline btn-block" href="certificado-mestre-python.pdf">Baixar certificado (PDF)<span class="sr-only">: Mestre de Python</span></a>
-      </div>
-      
-      <div class="card badge">
-        <div class="badge-icon" aria-hidden="true">🥈</div>
-        <h3>Explorador da História</h3>
-        
-        <a class="btn btn-outline btn-block" href="certificado-explorador-historia.pdf">Baixar certificado (PDF)<span class="sr-only">: Explorador da História</span></a>
-      </div>
-      
-      <div class="card badge">
-        <div class="badge-icon" aria-hidden="true">🥉</div>
-        <h3>Especialista em Acessibilidade</h3>
-        
-        <a class="btn btn-outline btn-block" href="certificado-especialista-acessibilidade.pdf">Baixar certificado (PDF)<span class="sr-only">: Especialista em Acessibilidade</span></a>
-      </div>
+      <article class="card">
+        <h3>Wikipédia em Português</h3>
+        <p>Leia e ouça artigos estruturados com índice de seções.</p>
+        <a class="btn btn-primary btn-block" href="{% url 'learning:wikipedia' %}">Acessar módulo<span class="sr-only">: Wikipédia</span></a>
+      </article>
+
+      <article class="card">
+        <h3>Dicionário de Inglês</h3>
+        <p>Consulte definições, fonética e áudios de pronúncia.</p>
+        <a class="btn btn-primary btn-block" href="{% url 'learning:dictionary' %}">Acessar módulo<span class="sr-only">: Dicionário de Inglês</span></a>
+      </article>
+
+      <article class="card">
+        <h3>Soletrando em Braille</h3>
+        <p>Pratique ortografia em português com visualização em Braille.</p>
+        <a class="btn btn-primary btn-block" href="{% url 'spelling:game' %}">Acessar módulo<span class="sr-only">: Soletrando</span></a>
+      </article>
     </div>
   </section>
 
   <section id="acessibilidade" aria-labelledby="acessibilidade-h" style="margin-top:2.5rem;">
     <h2 id="acessibilidade-h">Configurações de acessibilidade</h2>
-    
-    <form class="card" style="max-width:560px;" data-demo-message="Preferências salvas (simulação, back-end ainda não conectado).">
+
+    <div class="card" style="max-width:560px;">
+      {% if user_preferences %}
+        <h3>Preferências salvas na sua conta</h3>
+        <ul class="doc-list" style="margin-bottom:1.25rem;">
+          <li><strong>Tema:</strong> {{ user_preferences.get_theme_display }}</li>
+          <li><strong>Contraste:</strong> {{ user_preferences.get_contrast_display }}</li>
+          <li><strong>Tamanho da fonte:</strong> {{ user_preferences.get_font_size_display }}</li>
+        </ul>
+      {% endif %}
+
       <div class="field">
         <label for="pref-velocidade">Velocidade da leitura em voz alta</label>
         <input type="range" id="pref-velocidade" name="velocidade" min="0.5" max="2" step="0.25" value="1" aria-valuetext="1x">
         <span id="pref-velocidade-valor" aria-hidden="true">1x</span>
       </div>
-      
-      <div class="checkbox-field" style="margin-bottom:0.9rem;">
-        <input type="checkbox" id="pref-navvoz" name="navegacao-voz">
-        <label for="pref-navvoz">Ativar navegação por comandos de voz</label>
-      </div>
-      
-      <div class="checkbox-field" style="margin-bottom:0.9rem;">
-        <input type="checkbox" id="pref-audiodesc" name="audiodescricao">
-        <label for="pref-audiodesc">Preferir vídeos com audiodescrição quando disponível</label>
-      </div>
-      
-      <p class="field-hint">O tamanho da fonte e o tema de cores, incluindo os de alto contraste, são ajustados pela barra de acessibilidade no topo de qualquer página.</p>
-      
-      <button type="submit" class="btn btn-primary">Salvar preferências</button>
-    </form>
+
+      <p class="field-hint">A velocidade escolhida é aplicada imediatamente e salva neste navegador. O tema, o contraste e o tamanho da fonte são ajustados pela barra de acessibilidade no topo e sincronizados automaticamente com a sua conta.</p>
+
+      <p style="margin-bottom:0;">
+        <a href="{% url 'learning:acessibilidade' %}">Consultar guia completo de acessibilidade</a>
+      </p>
+    </div>
   </section>
 </main>
 {% endblock %}

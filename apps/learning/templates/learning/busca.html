@@ -1,0 +1,44 @@
+{% extends 'learning/base.html' %}
+
+{% block title %}{% if query %}Busca: {{ query }}{% else %}Pesquisar no iZone{% endif %}{% endblock %}
+
+{% block content %}
+<main id="conteudo-principal">
+  <h1 class="page-title">PESQUISAR NO IZONE</h1>
+
+  {% if query %}
+    <p class="lede">Resultados para “{{ query }}” nos recursos disponíveis da plataforma.</p>
+  {% else %}
+    <p class="lede">Encontre rapidamente os módulos disponíveis no iZone ou pesquise um assunto diretamente nas APIs integradas.</p>
+  {% endif %}
+
+  <section aria-labelledby="modulos-h">
+    <h2 id="modulos-h">Recursos da plataforma</h2>
+
+    {% if matches %}
+      <div class="card-grid">
+        {% for item in matches %}
+          <article class="card">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+            <a class="btn btn-primary btn-block" href="{% url item.url_name %}">Acessar<span class="sr-only">: {{ item.title }}</span></a>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>Nenhum módulo local corresponde exatamente a “{{ query }}”.</p>
+    {% endif %}
+  </section>
+
+  {% if query %}
+    <section aria-labelledby="apis-busca-h">
+      <h2 id="apis-busca-h">Pesquisar “{{ query }}” nas APIs integradas</h2>
+      <ul class="doc-list">
+        <li><a href="{% url 'learning:wikipedia' %}?q={{ query|urlencode }}">Consultar “{{ query }}” na Wikipédia em português</a></li>
+        <li><a href="{% url 'learning:astronomia' %}?q={{ query|urlencode }}">Buscar “{{ query }}” nas imagens da NASA (ideal em inglês)</a></li>
+        <li><a href="{% url 'learning:dictionary' %}">Abrir o Dicionário de Inglês para pesquisar termos</a></li>
+      </ul>
+    </section>
+  {% endif %}
+</main>
+{% endblock %}

@@ -26,6 +26,7 @@
     max-width: 100%;
 }
 
+/*
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -33,6 +34,7 @@ audio:focus-visible {
     outline: 3px solid currentColor;
     outline-offset: 3px;
 }
+ */
 
 .dictionary-layout {
     max-width: 760px;

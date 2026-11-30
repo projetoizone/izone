@@ -6,102 +6,96 @@
 {% block content %}
 <main id="conteudo-principal">
   <h1 class="page-title">EXPLORE TODOS OS NOSSOS CURSOS</h1>
-  
+
   <div class="with-sidebar">
-    
-    <form class="card sidebar" aria-label="Filtros de cursos" data-demo-message="Filtros aplicados (simulação, back-end ainda não conectado).">
+    <form class="card sidebar" method="get" action="{% url 'learning:cursos' %}" aria-label="Filtros de cursos">
       <fieldset style="border:none;padding:0;margin:0 0 1.25rem;">
         <legend style="font-weight:800;margin-bottom:0.5rem;">Categoria</legend>
-        
-        <div class="checkbox-field" style="margin-bottom:0.5rem;"><input type="checkbox" id="cat-ciencia" name="categoria" value="ciencia-dados"><label for="cat-ciencia">Ciência de Dados</label></div>
-        <div class="checkbox-field" style="margin-bottom:0.5rem;"><input type="checkbox" id="cat-lit" name="categoria" value="literatura"><label for="cat-lit">Literatura Portuguesa</label></div>
-        <div class="checkbox-field" style="margin-bottom:0.5rem;"><input type="checkbox" id="cat-mat" name="categoria" value="matematica"><label for="cat-mat">Matemática Básica</label></div>
-        <div class="checkbox-field" style="margin-bottom:0.5rem;"><input type="checkbox" id="cat-arte" name="categoria" value="arte"><label for="cat-arte">Arte e Acessibilidade</label></div>
+        {% for value, label in categories %}
+          <div class="checkbox-field" style="margin-bottom:0.5rem;">
+            <input
+              type="checkbox"
+              id="cat-{{ value }}"
+              name="categoria"
+              value="{{ value }}"
+              {% if value in selected_categories %}checked{% endif %}
+            >
+            <label for="cat-{{ value }}">{{ label }}</label>
+          </div>
+        {% endfor %}
       </fieldset>
-      
-      <fieldset style="border:none;padding:0;margin:0;">
+
+      <fieldset style="border:none;padding:0;margin:0 0 1.25rem;">
         <legend style="font-weight:800;margin-bottom:0.5rem;">Dificuldade</legend>
-        
-        <div class="checkbox-field" style="margin-bottom:0.5rem;"><input type="radio" id="dif-facil" name="dificuldade" value="facil"><label for="dif-facil">Fácil</label></div>
-        <div class="checkbox-field" style="margin-bottom:0.5rem;"><input type="radio" id="dif-med" name="dificuldade" value="medio"><label for="dif-med">Médio</label></div>
-        <div class="checkbox-field" style="margin-bottom:0.5rem;"><input type="radio" id="dif-dificil" name="dificuldade" value="dificil"><label for="dif-dificil">Difícil</label></div>
+        {% for value, label in difficulties %}
+          <div class="checkbox-field" style="margin-bottom:0.5rem;">
+            <input
+              type="radio"
+              id="dif-{{ value }}"
+              name="dificuldade"
+              value="{{ value }}"
+              {% if selected_difficulty == value %}checked{% endif %}
+            >
+            <label for="dif-{{ value }}">{{ label }}</label>
+          </div>
+        {% endfor %}
       </fieldset>
-      
-      <button type="submit" class="btn btn-outline btn-block" style="margin-top:1rem;">Aplicar filtros</button>
+
+      <div class="checkbox-field" style="margin-bottom:1rem;">
+        <input
+          type="checkbox"
+          id="filtro-disponiveis"
+          name="disponiveis"
+          value="1"
+          {% if only_available %}checked{% endif %}
+        >
+        <label for="filtro-disponiveis">Apenas disponíveis agora</label>
+      </div>
+
+      <button type="submit" class="btn btn-outline btn-block">Aplicar filtros</button>
+      {% if has_filters %}
+        <a class="btn btn-outline btn-block" style="margin-top:0.5rem;" href="{% url 'learning:cursos' %}">Limpar filtros</a>
+      {% endif %}
     </form>
 
-    <div class="card-grid not-sidebar">
-      <article class="card">
-        <h2>Ciência de Dados</h2>
-        
-        <p>Aprenda lógica e linguagens para análise de dados de forma acessível.</p>
-        <a class="btn btn-primary btn-block" href="curso-detalhe.html">Acessar curso<span class="sr-only">: Ciência de Dados</span></a>
-      </article>
-      
-      <article class="card">
-        <h2>Literatura Portuguesa</h2>
-        
-        <p>Textos e autores da literatura em formatos adaptados.</p>
-        <a class="btn btn-primary btn-block" href="curso-detalhe.html">Acessar curso<span class="sr-only">: Literatura Portuguesa</span></a>
-      </article>
-      
-      <article class="card">
-        <h2>Matemática Básica</h2>
-        
-        <p>Conceitos fundamentais com apoio visual e sonoro.</p>
-        <a class="btn btn-primary btn-block" href="curso-detalhe.html">Acessar curso<span class="sr-only">: Matemática Básica</span></a>
-      </article>
-      
-      <article class="card">
-        <h2>Arte e Acessibilidade</h2>
-        
-        <p>Como a arte se conecta com recursos assistivos e inclusão.</p>
-        <a class="btn btn-primary btn-block" href="curso-detalhe.html">Acessar curso<span class="sr-only">: Arte e Acessibilidade</span></a>
-      </article>
-      
-      <article class="card">
-        <h2>Cursos de Idiomas</h2>
-        
-        <p>Explore a troca de idiomas para aprender novas línguas.</p>
-        <a class="btn btn-primary btn-block" href="curso-detalhe.html">Acessar curso<span class="sr-only">: Cursos de Idiomas</span></a>
-      </article>
-      
-      <article class="card">
-        <h2>Informática para Idosos</h2>
-        
-        <p>Primeiros passos no computador com instruções detalhadas.</p>
-        <a class="btn btn-primary btn-block" href="curso-detalhe.html">Acessar curso<span class="sr-only">: Informática para Idosos</span></a>
-      </article>
+    <div class="not-sidebar">
+      <section aria-labelledby="disponiveis-h">
+        <h2 id="disponiveis-h" style="margin-top:0;">Disponíveis agora</h2>
+        {% if available_courses %}
+          <div class="card-grid">
+            {% for course in available_courses %}
+              <article class="card">
+                <h3>{{ course.title }}</h3>
+                <p>{{ course.description }}</p>
+                <a class="btn btn-primary btn-block" href="{% url course.url_name %}">Acessar curso<span class="sr-only">: {{ course.title }}</span></a>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p>Nenhum curso disponível no momento corresponde aos filtros selecionados.</p>
+        {% endif %}
+      </section>
 
-      <article class="card">
-        <h2>Astronomia</h2>
-
-        <p>Imagens da NASA de nebulosas, galáxias e planetas, cada uma com a sua descrição.</p>
-        <a class="btn btn-primary btn-block" href="{% url 'learning:astronomia' %}">Acessar curso<span class="sr-only">: Astronomia</span></a>
-      </article>
-
-      <article class="card">
-        <h2>Wikipédia</h2>
-
-        <p>Artigos da Wikipédia em português sobre qualquer assunto, para ler e ouvir aqui.</p>
-        <a class="btn btn-primary btn-block" href="{% url 'learning:wikipedia' %}">Acessar curso<span class="sr-only">: Wikipédia</span></a>
-      </article>
-
-      <article class="card">
-        <h2>Dicionário de Inglês</h2>
-
-        <p>Aumente seu repertório linguístico do idioma inglês.</p>
-        <a class="btn btn-primary btn-block" href="{% url 'learning:dictionary' %}">Acessar curso<span class="sr-only">: Dicionário de Inglês</span></a>
-      </article>
-
-      <article class="card">
-        <h2>Soletrando</h2>
-
-        <p>Ouça palavras em português, escreva como elas se soletram e veja cada letra em Braille.</p>
-        <a class="btn btn-primary btn-block" href="{% url 'spelling:game' %}">Acessar curso<span class="sr-only">: Soletrando</span></a>
-      </article>
+      {% if not only_available %}
+        <section aria-labelledby="em-breve-h" style="margin-top:2rem;">
+          <h2 id="em-breve-h">Em desenvolvimento</h2>
+          <p class="field-hint" style="margin-bottom:1rem;">Estes cursos fazem parte do planejamento do iZone e estarão disponíveis em versões futuras.</p>
+          {% if upcoming_courses %}
+            <div class="card-grid">
+              {% for course in upcoming_courses %}
+                <article class="card">
+                  <h3>{{ course.title }}</h3>
+                  <p>{{ course.description }}</p>
+                  <p class="field-hint"><strong>Status:</strong> Em breve (previsto para futuras versões)</p>
+                </article>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p>Nenhum curso em desenvolvimento corresponde aos filtros selecionados.</p>
+          {% endif %}
+        </section>
+      {% endif %}
     </div>
-  
   </div>
 </main>
 {% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'learning/base.html' %}
+
+{% block title %}Privacidade e licenças{% endblock %}
+
+{% block content %}
+<main id="conteudo-principal">
+  <h1 class="page-title">PRIVACIDADE E LICENÇAS</h1>
+
+  <p class="lede">Transparência sobre os dados salvos pela plataforma e sobre as licenças dos conteúdos externos exibidos no iZone.</p>
+
+  <section aria-labelledby="dados-h">
+    <h2 id="dados-h">Dados armazenados</h2>
+    <ul class="doc-list">
+      <li><strong>Visitantes sem conta:</strong> suas escolhas de tema, contraste, tamanho de fonte e velocidade da leitura em voz alta ficam salvas apenas no armazenamento local do navegador (<code>localStorage</code>).</li>
+      <li><strong>Usuários autenticados:</strong> além dos cookies essenciais de sessão e proteção CSRF do Django, armazenamos o nome de usuário, a senha criptografada (hash) e suas preferências visuais no banco de dados.</li>
+      <li><strong>Rastreamento:</strong> o iZone não utiliza cookies de publicidade, rastreadores de terceiros ou compartilhamento de dados pessoais.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="licencas-h">
+    <h2 id="licencas-h">Licenças e atribuição de APIs públicas</h2>
+    <p>O iZone não reivindica direitos autorais sobre os acervos consultados via APIs externas. Cada conteúdo mantém a licença e a atribuição de sua origem:</p>
+    <ul class="doc-list">
+      <li><strong>Wikipédia e Wikimedia Commons:</strong> textos sob licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR">Creative Commons CC BY-SA 4.0</a> e imagens com crédito, autor e licença exibidos em cada artigo.</li>
+      <li><strong>NASA Image and Video Library:</strong> imagens e descrições acompanhadas de crédito e link oficial para o acervo da NASA.</li>
+      <li><strong>Free Dictionary API e Dicionário Aberto:</strong> verbetes e definições acompanhados das fontes e licenças informadas pelas respectivas APIs.</li>
+    </ul>
+  </section>
+</main>
+{% endblock %}

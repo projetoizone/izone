@@ -72,7 +72,15 @@
                 hidden
             >
                 <header class="dictionary-header">
-                    <h2 id="displayWord" class="dictionary-word"></h2>
+                    <h2 id="displayWord" class="dictionary-word" lang="en">Word definition</h2>
+                    <button
+                        type="button"
+                        id="speakWordButton"
+                        class="btn btn-outline"
+                        hidden
+                    >
+                        Ouvir palavra em inglês
+                    </button>
                 </header>
 
                 <section
@@ -115,5 +123,5 @@
 {% endblock %}
 
 {% block postjs %}
-    <script src="{% static 'js/dictionary.js' %}" defer></script>
+    <script src="{% static 'js/dictionary.js' %}?v=2" defer></script>
 {% endblock %}

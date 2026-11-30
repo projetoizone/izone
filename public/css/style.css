@@ -194,12 +194,13 @@ h3, h4 { font-size: 1.125rem; font-weight: 700; margin: 0 0 0.5rem; }
   ::highlight(tts-word) { text-decoration-color: HighlightText; }
 }
 
-.search-field { display: flex; align-items: center; min-width: min(220px, 100%); flex: 1 1 260px; }
+.search-field { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-width: min(220px, 100%); flex: 1 1 260px; }
 .search-field input {
-  width: 100%; min-height: 44px; padding: 0 0.9rem;
+  flex: 1 1 11rem; min-width: 0; min-height: 44px; padding: 0 0.9rem;
   background: var(--bg-input); color: var(--text);
   border: 2px solid var(--border); border-radius: 8px; font-size: 1rem;
 }
+.search-field button { flex: 0 0 auto; white-space: nowrap; }
 
 /* Navegação principal */
 .main-nav { background: var(--bg); border-top: 1px solid var(--border); }

@@ -5,58 +5,44 @@
 
 {% block content %}
 <main id="conteudo-principal">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
-    <h1 class="page-title" style="margin-bottom:0;">COMUNIDADE IZONE: FÓRUM DE DISCUSSÃO</h1>
-    
-    <button type="button" class="btn btn-primary" data-demo-message="Tópico criado (simulação, back-end ainda não conectado).">Criar novo tópico</button>
-  </div>
+  <h1 class="page-title">COMUNIDADE IZONE: FÓRUM DE DISCUSSÃO</h1>
+  <p class="lede">Espaço planejado para troca de dúvidas, dicas de acessibilidade e projetos entre estudantes. Recurso em desenvolvimento para futuras versões.</p>
 
   <div class="with-sidebar" style="margin-top:1rem;--sidebar-width:23.5rem;">
-    
     <div class="card-grid not-sidebar">
-      <a class="card" href="topico.html" style="text-decoration:none;color:inherit;">
+      <article class="card">
         <h2>Dúvidas Gerais</h2>
-        
-        <p>22 tópicos ativos · 181 posts</p>
-      </a>
-      
-      <a class="card" href="topico.html" style="text-decoration:none;color:inherit;">
-        <h2>Programação Python</h2>
-        
-        <p>27 tópicos ativos · 189 posts</p>
-      </a>
-      
-      <a class="card" href="topico.html" style="text-decoration:none;color:inherit;">
-        <h2>História e Cultura</h2>
-        
-        <p>12 tópicos ativos · 287 posts</p>
-      </a>
-      
-      <a class="card" href="topico.html" style="text-decoration:none;color:inherit;">
+        <p class="field-hint"><strong>Status:</strong> Em breve — espaço para perguntas sobre a plataforma.</p>
+      </article>
+
+      <article class="card">
+        <h2>Astronomia e Ciências</h2>
+        <p class="field-hint"><strong>Status:</strong> Em breve — discussões sobre conteúdos da NASA e Wikipédia.</p>
+      </article>
+
+      <article class="card">
+        <h2>Língua Inglesa e Braille</h2>
+        <p class="field-hint"><strong>Status:</strong> Em breve — práticas de vocabulário e soletração.</p>
+      </article>
+
+      <article class="card">
         <h2>Dicas de Acessibilidade</h2>
-        
-        <p>13 tópicos ativos · 125 posts</p>
-      </a>
-      
-      <a class="card" href="topico.html" style="text-decoration:none;color:inherit;">
-        <h2>Projetos de Alunos</h2>
-        
-        <p>13 tópicos ativos · 63 posts</p>
-      </a>
+        <p class="field-hint"><strong>Status:</strong> Em breve — compartilhamento de configurações e leitores de tela.</p>
+      </article>
     </div>
 
     <aside class="card sidebar" aria-labelledby="populares-h">
-      <h2 id="populares-h" style="margin-top:0;">Tópicos mais populares</h2>
-      
-      <ol>
-        <li><a href="topico.html">Dúvidas Gerais</a></li>
-        <li><a href="topico.html">Programação Python</a></li>
-        <li><a href="topico.html">História e Cultura</a></li>
-        <li><a href="topico.html">Dicas de Acessibilidade</a></li>
-        <li><a href="topico.html">Projetos de Alunos</a></li>
+      <h2 id="populares-h" style="margin-top:0;">Tópicos planejados</h2>
+      <ol class="doc-list" style="list-style:decimal;">
+        <li>Dúvidas Gerais</li>
+        <li>Astronomia e Ciências</li>
+        <li>Língua Inglesa e Braille</li>
+        <li>Dicas de Acessibilidade</li>
       </ol>
+      <p style="margin-top:1rem;">
+        <a href="{% url 'learning:cursos' %}">Acessar módulos disponíveis enquanto o fórum é implementado</a>
+      </p>
     </aside>
-  
   </div>
 </main>
 {% endblock %}

@@ -1,0 +1,27 @@
+{
+  "defaults": {
+    "standard": "WCAG2AA",
+    "runners": ["axe", "htmlcs"],
+    "timeout": 30000,
+    "wait": 500,
+    "chromeLaunchConfig": {
+      "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+    }
+  },
+  "urls": [
+    "http://127.0.0.1:8000/learning/",
+    "http://127.0.0.1:8000/learning/cursos",
+    "http://127.0.0.1:8000/learning/cursos/astronomia",
+    "http://127.0.0.1:8000/learning/cursos/wikipedia",
+    "http://127.0.0.1:8000/learning/cursos/dictionary",
+    "http://127.0.0.1:8000/learning/tutoriais",
+    "http://127.0.0.1:8000/learning/comunidade",
+    "http://127.0.0.1:8000/learning/acessibilidade",
+    "http://127.0.0.1:8000/learning/sobre",
+    "http://127.0.0.1:8000/learning/privacidade",
+    "http://127.0.0.1:8000/learning/busca?q=nasa",
+    "http://127.0.0.1:8000/accounts/login",
+    "http://127.0.0.1:8000/accounts/signup",
+    "http://127.0.0.1:8000/spelling/game"
+  ]
+}
