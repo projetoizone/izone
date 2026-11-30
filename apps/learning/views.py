@@ -27,10 +27,210 @@ class HomeView(TemplateView):
 class CursosView(TemplateView):
     template_name = "learning/cursos.html"
 
+    CATEGORIES = (
+        ("ciencias", "Ciências e Astronomia"),
+        ("enciclopedia", "Enciclopédia e Cultura"),
+        ("idiomas", "Idiomas e Comunicação"),
+        ("inclusao", "Inclusão e Acessibilidade"),
+    )
+
+    DIFFICULTIES = (
+        ("facil", "Fácil"),
+        ("medio", "Médio"),
+        ("dificil", "Difícil"),
+    )
+
+    AVAILABLE_COURSES = (
+        {
+            "title": "Astronomia",
+            "description": "Imagens da NASA de nebulosas, galáxias e planetas, cada uma com a sua descrição.",
+            "url_name": "learning:astronomia",
+            "categories": ("ciencias",),
+            "difficulty": "facil",
+        },
+        {
+            "title": "Wikipédia",
+            "description": "Artigos da Wikipédia em português sobre qualquer assunto, para ler e ouvir aqui.",
+            "url_name": "learning:wikipedia",
+            "categories": ("ciencias", "enciclopedia"),
+            "difficulty": "facil",
+        },
+        {
+            "title": "Dicionário de Inglês",
+            "description": "Aumente seu repertório linguístico do idioma inglês com definições, fonética e áudio.",
+            "url_name": "learning:dictionary",
+            "categories": ("idiomas",),
+            "difficulty": "medio",
+        },
+        {
+            "title": "Soletrando",
+            "description": "Ouça palavras em português, escreva como elas se soletram e veja cada letra em Braille.",
+            "url_name": "spelling:game",
+            "categories": ("idiomas", "inclusao"),
+            "difficulty": "facil",
+        },
+    )
+
+    UPCOMING_COURSES = (
+        {
+            "title": "Ciência de Dados",
+            "description": "Aprenda lógica e linguagens para análise de dados de forma acessível.",
+            "categories": ("ciencias",),
+            "difficulty": "dificil",
+        },
+        {
+            "title": "Literatura Portuguesa",
+            "description": "Textos e autores da literatura em formatos adaptados.",
+            "categories": ("enciclopedia",),
+            "difficulty": "medio",
+        },
+        {
+            "title": "Matemática Básica",
+            "description": "Conceitos fundamentais com apoio visual e sonoro.",
+            "categories": ("ciencias",),
+            "difficulty": "facil",
+        },
+        {
+            "title": "Arte e Acessibilidade",
+            "description": "Como a arte se conecta com recursos assistivos e inclusão.",
+            "categories": ("enciclopedia", "inclusao"),
+            "difficulty": "facil",
+        },
+        {
+            "title": "Cursos de Idiomas",
+            "description": "Explore a troca de idiomas para aprender novas línguas.",
+            "categories": ("idiomas",),
+            "difficulty": "medio",
+        },
+        {
+            "title": "Informática para Idosos",
+            "description": "Primeiros passos no computador com instruções detalhadas.",
+            "categories": ("inclusao",),
+            "difficulty": "facil",
+        },
+    )
+
+    def _matches(self, course, categories, difficulty):
+        if categories and not any(cat in course["categories"] for cat in categories):
+            return False
+        if difficulty and course["difficulty"] != difficulty:
+            return False
+        return True
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        selected_categories = self.request.GET.getlist("categoria")
+        selected_difficulty = self.request.GET.get("dificuldade", "").strip()
+        only_available = self.request.GET.get("disponiveis") == "1"
+
+        available = [
+            c
+            for c in self.AVAILABLE_COURSES
+            if self._matches(c, selected_categories, selected_difficulty)
+        ]
+        upcoming = (
+            []
+            if only_available
+            else [
+                c
+                for c in self.UPCOMING_COURSES
+                if self._matches(c, selected_categories, selected_difficulty)
+            ]
+        )
+
+        context.update(
+            categories=self.CATEGORIES,
+            difficulties=self.DIFFICULTIES,
+            selected_categories=selected_categories,
+            selected_difficulty=selected_difficulty,
+            only_available=only_available,
+            has_filters=bool(selected_categories or selected_difficulty or only_available),
+            available_courses=available,
+            upcoming_courses=upcoming,
+        )
+        return context
 
 class TutoriaisView(TemplateView):
     template_name = "learning/tutoriais.html"
 
+    TUTORIALS = (
+        {
+            "title": "Usar o leitor de tela",
+            "description": "Veja como ativar e navegar pelo iZone usando NVDA, JAWS ou VoiceOver.",
+            "duration": "2 min",
+            "tema": "leitor-tela",
+            "dificuldade": "iniciante",
+            "steps": (
+                "Use D (NVDA), R (JAWS) ou o rotor no VoiceOver para saltar entre cabeçalho, busca, menu, conteúdo e rodapé.",
+                "Pressione H para navegar diretamente pelos títulos de seção da página.",
+                "Mantenha a opção “Falar ao navegar” desligada ao usar leitor de tela do sistema para evitar fala duplicada.",
+            ),
+            "doc_anchor": "leitores-de-tela",
+            "doc_label": "Ver detalhes sobre leitores de tela no guia de acessibilidade",
+        },
+        {
+            "title": "Teclas de atalho essenciais",
+            "description": "Navegue pelo iZone inteiro usando apenas o teclado.",
+            "duration": "2 min",
+            "tema": "navegacao",
+            "dificuldade": "iniciante",
+            "steps": (
+                "Pressione Tab na abertura da página e depois Enter em “Pular para o conteúdo principal”.",
+                "Use Tab e Shift + Tab para avançar e voltar entre links, botões e campos.",
+                "Use Enter ou Espaço para acionar botões e as setas para selecionar temas e velocidade de leitura.",
+            ),
+            "doc_anchor": "teclado",
+            "doc_label": "Ver tabela completa de teclas no guia de acessibilidade",
+        },
+        {
+            "title": "Configurações de contraste",
+            "description": "Ajuste o tema de cores e o tamanho da fonte para sua necessidade visual.",
+            "duration": "3 min",
+            "tema": "navegacao",
+            "dificuldade": "iniciante",
+            "steps": (
+                "Na barra do topo, escolha entre os 6 temas (Escuro, Claro, Alto contraste escuro/claro, Amarelo no preto e Sépia).",
+                "Use A+ e A- para ajustar a fonte de 100% até 200%, combinável com o zoom do navegador até 400%.",
+                "Se você estiver conectado à sua conta, as preferências ficam salvas automaticamente no perfil.",
+            ),
+            "doc_anchor": "temas",
+            "doc_label": "Ver descrição dos seis temas no guia de acessibilidade",
+        },
+        {
+            "title": "Leitura em voz alta integrada",
+            "description": "Ouça páginas inteiras, trechos selecionados e conteúdos em inglês.",
+            "duration": "5 min",
+            "tema": "idiomas",
+            "dificuldade": "intermediario",
+            "steps": (
+                "Selecione “Ouvir página” na barra de acessibilidade ou selecione um trecho antes para ouvir só a seleção.",
+                "Use o seletor de velocidade (0,5x a 2x) para ajustar o ritmo da narração.",
+                "Textos em inglês da NASA e do Dicionário são marcados com idioma próprio para troca automática de voz.",
+            ),
+            "doc_anchor": "barra-de-acessibilidade",
+            "doc_label": "Ver recursos da barra de acessibilidade no guia",
+        },
+    )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        tema = self.request.GET.get("tema", "").strip()
+        dificuldade = self.request.GET.get("dificuldade", "").strip()
+
+        tutorials = [
+            t
+            for t in self.TUTORIALS
+            if (not tema or t["tema"] == tema)
+            and (not dificuldade or t["dificuldade"] == dificuldade)
+        ]
+
+        context.update(
+            tutorials=tutorials,
+            selected_tema=tema,
+            selected_dificuldade=dificuldade,
+            has_filters=bool(tema or dificuldade),
+        )
+        return context
 
 class ComunidadeView(TemplateView):
     template_name = "learning/comunidade.html"

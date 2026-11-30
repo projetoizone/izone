@@ -1845,3 +1845,36 @@ class InstitutionalAndSearchPagesTests(TestCase):
         self.assertContains(
             response, f'href="{reverse("learning:astronomia")}?q=nasa"'
         )
+
+class NavigationAndCatalogTests(TestCase):
+    def test_active_pages_do_not_link_to_static_prototype_files(self):
+        broken_targets = (
+            "curso-detalhe.html",
+            "tutorial-detalhe.html",
+            "topico.html",
+            "busca.html",
+            "sobrenos.html",
+            "contato.html",
+            "termosdeuso.html",
+            "politica_privacidade.html",
+            ".pdf",
+        )
+        self.client.force_login(User.objects.create_user(username="ana", password=PASSWORD))
+        for name in ("learning:home", "learning:cursos", "learning:tutoriais", "learning:comunidade", "learning:meuperfil"):
+            html = self.client.get(reverse(name)).content.decode()
+            for target in broken_targets:
+                with self.subTest(page=name, target=target):
+                    self.assertNotIn(target, html)
+
+    def test_courses_filter_can_show_only_available_courses(self):
+        response = self.client.get(reverse("learning:cursos"), {"disponiveis": "1"})
+
+        self.assertContains(response, "Astronomia")
+        self.assertNotContains(response, "Em desenvolvimento")
+        self.assertNotContains(response, "Ciência de Dados")
+
+    def test_tutorials_filter_by_topic(self):
+        response = self.client.get(reverse("learning:tutoriais"), {"tema": "idiomas"})
+
+        self.assertContains(response, "Leitura em voz alta integrada")
+        self.assertNotContains(response, "Teclas de atalho essenciais")

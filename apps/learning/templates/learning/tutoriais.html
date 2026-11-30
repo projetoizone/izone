@@ -7,59 +7,55 @@
 <main id="conteudo-principal">
   <h1 class="page-title">TUTORIAIS RÁPIDOS E FOCADOS</h1>
 
-  <form style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+  <form method="get" action="{% url 'learning:tutoriais' %}" style="display:flex;gap:1rem;flex-wrap:wrap;align-items:end;margin-bottom:1.5rem;">
     <div class="field" style="margin-bottom:0;min-width:180px;">
       <label for="filtro-tema">Tema</label>
-      <select id="filtro-tema" name="tema" style="width:100%;min-height:44px;background:var(--bg-input);color:var(--text);border:2px solid var(--border);border-radius:8px;">
+      <select id="filtro-tema" name="tema" style="width:100%;min-height:44px;background:var(--bg-input);color:var(--text);border:2px solid var(--border);border-radius:8px;padding:0 0.5rem;">
         <option value="">Todos</option>
-        <option value="leitor-tela">Leitor de tela</option>
-        <option value="navegacao">Navegação</option>
-        <option value="idiomas">Idiomas</option>
+        <option value="leitor-tela" {% if selected_tema == "leitor-tela" %}selected{% endif %}>Leitor de tela</option>
+        <option value="navegacao" {% if selected_tema == "navegacao" %}selected{% endif %}>Navegação</option>
+        <option value="idiomas" {% if selected_tema == "idiomas" %}selected{% endif %}>Idiomas e leitura</option>
       </select>
     </div>
-    
+
     <div class="field" style="margin-bottom:0;min-width:180px;">
       <label for="filtro-dificuldade">Dificuldade</label>
-      <select id="filtro-dificuldade" name="dificuldade" style="width:100%;min-height:44px;background:var(--bg-input);color:var(--text);border:2px solid var(--border);border-radius:8px;">
+      <select id="filtro-dificuldade" name="dificuldade" style="width:100%;min-height:44px;background:var(--bg-input);color:var(--text);border:2px solid var(--border);border-radius:8px;padding:0 0.5rem;">
         <option value="">Todas</option>
-        <option value="iniciante">Iniciante</option>
-        <option value="intermediario">Intermediário</option>
+        <option value="iniciante" {% if selected_dificuldade == "iniciante" %}selected{% endif %}>Iniciante</option>
+        <option value="intermediario" {% if selected_dificuldade == "intermediario" %}selected{% endif %}>Intermediário</option>
       </select>
     </div>
+
+    <button type="submit" class="btn btn-outline">Filtrar</button>
+    {% if has_filters %}
+      <a class="btn btn-outline" href="{% url 'learning:tutoriais' %}">Limpar filtros</a>
+    {% endif %}
   </form>
 
-  <div class="card-grid">
-    <article class="card">
-      <h2>Usar o leitor de tela</h2>
-      
-      <p>Veja como ativar e navegar usando o leitor de tela do seu sistema.</p>
-      <p class="field-hint"><span aria-hidden="true">⏱</span><span class="sr-only">Duração:</span> 2 min</p>
-      <a class="btn btn-primary btn-block" href="tutorial-detalhe.html">Assistir agora<span class="sr-only">: Usar o leitor de tela</span></a>
-    </article>
-    
-    <article class="card">
-      <h2>Teclas de atalho essenciais</h2>
-      
-      <p>Navegue pelo iZone inteiro sem usar o mouse.</p>
-      <p class="field-hint"><span aria-hidden="true">⏱</span><span class="sr-only">Duração:</span> 2 min</p>
-      <a class="btn btn-primary btn-block" href="tutorial-detalhe.html">Assistir agora<span class="sr-only">: Teclas de atalho essenciais</span></a>
-    </article>
-    
-    <article class="card">
-      <h2>Configurações de contraste</h2>
-      
-      <p>Ajuste o contraste de cores para sua necessidade visual.</p>
-      <p class="field-hint"><span aria-hidden="true">⏱</span><span class="sr-only">Duração:</span> 3 min</p>
-      <a class="btn btn-primary btn-block" href="tutorial-detalhe.html">Assistir agora<span class="sr-only">: Configurações de contraste</span></a>
-    </article>
-    
-    <article class="card">
-      <h2>Navegação por voz</h2>
-      
-      <p>Comandos de voz para navegar e buscar conteúdos.</p>
-      <p class="field-hint"><span aria-hidden="true">⏱</span><span class="sr-only">Duração:</span> 5 min</p>
-      <a class="btn btn-primary btn-block" href="tutorial-detalhe.html">Assistir agora<span class="sr-only">: Navegação por voz</span></a>
-    </article>
-  </div>
+  {% if tutorials %}
+    <div class="card-grid">
+      {% for tutorial in tutorials %}
+        <article class="card">
+          <h2>{{ tutorial.title }}</h2>
+          <p>{{ tutorial.description }}</p>
+          <p class="field-hint"><span aria-hidden="true">⏱</span><span class="sr-only">Duração:</span> {{ tutorial.duration }}</p>
+
+          <details style="margin-bottom:0.75rem;">
+            <summary class="btn btn-primary btn-block">Ler passo a passo<span class="sr-only">: {{ tutorial.title }}</span></summary>
+            <ol class="doc-list" style="margin-top:0.75rem;list-style:decimal;">
+              {% for step in tutorial.steps %}
+                <li>{{ step }}</li>
+              {% endfor %}
+            </ol>
+          </details>
+
+          <a href="{% url 'learning:acessibilidade' %}#{{ tutorial.doc_anchor }}">{{ tutorial.doc_label }}</a>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>Nenhum tutorial corresponde aos filtros selecionados.</p>
+  {% endif %}
 </main>
 {% endblock %}

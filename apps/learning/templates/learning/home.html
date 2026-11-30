@@ -8,28 +8,36 @@
   <h1 class="page-title">BEM-VINDO AO IZONE</h1>
   <p class="lede">SUA PLATAFORMA DE APRENDIZADO ACESSÍVEL E INCLUSIVA.<br>EXPLORE NOSSO CONTEÚDO ADAPTADO PARA TODOS.</p>
 
-  <h2>Cursos em destaque</h2>
+  <h2>Recursos disponíveis</h2>
   <div class="card-grid">
     <article class="card">
-      <h3>Introdução à Programação</h3>
-      
-      <p>Aprenda lógica e linguagens como Python de forma acessível.</p>
-      <a class="btn btn-primary btn-block" href="curso-detalhe.html">Acessar curso<span class="sr-only">: Introdução à Programação</span></a>
+      <h3>Astronomia (Acervo NASA)</h3>
+      <p>Explore nebulosas, galáxias e planetas com imagens e descrições da NASA adaptadas para leitura assistida.</p>
+      <a class="btn btn-primary btn-block" href="{% url 'learning:astronomia' %}">Acessar curso<span class="sr-only">: Astronomia</span></a>
     </article>
-    
+
     <article class="card">
-      <h3>História do Brasil</h3>
-      
-      <p>Descubra a história do nosso país com materiais adaptados.</p>
-      <a class="btn btn-primary btn-block" href="curso-detalhe.html">Acessar curso<span class="sr-only">: História do Brasil</span></a>
+      <h3>Wikipédia em Português</h3>
+      <p>Pesquise artigos enciclopédicos em texto estruturado, com índice de seções e leitura em voz alta.</p>
+      <a class="btn btn-primary btn-block" href="{% url 'learning:wikipedia' %}">Acessar curso<span class="sr-only">: Wikipédia</span></a>
     </article>
-    
+
     <article class="card">
-      <h3>Geografia Global</h3>
-      
-      <p>Explore o mundo e suas culturas através de recursos visuais assistidos.</p>
-      <a class="btn btn-primary btn-block" href="curso-detalhe.html">Acessar curso<span class="sr-only">: Geografia Global</span></a>
+      <h3>Dicionário de Inglês</h3>
+      <p>Consulte definições, transcrições fonéticas, áudios de pronúncia e exemplos de uso em inglês.</p>
+      <a class="btn btn-primary btn-block" href="{% url 'learning:dictionary' %}">Acessar curso<span class="sr-only">: Dicionário de Inglês</span></a>
+    </article>
+
+    <article class="card">
+      <h3>Soletrando em Braille</h3>
+      <p>Ouça palavras em português, pratique a ortografia e visualize cada letra em células Braille.</p>
+      <a class="btn btn-primary btn-block" href="{% url 'spelling:game' %}">Acessar jogo<span class="sr-only">: Soletrando</span></a>
     </article>
   </div>
+
+  <p style="margin-top:1.75rem;">
+    <a class="btn btn-outline" href="{% url 'learning:cursos' %}">Explorar catálogo completo de cursos</a>
+  </p>
+
 </main>
 {% endblock %}
