@@ -46,6 +46,9 @@ class PublicPagesTests(TestCase):
         ("learning:astronomia", "learning/astronomia.html"),
         ("learning:wikipedia", "learning/wikipedia.html"),
         ("learning:dictionary", "learning/dictionary.html"),
+        ("learning:busca", "learning/busca.html"),
+        ("learning:sobre", "learning/sobre.html"),
+        ("learning:privacidade", "learning/privacidade.html"),
     )
 
     def test_pages_render(self):
@@ -1813,4 +1816,32 @@ class DictionaryApiTests(TestCase):
 
         self.assertContains(
             response, f'data-definition-url="{reverse("learning:get_definition")}"'
+        )
+
+
+class InstitutionalAndSearchPagesTests(TestCase):
+    def test_root_redirects_to_home(self):
+        response = self.client.get("/")
+
+        self.assertRedirects(response, reverse("learning:home"))
+
+    def test_footer_links_point_to_real_pages(self):
+        response = self.client.get(reverse("learning:home"))
+
+        for name in ("learning:sobre", "learning:acessibilidade", "learning:privacidade"):
+            with self.subTest(page=name):
+                self.assertContains(response, f'href="{reverse(name)}"')
+
+        self.assertNotContains(response, "Todos os direitos reservados")
+
+    def test_search_filters_available_resources_and_links_to_apis(self):
+        response = self.client.get(reverse("learning:busca"), {"q": "nasa"})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Astronomia (Acervo NASA)")
+        self.assertContains(
+            response, f'href="{reverse("learning:wikipedia")}?q=nasa"'
+        )
+        self.assertContains(
+            response, f'href="{reverse("learning:astronomia")}?q=nasa"'
         )
