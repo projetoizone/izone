@@ -3,7 +3,17 @@
 .hear-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .hear-row .field-hint { margin: 0; font-weight: 700; }
 .game-form { margin-top: 1.25rem; }
-.game-status { font-weight: 700; }
+/* o retorno do jogo fica num painel com uma barra na cor de destaque, e a pontuação numa pílula */
+.game-status {
+  margin: 1.25rem 0 0.75rem; padding: 0.75rem 1rem;
+  font-weight: 700; background: var(--surface-2);
+  border-left: 0.3125rem solid var(--indicator); border-radius: var(--radius-sm);
+}
+.game-status + p {
+  align-self: flex-start; /* o cartão é uma coluna flex: sem isto, a pílula ocupa a largura toda */
+  margin: 0 0 1rem; padding: 0.25rem 0.875rem;
+  font-weight: 700; border: 1px solid var(--border); border-radius: 999px;
+}
 
 .braille-display {
   display: flex;
@@ -11,7 +21,10 @@
   gap: 1.125rem;
   align-items: center;
   min-height: 7rem; /* a área não pula quando a primeira letra aparece */
-  padding: 1.25rem 0;
+  padding: 1.25rem;
+  background: var(--bg);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
 }
 
 .braille-cell {

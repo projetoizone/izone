@@ -187,6 +187,8 @@ h1 { font-size: 2.25rem; font-weight: 800; line-height: 1.15; letter-spacing: -0
 h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; margin: 2.25rem 0 0.875rem; }
 h3, h4 { font-size: 1.1875rem; font-weight: 700; line-height: 1.3; margin: 0 0 0.5rem; }
 .lede { font-size: 1.1875rem; line-height: 1.55; color: var(--text-muted); max-width: 60ch; margin: 0 0 2.25rem; }
+/* texto corrido: linhas de até 72 caracteres, mais fáceis de acompanhar até o fim (WCAG 1.4.8) */
+main > p, main > section > p, main .doc-list { max-width: 72ch; }
 
 /* Utilitários */
 .sr-only {
@@ -418,6 +420,8 @@ a.card:hover, a.card:focus-visible { transform: translateY(-2px); box-shadow: va
 .card-grid > .card > .btn:last-child { margin-top: auto; }
 .card-grid > .card > p { margin: 0 0 1.25rem; color: var(--text-muted); }
 .card-grid > .card:only-child { max-width: 32rem; }
+/* recursos planejados: borda tracejada e sem sombra, para não parecerem disponíveis */
+.card-soon { border-style: dashed; border-color: var(--border); box-shadow: none; background: transparent; }
 
 /* conteudo com barra lateral: lado a lado quando cabe, um embaixo do outro quando nao cabe */
 .with-sidebar { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
@@ -445,7 +449,8 @@ a.card:hover, a.card:focus-visible { transform: translateY(-2px); box-shadow: va
 
 /* Documentação (página de acessibilidade) */
 .section-nav { margin-bottom: 1.5rem; }
-.section-nav ul { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.section-nav ul { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.section-nav .btn { border-radius: 999px; padding: 0.5rem 1.125rem; font-weight: 600; }
 .doc-list { list-style: disc; padding-left: 1.5rem; }
 .doc-list li { margin-bottom: 0.4rem; }
 .key-table {
@@ -465,6 +470,17 @@ kbd {
   font-family: inherit; font-size: 0.9em; font-weight: 700; line-height: 1.5; text-align: center;
 }
 
+/* Página inicial: o título e a apresentação ficam num painel com um brilho na cor de destaque.
+   Nos temas de alto contraste e no amarelo, --accent-soft é transparente e o painel fica liso. */
+.hero {
+  margin: 0 0 2.5rem; padding: 2.5rem clamp(1.25rem, 4vw, 3rem);
+  background: radial-gradient(120% 140% at 0% 0%, var(--accent-soft), transparent 60%), var(--bg-elevated);
+  border: var(--card-border-width) solid var(--border-subtle); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.hero .page-title { font-size: clamp(1.875rem, 4vw, 3rem); }
+.hero .lede { margin-bottom: 0; }
+
 /* Avisos: pesquisa não concluída e erros do formulário. A borda grossa à esquerda marca o aviso
    além da cor (WCAG 1.4.1) */
 .notice { border-left: 0.375rem solid var(--danger); }
@@ -476,6 +492,14 @@ kbd {
 }
 .field-error-block .field-error { margin: 0; }
 
+/* Voltar aos resultados: uma seta para a esquerda antes do texto */
+.back-link { margin: 0 0 1rem; }
+.back-link a { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 600; }
+.back-link a::before {
+  content: ""; flex: none; width: 1em; height: 1em; background-color: currentColor; transform: scaleX(-1);
+  -webkit-mask: var(--icon-arrow) center / contain no-repeat; mask: var(--icon-arrow) center / contain no-repeat;
+}
+
 /* Paginação: as setas mostram a direção, e Próxima página fica sempre à direita */
 li:has(> .btn[rel="next"]) { margin-left: auto; }
 .btn[rel="prev"]::before, .btn[rel="next"]::after {
@@ -486,7 +510,8 @@ li:has(> .btn[rel="next"]) { margin-left: auto; }
 
 /* no modo de alto contraste do sistema, os ícones usam a cor do texto do sistema */
 @media (forced-colors: active) {
-  .search-box::before, summary.btn::after, .btn[rel]::before, .btn[rel]::after, .space-topics a::before {
+  .search-box::before, summary.btn::after, .btn[rel]::before, .btn[rel]::after, .space-topics a::before,
+  .back-link a::before {
     forced-color-adjust: none; background-color: CanvasText;
   }
 }

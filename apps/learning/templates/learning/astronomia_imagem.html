@@ -4,16 +4,17 @@
 {% block title %}{% if image %}{{ image.title }}{% elif error %}Imagem indisponível{% else %}Imagem não encontrada{% endif %} - Imagens astronômicas{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/astronomia.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'css/astronomia.css' %}?v=3">
 {% endblock %}
 
 {% block content %}
 <main id="conteudo-principal">
-  <p class="space-back"><a href="{{ back_url }}">{% if back_to_results %}Voltar aos resultados{% else %}Pesquisar imagens astronômicas{% endif %}</a></p>
+  <p class="space-back back-link"><a href="{{ back_url }}">{% if back_to_results %}Voltar aos resultados{% else %}Pesquisar imagens astronômicas{% endif %}</a></p>
 
   {% if image %}
   <h1 class="page-title" lang="en">{{ image.title }}</h1>
 
+  <div class="space-layout">
   {% with shown=image.shown %}{% if shown %}
   <figure class="space-figure">
     {# o texto alternativo identifica a imagem; a descricao completa vem logo abaixo, com titulo proprio #}
@@ -21,6 +22,7 @@
     <figcaption>Crédito: {{ image.credit }}</figcaption>
   </figure>
   {% endif %}{% endwith %}
+  <div class="space-details">
 
   <dl class="space-facts">
     {% if image.created %}<div><dt>Data</dt><dd>{{ image.created|date:"d/m/Y" }}</dd></div>{% endif %}
@@ -47,6 +49,8 @@
   {% endif %}
 
   <p class="space-source">Fonte: <a href="{{ image.details_url }}">esta imagem na NASA Image and Video Library</a>.</p>
+  </div>
+  </div>
   {% elif error %}
   <h1 class="page-title">Imagem indisponível</h1>
   <p>{{ error }}</p>
