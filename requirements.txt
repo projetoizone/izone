@@ -17,6 +17,10 @@ gunicorn==27.0.1
     # via izone
 idna==3.20
     # via requests
+psycopg==3.3.9
+    # via izone
+psycopg-binary==3.3.9 ; implementation_name != 'pypy'
+    # via psycopg
 python-dotenv==1.2.4
     # via izone
 requests==2.34.2
@@ -24,7 +28,9 @@ requests==2.34.2
 sqlparse==0.6.1
     # via django
 tzdata==2026.6 ; sys_platform == 'win32'
-    # via django
+    # via
+    #   django
+    #   psycopg
 urllib3==2.8.0
     # via requests
 whitenoise==6.12.0
