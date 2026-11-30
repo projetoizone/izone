@@ -58,9 +58,9 @@ def _fetch(word):
         data = response.json()
     except DictionaryError:
         raise
-    except requests.Timeout as error:
+    except requests.exceptions.Timeout as error:
         raise DictionaryError(TIMEOUT_ERROR, status=504) from error
-    except requests.RequestException as error:
+    except requests.exceptions.RequestException as error:
         raise DictionaryError(UNAVAILABLE, status=502) from error
     except ValueError as error:
         raise DictionaryError(UNEXPECTED_RESPONSE, status=502) from error
