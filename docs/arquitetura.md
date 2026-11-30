@@ -42,7 +42,7 @@ flowchart LR
     paginas["Páginas HTML e CSS<br/>(temas de contraste)"]
     a11y["accessibility.js<br/>barra de acessibilidade<br/>e leitura em voz alta"]
     dictjs["dictionary.js"]
-    gamejs["game.js"]
+    gamejs["game.js<br/>e as classes do jogo<br/>(public/js/spelling/)"]
     fala[("Web Speech API")]
     local[("localStorage")]
   end
@@ -52,6 +52,7 @@ flowchart LR
     urls["config/urls.py"]
     subgraph learning["apps/learning"]
       lviews["views.py"]
+      dict[dictionary.py]
       nasa["nasa_images.py"]
       wiki["wikipedia.py"]
     end
@@ -77,10 +78,11 @@ flowchart LR
   paginas -- "pedidos HTTP" --> urls
   urls --> lviews & aviews & sviews
   lviews --> templates
+  lviews --> dict --> apidict
   lviews --> nasa --> apinasa
   lviews --> wiki --> apiwiki
   lviews -- "requests" --> apidict
-  nasa & wiki --> cache
+  nasa & wiki & dict --> cache
   sviews --> dicab --> apidicab
   aviews --> models --> banco
   dictjs -- "fetch, JSON" --> lviews
@@ -104,14 +106,16 @@ flowchart LR
 | `apps/spelling/` | O jogo Soletrando, com as palavras do Dicionário Aberto e a escrita em Braille. Também é usado na disciplina de TAPOO |
 | `public/html/` | O layout comum `base.html`: link para pular ao conteúdo, cabeçalho com a barra de acessibilidade, menu, região de avisos para leitores de tela e rodapé |
 | `public/css/` | `style.css` com os seis temas de cores em variáveis CSS e o layout responsivo, e uma folha por página |
-| `public/js/` | `accessibility.js` (barra de acessibilidade e leitura em voz alta), `dictionary.js` e `game.js` |
+| `public/js/` | `accessibility.js` (barra de acessibilidade e leitura em voz alta), `dictionary.js` e `game.js`, que monta o jogo a partir das classes de `public/js/spelling/` (Braille, desafios, pontuação, fala, modelo e interface) |
 | `prototype/` | O protótipo estático da Entrega 2, publicado no GitHub Pages. Usa o mesmo `accessibility.js` |
 
 ### Rotas
 
 | Rota | View | Resposta |
 |---|---|---|
+| `/` | `HomeView` | Página inicial |
 | `/learning/` | `HomeView` | Página inicial |
+| `/learning/busca/` | `BuscaView` | Página de busca |
 | `/learning/cursos` | `CursosView` | Lista de cursos |
 | `/learning/cursos/astronomia` | `AstronomiaView` | Pesquisa no acervo da NASA |
 | `/learning/cursos/astronomia/<nasa_id>` | `AstronomiaImagemView` | Uma imagem da NASA com descrição e créditos |
@@ -125,6 +129,8 @@ flowchart LR
 | `/accounts/update-preferences` | `UpdatePreferencesView` | Salva tema, contraste e tamanho da fonte na conta (POST) |
 | `/spelling/game` | `GameView` | Jogo Soletrando |
 | `/spelling/api/desafio` | `challenge` | JSON com a palavra e a definição da rodada |
+| `/learning/sobre/` | `SobreView` | Informações sobre o projeto iZone |
+| `/learning/privacidade/` | `PrivacidadeView` | Informações sobre privacidade |
 | `/admin/` | Admin do Django | Administração |
 
 ## Integração com as APIs de dados abertos

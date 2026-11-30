@@ -1,6 +1,6 @@
 # izone
 
-A documentação do projeto (arquitetura, plano e relatório de testes, refatorações) está em [`docs/`](docs/README.md).
+A documentação do projeto (arquitetura, plano e relatório de testes, refatorações, relatório final e roteiro da apresentação) está em [`docs/`](docs/README.md).
 
 ## Testes
 
