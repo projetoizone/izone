@@ -24,3 +24,11 @@ docker run --rm -p 8000:8000 -e DJANGO_SECRET_KEY=qualquer-chave -e DJANGO_ALLOW
 e abra http://localhost:8000/learning/. A imagem aceita as mesmas variáveis do `.env.example`, mais `PORT` (a porta, 8000 se não vier) e `WEB_CONCURRENCY` (o número de processos do gunicorn, 1 se não vier). O container roda as migrações ao iniciar. Sem `DATABASE_URL`, o banco é um SQLite dentro do container, que se perde quando o container é recriado.
 
 O CI monta a imagem e testa o container em cada pull request. Em cada push na `main`, depois que os testes e o container passam, ele publica a imagem em `ghcr.io/projetoizone/izone`, com as tags `sha-<commit>` e `latest`.
+
+## Acessibilidade (pa11y-ci)
+
+Com o servidor Django em execução (`uv run python manage.py runserver 127.0.0.1:8000`):
+
+```sh
+npx pa11y-ci --config .pa11yci.json --json > pa11y-report.json
+uv run python scripts/pa11y_report.py pa11y-report.json pa11y-report

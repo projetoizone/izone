@@ -26,5 +26,10 @@ db.*
 # Static
 staticfiles/
 
+# Accessibility reports
+pa11y-report/
+pa11y-report.json
+django-server.log
+
 # Others
 __ignore__

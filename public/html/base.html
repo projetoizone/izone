@@ -99,6 +99,7 @@
                 {% if request.path == busca_url %}value="{{ request.GET.q|default:'' }}"{% endif %}
                 placeholder="Pesquisar cursos, tópicos e tutoriais"
             >
+            <button type="submit" class="a11y-btn">Buscar</button>
         </form>
     </div>
 

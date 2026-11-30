@@ -59,6 +59,62 @@ jobs:
         with:
           name: coverage-html
           path: htmlcov/
+  accessibility:
+    name: Accessibility (pa11y-ci)
+    runs-on: ubuntu-latest
+    env:
+      DJANGO_SECRET_KEY: "ci-dummy-secret-key-for-testing-only"
+      DJANGO_DEBUG: "true"
+      DJANGO_ALLOWED_HOSTS: "127.0.0.1,localhost"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          python-version: "3.13"
+
+      - name: Install Python dependencies
+        run: uv sync
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pa11y-ci
+        run: npm install --no-save pa11y-ci
+
+      - name: Prepare database
+        run: uv run python manage.py migrate --noinput
+
+      - name: Run pa11y-ci against Django server
+        id: pa11y
+        run: |
+          uv run python manage.py runserver 127.0.0.1:8000 --noreload > django-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID || true' EXIT
+
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8000/learning/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+          set +e
+          npx pa11y-ci --config .pa11yci.json --json > pa11y-report.json
+          STATUS=$?
+          set -e
+
+          uv run python scripts/pa11y_report.py pa11y-report.json pa11y-report "$GITHUB_STEP_SUMMARY"
+          cp pa11y-report.json pa11y-report/pa11y-report.json
+          exit $STATUS
+
+      - name: Upload accessibility report
+        if: ${{ !cancelled() && steps.pa11y.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: pa11y-report
+          path: pa11y-report/
 
   image:
     name: Docker image
