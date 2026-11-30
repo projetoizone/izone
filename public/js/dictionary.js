@@ -16,12 +16,18 @@
 
     const definitionUrl = form.dataset.definitionUrl;
 
+    const speakWordButton = document.getElementById("speakWordButton");
+    let currentWord = "";
+
     // Cria um elemento HTML com texto e classes.
-    function createElement(tag, className, text = "") {
+    function createElement(tag, className, text = "", lang = "") {
         const element = document.createElement(tag);
 
         if (className) {
             element.className = className;
+        }
+        if (lang) {
+            element.lang = lang;
         }
 
         element.textContent = text;
@@ -58,7 +64,7 @@
             }
 
             list.appendChild(
-                createElement("li", "dictionary-term", word)
+                createElement("li", "dictionary-term", word, "en")
             );
         });
 
@@ -74,13 +80,19 @@
             return null;
         }
 
+        const normalized = value.startsWith("//") ? `https:${value}` : value;
+
         try {
-            const url = new URL(value);
+            const url = new URL(normalized);
 
             return url.protocol === "https:" ? url.href : null;
         } catch {
             return null;
         }
+    }
+
+    function updatePhoneticsVisibility() {
+        //phoneticsSection.hidden = displayPhonetics.childElementCount === 0;
     }
 
     // Apresenta as pronúncias fonéticas e seus respectivos áudios.
@@ -94,14 +106,12 @@
             )
             : [];
 
-        phoneticsSection.hidden = validPhonetics.length === 0;
-
         validPhonetics.forEach((phonetic, index) => {
             const item = createElement("li", "phonetic-card");
 
             if (phonetic.text) {
                 item.appendChild(
-                    createElement("p", "phonetic-text", phonetic.text)
+                    createElement("p", "phonetic-text", phonetic.text, "en")
                 );
             }
 
@@ -112,19 +122,37 @@
                     const audio = createElement("audio", "phonetic-audio");
 
                     audio.controls = true;
-                    audio.preload = "none";
+                    audio.preload = "metadata";
                     audio.src = audioUrl;
                     audio.setAttribute(
                         "aria-label",
                         `Áudio da pronúncia ${index + 1}`
                     );
 
+                    const removeBrokenAudio = () => {
+                        audio.remove();
+                        if (item.childElementCount === 0) {
+                            item.remove();
+                        }
+                        updatePhoneticsVisibility();
+                    };
+                    audio.addEventListener("error", removeBrokenAudio);
+                    audio.addEventListener("loadedmetadata", () => {
+                        if (!Number.isFinite(audio.duration) || audio.duration <= 0) {
+                            removeBrokenAudio();
+                        }
+                    });
+
                     item.appendChild(audio);
                 }
             }
 
-            displayPhonetics.appendChild(item);
+            if (item.childElementCount > 0) {
+                displayPhonetics.appendChild(item);
+            }
         });
+
+        updatePhoneticsVisibility();
     }
 
     // Apresenta os significados agrupados por classe gramatical.
@@ -149,7 +177,8 @@
             const partOfSpeech = createElement(
                 "h4",
                 "meaning-part-of-speech",
-                meaning.part_of_speech || "Classe gramatical não informada"
+                meaning.part_of_speech || "Classe gramatical não informada",
+                meaning.part_of_speech ? "en" : ""
             );
 
             meaningArticle.appendChild(partOfSpeech);
@@ -185,7 +214,8 @@
                     createElement(
                         "p",
                         "definition-text",
-                        definition.definition || "Definição indisponível."
+                        definition.definition || "Definição indisponível.",
+                        definition.definition ? "en" : ""
                     )
                 );
 
@@ -193,7 +223,8 @@
                     const example = createElement(
                         "blockquote",
                         "definition-example",
-                        definition.example
+                        definition.example,
+                        "en"
                     );
 
                     definitionItem.appendChild(example);
@@ -291,13 +322,28 @@
 
     // Atualiza a interface com os dados recebidos do Django.
     function renderDictionary(data) {
-        displayWord.textContent = data.word || input.value;
+        currentWord = data.word || input.value.trim();
+        displayWord.textContent = currentWord;
+
+        if (speakWordButton) {
+            speakWordButton.hidden = !("speechSynthesis" in window) || !currentWord;
+        }
 
         renderPhonetics(data.phonetics);
         renderMeanings(data.meanings);
         renderSources(data);
 
         result.hidden = false;
+    }
+
+    if (speakWordButton) {
+        speakWordButton.addEventListener("click", () => {
+            if (!currentWord) return;
+            const utterance = window.izone?.speak?.(currentWord, "en-US");
+            if (!utterance) {
+                announce("A leitura em voz alta não é suportada neste navegador.", true);
+            }
+        });
     }
 
     // Consulta o endpoint do Django.
@@ -346,4 +392,10 @@
             form.removeAttribute("aria-busy");
         }
     });
+
+    const initialWord = new URLSearchParams(window.location.search).get("word")?.trim();
+    if (initialWord) {
+        input.value = initialWord;
+        form.requestSubmit();
+    }
 })();

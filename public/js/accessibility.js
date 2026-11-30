@@ -23,13 +23,13 @@ const tts = {
 // Devolve a fala (SpeechSynthesisUtterance), para a pagina acompanhar o inicio, o fim e os erros,
 // ou null quando o navegador nao tem voz
 window.izone = window.izone || {};
-window.izone.speak = (text) => {
+window.izone.speak = (text, lang) => {
   if (!("speechSynthesis" in window) || !text) return null;
   tts.pauseReading();
   speechSynthesis.cancel();
   const savedRate = parseFloat(localStorage.getItem("izone-tts-rate"));
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = root.lang || "pt-BR";
+  utterance.lang = lang || root.lang || "pt-BR";
   utterance.rate = RATES.includes(savedRate) ? savedRate : 1;
   utterance.onend = utterance.onerror = () => {
     if (tts.current === utterance) tts.current = null;
