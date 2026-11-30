@@ -21,6 +21,7 @@ Algumas refatorações vieram junto com uma correção ou uma funcionalidade nov
 | R9 | Mover as chamadas ao Dicionário Aberto do navegador para o servidor | `apps/spelling/`, `public/js/game.js` | #53 |
 | R10 | Tirar a configuração do código | `config/settings.py` | #54, #56 |
 | R11 | Dividir o `game.js` em classes | `public/js/game.js`, `public/js/spelling/` | #55 |
+| R12 | Remover templates sem rota (*Código Morto*)| `learning/curso-detalhe.html`, `learning/tutorial-detalhe.html` e `learning/login.html` | #59 |
 
 ## R1. Dividir o backend em três apps
 
@@ -116,6 +117,14 @@ Algumas refatorações vieram junto com uma correção ou uma funcionalidade nov
 - **Garantia:** os testes automáticos do Soletrando passaram no CI antes e depois. Como o JavaScript não tem testes automáticos, o jogo foi conferido no Chrome em 30/11, com o Dicionário Aberto de verdade: errar e acertar a palavra, a pontuação, a definição depois do acerto, o foco indo para "Próxima palavra" e voltando ao campo de resposta na rodada seguinte, sem erros no console. O comportamento ficou o mesmo, inclusive a função `focusIfLost()` da R4, que virou um método da `GameView`.
 - **Pull request:** #55, feito para a disciplina de TAPOO e incorporado em 30/11.
 
+## R12. Remover templates sem rota (*Código Morto*)
+
+- **Problema:** `learning/curso-detalhe.html`, `learning/tutorial-detalhe.html` e `learning/login.html` nunca eram utilizados.
+- **Refatoração:** remocão dos arquivos.
+- **Resultado:** melhor organização de arquivos e sem necessidade de manter código não utilizado
+- **Garantia:**  os testes automáticos passaram no CI antes e depois.
+- **Pull request:** #59
+
 ## Próximas refatorações
 
 Encontradas durante esta entrega, e planejadas para a evolução do projeto:
@@ -125,5 +134,4 @@ Encontradas durante esta entrega, e planejadas para a evolução do projeto:
 | *Mover Função*: tirar a consulta à Free Dictionary API de `views.py` para um módulo `dictionary.py` | É a única integração cuja consulta fica dentro da *view* | Todas as APIs no mesmo padrão: um módulo por API, testável sozinho |
 | *Extrair Módulo*: um cliente HTTP comum | A NASA e a Wikipédia usam `urllib`, os dicionários usam `requests`, e cada módulo repete o tempo limite e a tradução dos erros. Só dois deles têm cache | Um só lugar para o tempo limite, o User-Agent, o cache e as mensagens de erro |
 | Dividir `apps/learning/tests.py` | O arquivo passou de 1.700 linhas | Testes organizados por funcionalidade, num pacote `tests/` |
-| *Remover Código Morto*: templates sem rota | `learning/curso-detalhe.html`, `learning/tutorial-detalhe.html` e `learning/login.html` não são usados por nenhuma rota | Menos código para manter |
 | *Renomear*: `create_user_prefences` | Erro de digitação no nome do sinal | Nome correto, fácil de encontrar |

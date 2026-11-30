@@ -36,7 +36,7 @@ Garantir que cada história de usuário atenda aos seus critérios de aceitaçã
 
 - **Testes automáticos:** o executor de testes do Django (`unittest`), com o banco de testes em SQLite.
 - **Cobertura:** coverage.py com cobertura de ramos (`branch = true`), medida sobre `apps/` e `config/`. O resumo aparece em cada execução do CI, e o relatório completo fica disponível para download.
-- **Integração contínua:** GitHub Actions (`.github/workflows/ci.yml`) com três jobs: `tests`, `image` e `publish`.
+- **Integração contínua:** GitHub Actions (`.github/workflows/ci.yml`) com quatro jobs: `tests`, `image`, `publish` e pa11y-ci.
 - **Testes manuais:** Google Chrome com as ferramentas de desenvolvedor (árvore de acessibilidade, emulação de larguras) e leitores de tela: NVDA no Windows ou Orca no Linux.
 - **Comandos:**
 
@@ -83,7 +83,7 @@ A desvantagem é que uma mudança na API real não quebra nenhum teste automáti
 
 ## Matriz de rastreabilidade
 
-As classes de teste estão em `apps/learning/tests.py`, `apps/accounts/tests.py` e `apps/spelling/tests.py`.
+As classes de teste estão em `apps/learning/tests/`, `apps/accounts/tests.py` e `apps/spelling/tests.py`.
 
 | História | Critérios de aceitação | Testes automáticos | Roteiros manuais |
 |---|---|---|---|

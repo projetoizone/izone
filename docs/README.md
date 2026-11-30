@@ -17,6 +17,7 @@
 | Relatório dos testes realizados | [Relatório de testes](relatorio-de-testes.md) |
 | Relatório de refatorações | [Refatorações](refatoracoes.md) |
 | Código-fonte atualizado | Este repositório, na branch `main`: <https://github.com/projetoizone/izone> |
+| Diagramas UML (classes, casos de uso, atividades e estados)| [Diagramas UML](diagramas-uml.md) |
 
 ## Solução implementada
 

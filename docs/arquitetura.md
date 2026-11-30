@@ -52,6 +52,7 @@ flowchart LR
     urls["config/urls.py"]
     subgraph learning["apps/learning"]
       lviews["views.py"]
+      dict[dictionary.py]
       nasa["nasa_images.py"]
       wiki["wikipedia.py"]
     end
@@ -77,10 +78,11 @@ flowchart LR
   paginas -- "pedidos HTTP" --> urls
   urls --> lviews & aviews & sviews
   lviews --> templates
+  lviews --> dict --> apidict
   lviews --> nasa --> apinasa
   lviews --> wiki --> apiwiki
   lviews -- "requests" --> apidict
-  nasa & wiki --> cache
+  nasa & wiki & dict --> cache
   sviews --> dicab --> apidicab
   aviews --> models --> banco
   dictjs -- "fetch, JSON" --> lviews
@@ -111,7 +113,9 @@ flowchart LR
 
 | Rota | View | Resposta |
 |---|---|---|
+| `/` | `HomeView` | Página inicial |
 | `/learning/` | `HomeView` | Página inicial |
+| `/learning/busca/` | `BuscaView` | Página de busca |
 | `/learning/cursos` | `CursosView` | Lista de cursos |
 | `/learning/cursos/astronomia` | `AstronomiaView` | Pesquisa no acervo da NASA |
 | `/learning/cursos/astronomia/<nasa_id>` | `AstronomiaImagemView` | Uma imagem da NASA com descrição e créditos |
@@ -125,6 +129,8 @@ flowchart LR
 | `/accounts/update-preferences` | `UpdatePreferencesView` | Salva tema, contraste e tamanho da fonte na conta (POST) |
 | `/spelling/game` | `GameView` | Jogo Soletrando |
 | `/spelling/api/desafio` | `challenge` | JSON com a palavra e a definição da rodada |
+| `/learning/sobre/` | `SobreView` | Informações sobre o projeto iZone |
+| `/learning/privacidade/` | `PrivacidadeView` | Informações sobre privacidade |
 | `/admin/` | Admin do Django | Administração |
 
 ## Integração com as APIs de dados abertos

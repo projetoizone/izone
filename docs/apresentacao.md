@@ -11,7 +11,7 @@ Roteiro da apresentação da Entrega 5: a ordem dos assuntos, a demonstração a
 | 3. As APIs de dados abertos | 1 min | Wikipédia em português, acervo de imagens da NASA, Free Dictionary API e Dicionário Aberto. A troca da APOD, que deixou de funcionar |
 | 4. Arquitetura | 1,5 min | Django no padrão MVC, páginas geradas no servidor, um módulo por API, cache de 1 hora, acessibilidade no layout comum. A figura de componentes da [arquitetura](arquitetura.md#componentes) |
 | 5. Demonstração ao vivo | 6 min | O [roteiro abaixo](#demonstração-ao-vivo) |
-| 6. Qualidade | 1,5 min | 148 testes, 98% de cobertura, CI em cada pull request, imagem Docker publicada a cada merge, critérios da WCAG 2.2 verificados |
+| 6. Qualidade | 1,5 min | 155 testes, 97% de cobertura, CI em cada pull request, imagem Docker publicada a cada merge, critérios da WCAG 2.2 verificados |
 | 7. Resultados e próximos passos | 2 min | O planejado e o entregue, os desafios superados e as melhorias futuras, do [relatório final](relatorio-final.md) |
 | Perguntas | 0,5 min | As [perguntas prováveis](#perguntas-prováveis) |
 

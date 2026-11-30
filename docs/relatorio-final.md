@@ -10,8 +10,8 @@ O iZone é uma plataforma web de estudos para pessoas com deficiência visual ou
 |---|---|
 | APIs de dados abertos integradas | 4: Wikipédia em português, NASA Image and Video Library, Free Dictionary API e Dicionário Aberto |
 | Histórias de usuário | 17 das 19 implementadas, uma delas (#19) em parte |
-| Testes automáticos | 148, todos passando |
-| Cobertura de código | 98% das linhas e ramos |
+| Testes automáticos | 155, todos passando |
+| Cobertura de código | 97% das linhas e ramos |
 | Execuções do CI (15/11 a 30/11) | 45, das quais 43 passaram e 2 falharam, ambas corrigidas antes do merge |
 | Pull requests incorporados | 29 |
 | Defeitos encontrados pelos testes, pelos roteiros manuais e pelo CI | 10, todos corrigidos (ver o [relatório de testes](relatorio-de-testes.md#defeitos-encontrados)) |
@@ -85,7 +85,7 @@ Os recursos que vão além da WCAG respondem ao que o levantamento com usuários
 
 ### Qualidade do código e do processo
 
-- **Testes.** Os 148 testes cobrem 98% do código Python. Cada integração com API tem testes para os casos de erro: tempo esgotado, API fora do ar, resposta inválida, palavra ou página inexistente. Os testes nunca chamam as APIs reais (ver [Dublês das APIs](plano-de-testes.md#dublês-das-apis)).
+- **Testes.** Os 155 testes cobrem 97% do código Python. Cada integração com API tem testes para os casos de erro: tempo esgotado, API fora do ar, resposta inválida, palavra ou página inexistente. Os testes nunca chamam as APIs reais (ver [Dublês das APIs](plano-de-testes.md#dublês-das-apis)).
 - **Integração contínua.** Desde a criação do CI (PR #38, 15/11), todos os pull requests incorporados passaram nos testes do CI antes do merge. As duas falhas do CI (uma dependência faltando e uma variável de ambiente faltando) foram corrigidas antes do merge.
 - **Defeitos.** Os testes, os roteiros manuais e o CI encontraram 10 defeitos, todos corrigidos. Três deles estavam na `main` desde antes do CI e foram encontrados quando os primeiros testes de contas e preferências foram escritos.
 - **Refatoração.** Onze refatorações, cada uma com a forma de garantir que o comportamento não mudou: os testes automáticos antes e depois, desde que o CI existe, e os roteiros manuais no JavaScript (ver o [relatório de refatorações](refatoracoes.md)). A última, em 30/11, dividiu o jogo Soletrando em 14 classes.
@@ -131,14 +131,13 @@ Os recursos que vão além da WCAG respondem ao que o levantamento com usuários
 | Melhoria | Motivo |
 |---|---|
 | Hospedar a aplicação num serviço de containers, com um banco gerenciado | A imagem já é publicada a cada merge; falta escolher o serviço e criar as contas |
-| Corrigir a pesquisa geral do cabeçalho | Hoje ela leva a uma página inexistente. A correção está em desenvolvimento |
 | Implementar as histórias #22 (países) e #23 (obras de arte) | Completam as áreas de conhecimento da Entrega 1. O REST Countries v5 precisa de uma chave, e o Met Museum, da nova pesquisa `/v1.1/search` |
 | Completar a história #19 | Editar e excluir a conta pela própria plataforma e guardar o progresso nos conteúdos |
 | Testar com usuários de leitores de tela | Sessões com pessoas cegas e com baixa visão, com NVDA, Orca, VoiceOver e TalkBack |
 | Testes automáticos do JavaScript e auditoria automática de acessibilidade no CI | O JavaScript da barra de acessibilidade e do jogo só é verificado pelos roteiros manuais. Uma auditoria automática (pa11y-ci) está em desenvolvimento |
 | Traduzir as descrições da NASA para o português | As descrições são o conteúdo principal da página de astronomia, e muitos usuários não leem inglês |
 | Cache compartilhado entre os processos do servidor | O cache atual fica na memória de cada processo |
-| As [refatorações planejadas](refatoracoes.md#próximas-refatorações) | Um módulo para o dicionário, um cliente HTTP comum e a divisão do arquivo de testes |
+| As [refatorações planejadas](refatoracoes.md#próximas-refatorações) | Um cliente HTTP comum|
 
 ## Organização do trabalho
 

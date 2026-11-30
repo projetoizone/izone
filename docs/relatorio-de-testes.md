@@ -6,10 +6,10 @@ Este relatório registra os testes executados até 30/11/2026, seguindo o [plano
 
 | Item | Resultado |
 |---|---|
-| Testes automáticos | 148, em 27 classes de teste |
-| Resultado | 148 passaram, nenhuma falha |
-| Tempo de execução | cerca de 14 segundos |
-| Cobertura de código (linhas e ramos) | 98% |
+| Testes automáticos | 155, em 30 classes de teste |
+| Resultado | 155 passaram, nenhuma falha |
+| Tempo de execução | cerca de 21.2 segundos |
+| Cobertura de código (linhas e ramos) | 97% |
 | Execuções do CI de 15/11 a 30/11 | 45, das quais 43 passaram e 2 falharam (ambas corrigidas antes do merge) |
 | Teste do container de produção | Passou em todo pull request desde a sua criação (#56) |
 | Roteiros manuais executados | MT-01 a MT-06, registrados nos pull requests listados abaixo |
@@ -20,7 +20,7 @@ Este relatório registra os testes executados até 30/11/2026, seguindo o [plano
 
 | App | Testes | O que cobrem |
 |---|---|---|
-| `apps/learning` | 105 | Páginas, estrutura para leitores de tela, temas, ampliação, leitura em voz alta, NASA, Wikipédia e dicionário de inglês |
+| `apps/learning` | 112 | Páginas, estrutura para leitores de tela, temas, ampliação, leitura em voz alta, NASA, Wikipédia e dicionário de inglês |
 | `apps/accounts` | 30 | Cadastro, login, logout, perfil e preferências salvas na conta |
 | `apps/spelling` | 13 | Página do Soletrando, palavras do Dicionário Aberto e a célula Braille |
 
@@ -40,7 +40,7 @@ Este relatório registra os testes executados até 30/11/2026, seguindo o [plano
 | `GameViewTests` | 5 | Integração | Página do jogo no layout comum, nome da célula Braille para o leitor de tela |
 | `LogInOutViewTests` | 5 | Integração | Login, senha errada, campos vazios, logout |
 | `ScreenReaderStructureTests` | 4 | Conformidade | Um `h1` por página, títulos sem pular níveis, nomes acessíveis, links distintos |
-| Outras 15 classes | 30 | Integração e conformidade | Link para pular ao conteúdo, menu, página de acessibilidade, símbolos decorativos, velocidade, destaque e idioma da leitura em voz alta, ampliação, protótipo estático, perfil, preferências |
+| Outras 18 classes | 37 | Integração e conformidade | Link para pular ao conteúdo, menu, página de acessibilidade, símbolos decorativos, velocidade, destaque e idioma da leitura em voz alta, ampliação, protótipo estático, perfil, preferências |
 
 ### Cobertura por módulo
 
@@ -48,10 +48,11 @@ Medida com coverage.py, incluindo os ramos de cada `if`. Os módulos que não ap
 
 | Módulo | Linhas | Não executadas | Ramos | Ramos parciais | Cobertura |
 |---|---:|---:|---:|---:|---:|
+| `apps/learning/dictionary.py`|62 |4 |14 |2 |92% |
 | `apps/learning/nasa_images.py` | 143 | 9 | 26 | 3 | 93% |
 | `apps/learning/wikipedia.py` | 193 | 4 | 38 | 2 | 97% |
 | `apps/spelling/dicionario_aberto.py` | 44 | 0 | 12 | 1 | 98% |
-| `apps/learning/views.py` | 159 | 0 | 28 | 1 | 99% |
+| `apps/learning/views.py` | 178 |2 | 26 | 3 | 98% |
 | **Total** | **767** | **13** | **130** | **7** | **98%** |
 
 As linhas não executadas são verificações defensivas contra respostas malformadas das APIs, como um número de resultados que não é um número.
@@ -71,6 +72,7 @@ Medida de novo em cada merge, com o código daquele momento:
 | Wikipédia (#52, 25/11) | 128 | 94% |
 | Soletrando com o Dicionário Aberto (#53, 28/11) | 139 | 94% |
 | Testes do dicionário de inglês (esta entrega) | 148 | 98% |
+| Adição de diconary.py, refatoração dos testes e adição do pa11y-ci |155 |97% |
 
 A queda para 91% veio da página do dicionário de inglês, que entrou sem testes. Os testes desta entrega cobrem essa página, e a cobertura voltou a 98%.
 
@@ -104,12 +106,13 @@ O roteiro MT-02 com um leitor de tela de verdade (NVDA ou Orca) não está regis
 | Dependência `requests` faltando no projeto | CI (falha em 22/11) | Commit `ede8f6c`, antes do merge do #36 |
 | `DJANGO_SECRET_KEY` faltando no CI depois da configuração por ambiente | CI (falha em 28/11) | Commit `873d733`, antes do merge do #54 |
 | O container não conseguia criar o socket de controle do gunicorn | MT-06 | PR #56 |
+| Erros de acessibilidade H32.2 e H42.2 | CI (pa11y-ci) | PR #59 |
+
 
 Os testes do dicionário de inglês, escritos nesta entrega, não encontraram defeitos: a página já se comportava como esperado em todos os casos.
 
 ### Defeitos conhecidos, ainda abertos
 
-- O campo de pesquisa do cabeçalho envia para `busca.html`, que não existe, e a pesquisa geral dá erro 404. As pesquisas de cada curso funcionam.
 - O JavaScript não tem testes automáticos (ver os riscos no [plano de testes](plano-de-testes.md#riscos-e-limitações)).
 
 ## Como reproduzir
