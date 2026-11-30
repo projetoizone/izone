@@ -4,7 +4,7 @@
 {% block title %}{% if form.errors %}Erro: {% elif results %}{{ form.cleaned_data.q }}, página {{ results.page }} de {{ results.pages }} - {% endif %}Wikipédia{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/wikipedia.css' %}">
+<link rel="stylesheet" href="{% static 'css/wikipedia.css' %}?v=2">
 {% endblock %}
 
 {% block content %}
@@ -29,7 +29,7 @@
   </section>
 
   {% if error %}
-  <section class="card" aria-labelledby="resultados-h">
+  <section class="card notice" aria-labelledby="resultados-h">
     <h2 id="resultados-h" tabindex="-1" autofocus>Pesquisa não concluída</h2>
     <p>{{ error }}</p>
   </section>

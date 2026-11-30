@@ -9,10 +9,10 @@
 
   <div class="with-sidebar">
     <form class="card sidebar" method="get" action="{% url 'learning:cursos' %}" aria-label="Filtros de cursos">
-      <fieldset style="border:none;padding:0;margin:0 0 1.25rem;">
-        <legend style="font-weight:800;margin-bottom:0.5rem;">Categoria</legend>
+      <fieldset class="filter-group">
+        <legend>Categoria</legend>
         {% for value, label in categories %}
-          <div class="checkbox-field" style="margin-bottom:0.5rem;">
+          <div class="checkbox-field">
             <input
               type="checkbox"
               id="cat-{{ value }}"
@@ -25,10 +25,10 @@
         {% endfor %}
       </fieldset>
 
-      <fieldset style="border:none;padding:0;margin:0 0 1.25rem;">
-        <legend style="font-weight:800;margin-bottom:0.5rem;">Dificuldade</legend>
+      <fieldset class="filter-group">
+        <legend>Dificuldade</legend>
         {% for value, label in difficulties %}
-          <div class="checkbox-field" style="margin-bottom:0.5rem;">
+          <div class="checkbox-field">
             <input
               type="radio"
               id="dif-{{ value }}"
@@ -41,7 +41,7 @@
         {% endfor %}
       </fieldset>
 
-      <div class="checkbox-field" style="margin-bottom:1rem;">
+      <div class="checkbox-field">
         <input
           type="checkbox"
           id="filtro-disponiveis"
@@ -54,7 +54,7 @@
 
       <button type="submit" class="btn btn-outline btn-block">Aplicar filtros</button>
       {% if has_filters %}
-        <a class="btn btn-outline btn-block" style="margin-top:0.5rem;" href="{% url 'learning:cursos' %}">Limpar filtros</a>
+        <a class="btn btn-outline btn-block" href="{% url 'learning:cursos' %}">Limpar filtros</a>
       {% endif %}
     </form>
 

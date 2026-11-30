@@ -7,14 +7,23 @@
 .space-years .field { flex: 0 1 9rem; margin-bottom: 0; }
 .space-years .field label { font-weight: 600; }
 
-.space-topics { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
-.space-topics a[aria-current="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+/* assuntos: etiquetas arredondadas; a escolhida é preenchida e tem um sinal de visto */
+.space-topics { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-bottom: 1rem; }
+.space-topics .btn { border-radius: 999px; padding: 0.5rem 1.125rem; font-weight: 600; }
+.space-topics a[aria-current="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.space-topics a[aria-current="true"]::before {
+  content: ""; flex: none; width: 1rem; height: 1rem; background-color: currentColor;
+  -webkit-mask: var(--icon-check) center / contain no-repeat; mask: var(--icon-check) center / contain no-repeat;
+}
 
 .space-grid { margin: 1rem 0 1.5rem; }
-.space-card { display: flex; flex-direction: column; gap: 0.5rem; }
+.space-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem 0.75rem 1rem; }
+/* o cartão se destaca quando o ponteiro está no link do título */
+.space-card:has(a:hover) { border-color: var(--border); box-shadow: var(--shadow); }
+.space-card h3, .space-date { padding: 0 0.5rem; }
 .space-card img {
   width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
-  border-radius: calc(var(--radius) / 2); background: var(--bg-input);
+  border-radius: var(--radius); background: var(--bg-input);
 }
 .space-card h3 { margin: 0.25rem 0 0; }
 .space-date { margin: 0; color: var(--text-muted); }

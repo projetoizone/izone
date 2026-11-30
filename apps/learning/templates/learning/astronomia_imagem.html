@@ -4,7 +4,7 @@
 {% block title %}{% if image %}{{ image.title }}{% elif error %}Imagem indisponível{% else %}Imagem não encontrada{% endif %} - Imagens astronômicas{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/astronomia.css' %}">
+<link rel="stylesheet" href="{% static 'css/astronomia.css' %}?v=2">
 {% endblock %}
 
 {% block content %}
