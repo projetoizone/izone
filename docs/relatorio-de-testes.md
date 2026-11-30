@@ -1,6 +1,6 @@
 # Relatório de testes do iZone
 
-Este relatório registra os testes executados até 29/11/2026, seguindo o [plano de testes](plano-de-testes.md).
+Este relatório registra os testes executados até 30/11/2026, seguindo o [plano de testes](plano-de-testes.md).
 
 ## Resumo
 
@@ -10,7 +10,7 @@ Este relatório registra os testes executados até 29/11/2026, seguindo o [plano
 | Resultado | 148 passaram, nenhuma falha |
 | Tempo de execução | cerca de 14 segundos |
 | Cobertura de código (linhas e ramos) | 98% |
-| Execuções do CI de 15/11 a 29/11 | 42, das quais 40 passaram e 2 falharam (ambas corrigidas antes do merge) |
+| Execuções do CI de 15/11 a 30/11 | 45, das quais 43 passaram e 2 falharam (ambas corrigidas antes do merge) |
 | Teste do container de produção | Passou em todo pull request desde a sua criação (#56) |
 | Roteiros manuais executados | MT-01 a MT-06, registrados nos pull requests listados abaixo |
 
@@ -86,6 +86,7 @@ A queda para 91% veio da página do dicionário de inglês, que entrou sem teste
 | 18/11 | MT-05 API da NASA | Pesquisas e imagens reais | A APOD devolvia o logo da NASA para qualquer data. A história passou a usar o acervo de imagens da NASA | PR #51 |
 | 25/11 | MT-05 Wikipédia, MT-03 e MT-04 | 6 páginas da Wikipédia com a API real | Pesquisa, sugestão, redirecionamentos e desambiguação corretos; sem rolagem horizontal até 320 px e 200%; leitura em português | PR #52 |
 | 28/11 | MT-06 Container | Imagem de produção | Páginas, login, CSS e JavaScript comprimidos, usuário sem privilégios; o gunicorn 27 não conseguia criar o seu socket de controle. Corrigido | PR #56 |
+| 30/11 | MT-05 APIs reais e o foco do MT-01 no Soletrando | As quatro APIs pela aplicação; o Soletrando depois da divisão em classes (#55) | Wikipédia: pesquisa, artigo com 12 seções e a imagem descrita, redirecionamento de "EUA" e a desambiguação de "Mercúrio". NASA: pesquisa "nebula" e a página de uma imagem, com a descrição em inglês marcada. Dicionário: "hello" e "qwertyuiop", com uma mensagem clara. Soletrando: erro, acerto, pontuação, definição e o foco indo para "Próxima palavra" e voltando ao campo. Nenhum erro no console | [Relatório final](relatorio-final.md) |
 
 O roteiro MT-02 com um leitor de tela de verdade (NVDA ou Orca) não está registrado nos pull requests. Os registros acima usaram a árvore de acessibilidade do Chrome.
 

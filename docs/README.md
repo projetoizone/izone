@@ -1,5 +1,12 @@
 # Documentação do iZone
 
+## Entrega 5: Apresentação final
+
+| Item da entrega | Onde está |
+|---|---|
+| Apresentação final com demonstração ao vivo da solução e da integração com as APIs | [Roteiro da apresentação e da demonstração](apresentacao.md) |
+| Relatório final, com a análise dos resultados, os desafios superados e as melhorias futuras | [Relatório final](relatorio-final.md) |
+
 ## Entrega 3: Implementação e Testes
 
 | Item da entrega | Onde está |

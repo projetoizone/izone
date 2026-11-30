@@ -1,6 +1,6 @@
 # Relatório de refatorações do iZone
 
-Este relatório lista as refatorações feitas no iZone até 29/11/2026: o problema no código, a refatoração aplicada e como foi garantido que o comportamento não mudou. Os nomes das refatorações seguem o catálogo de Martin Fowler (*Refactoring*, 2ª edição).
+Este relatório lista as refatorações feitas no iZone até 30/11/2026: o problema no código, a refatoração aplicada e como foi garantido que o comportamento não mudou. Os nomes das refatorações seguem o catálogo de Martin Fowler (*Refactoring*, 2ª edição).
 
 Desde que o CI foi criado (PR #38), a garantia principal é a mesma: os testes automáticos rodam no CI antes e depois da mudança, e o pull request só entra na `main` com todos passando. Nas mudanças de JavaScript, que não tem testes automáticos, os roteiros manuais do [plano de testes](plano-de-testes.md) foram executados e registrados no pull request.
 
@@ -20,7 +20,7 @@ Algumas refatorações vieram junto com uma correção ou uma funcionalidade nov
 | R8 | Generalizar o *mixin* de status e extrair a paginação | `apps/learning/views.py` | #52 |
 | R9 | Mover as chamadas ao Dicionário Aberto do navegador para o servidor | `apps/spelling/`, `public/js/game.js` | #53 |
 | R10 | Tirar a configuração do código | `config/settings.py` | #54, #56 |
-| R11 | Dividir o `game.js` em classes (em revisão) | `public/js/spelling/` | #55 |
+| R11 | Dividir o `game.js` em classes | `public/js/game.js`, `public/js/spelling/` | #55 |
 
 ## R1. Dividir o backend em três apps
 
@@ -108,12 +108,13 @@ Algumas refatorações vieram junto com uma correção ou uma funcionalidade nov
 - **Garantia:** os testes passaram com a configuração vinda do ambiente. O CI pegou a falta da chave no seu próprio ambiente antes do merge (ver o [relatório de testes](relatorio-de-testes.md#defeitos-encontrados)).
 - **Pull requests:** #54 e #56.
 
-## R11. Dividir o `game.js` em classes (em revisão)
+## R11. Dividir o `game.js` em classes
 
 - **Problema:** o `game.js` concentrava num só arquivo o alfabeto Braille, o desenho das células, a busca das palavras, a pontuação, a fala e a interface do jogo.
 - **Refatoração:** *Extrair Classe*, várias vezes, e o padrão *Strategy* para a pontuação. O código foi dividido em classes, cada uma num arquivo de `public/js/spelling/`: `BrailleAlphabet`, `BrailleCell` e `BrailleRenderer`; `Challenge`, `SpellingChallenge` e `ChallengeService`; `ScoringStrategy` e `FixedScoring`; `SpeechService`, `GameController`, `GameView`, `SpellingGame`, `EventEmitter` e `TextNormalizer`.
-- **Resultado esperado:** o `game.js` fica com cerca de 40 linhas, só para ligar as classes, e uma nova regra de pontuação vira uma nova estratégia sem mexer no jogo.
-- **Situação:** o pull request #55 está aberto e ainda precisa de revisão. Ele foi feito para a disciplina de TAPOO.
+- **Resultado:** o `game.js` caiu de 338 para 44 linhas, que só montam as peças e as ligam. As 14 classes ficam em módulos JavaScript em `public/js/spelling/`, separadas em Braille, desafios, pontuação, fala, modelo (`SpellingGame`, que avisa a interface por eventos, no padrão *Observer*) e interface (`GameView` e `GameController`). Uma nova regra de pontuação vira uma nova estratégia, sem mexer no jogo.
+- **Garantia:** os testes automáticos do Soletrando passaram no CI antes e depois. Como o JavaScript não tem testes automáticos, o jogo foi conferido no Chrome em 30/11, com o Dicionário Aberto de verdade: errar e acertar a palavra, a pontuação, a definição depois do acerto, o foco indo para "Próxima palavra" e voltando ao campo de resposta na rodada seguinte, sem erros no console. O comportamento ficou o mesmo, inclusive a função `focusIfLost()` da R4, que virou um método da `GameView`.
+- **Pull request:** #55, feito para a disciplina de TAPOO e incorporado em 30/11.
 
 ## Próximas refatorações
 
