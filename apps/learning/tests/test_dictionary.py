@@ -1,6 +1,6 @@
 from unittest.mock import patch
 
-import requests
+from curl_cffi import requests
 from django.core.cache import cache
 from django.test import TestCase
 from django.urls import reverse
@@ -109,7 +109,7 @@ class DictionaryApiTests(TestCase):
         self.assertEqual(response.json()["error"], dictionary.NOT_FOUND)
 
     def test_timeout_returns_504(self, get):
-        get.side_effect = requests.Timeout()
+        get.side_effect = requests.exceptions.Timeout("Connection timed out")
 
         response = self.client.get(self.url, {"word": "accessibility"})
 
@@ -117,7 +117,7 @@ class DictionaryApiTests(TestCase):
         self.assertEqual(response.json()["error"], dictionary.TIMEOUT_ERROR)
 
     def test_request_error_returns_502(self, get):
-        get.side_effect = requests.RequestException("network error")
+        get.side_effect = requests.exceptions.RequestException("network error")
 
         response = self.client.get(self.url, {"word": "accessibility"})
 
