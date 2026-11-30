@@ -109,7 +109,7 @@ class DictionaryApiTests(TestCase):
         self.assertEqual(response.json()["error"], dictionary.NOT_FOUND)
 
     def test_timeout_returns_504(self, get):
-        get.side_effect = requests.exceptions.Timeout()
+        get.side_effect = requests.exceptions.Timeout("Connection timed out")
 
         response = self.client.get(self.url, {"word": "accessibility"})
 
