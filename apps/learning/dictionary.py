@@ -8,7 +8,7 @@ para a mesma palavra.
 import hashlib
 from urllib.parse import quote
 
-import requests
+from curl_cffi import requests
 from django.core.cache import cache
 
 API_URL = "https://api.dictionaryapi.dev/api/v2/entries/en/{word}"
@@ -51,7 +51,7 @@ def _fetch(word):
     url = API_URL.format(word=encoded_word)
 
     try:
-        response = requests.get(url, timeout=TIMEOUT)
+        response = requests.get(url, impersonate="chrome", timeout=TIMEOUT)
         if response.status_code == 404:
             raise DictionaryError(NOT_FOUND, status=404)
         response.raise_for_status()

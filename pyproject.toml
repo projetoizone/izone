@@ -3,6 +3,7 @@ name = "izone"
 version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
+    "curl-cffi>=0.17.0",
     "dj-database-url>=3.1.2",
     "django>=6.1.2",
     "gunicorn>=27.0.1",
