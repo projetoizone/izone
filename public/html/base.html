@@ -63,7 +63,7 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
     {% block css %}{% endblock %}
 </head>
 <body>
@@ -74,8 +74,11 @@
         <a class="logo" href="{{ home_url }}"><span class="logo-dot">i</span>Zone</a>
 
         <div class="a11y-bar" role="group" aria-label="Opções de acessibilidade">
+            <div class="a11y-group">
             <button type="button" class="a11y-btn" data-action="font-increase" aria-label="A+ Aumentar tamanho da fonte">A+</button>
             <button type="button" class="a11y-btn" data-action="font-decrease" aria-label="A- Diminuir tamanho da fonte">A-</button>
+            </div>
+            <div class="a11y-group">
             <span class="a11y-field">
                 <label class="sr-only" for="a11y-tema">Tema</label>
                 <select id="a11y-tema" data-action="theme">
@@ -87,11 +90,16 @@
                     <option value="sepia" data-set-theme="sepia" data-set-contrast="normal">Sépia</option>
                 </select>
             </span>
+            </div>
+            <!-- accessibility.js coloca Parar leitura, Velocidade e Falar ao navegar depois de Ouvir página, neste grupo -->
+            <div class="a11y-group">
             <button type="button" class="a11y-btn" data-action="toggle-tts">Ouvir página</button>
+            </div>
         </div>
 
         <form class="search-field" role="search" action="{{ busca_url }}" method="get">
             <label class="sr-only" for="busca">Pesquisar cursos, tópicos e tutoriais</label>
+            <span class="search-box">
             <input
                 type="search"
                 id="busca"
@@ -99,6 +107,7 @@
                 {% if request.path == busca_url %}value="{{ request.GET.q|default:'' }}"{% endif %}
                 placeholder="Pesquisar cursos, tópicos e tutoriais"
             >
+            </span>
             <button type="submit" class="a11y-btn">Buscar</button>
         </form>
     </div>
@@ -113,6 +122,8 @@
     {% block content %}{% endblock %}
     
     <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
         <nav aria-label="Rodapé">
         <ul>
             <li><a href="{{ sobre_url }}" {% if request.path == sobre_url %}aria-current="page"{% endif %}>SOBRE O PROJETO</a></li>
@@ -120,12 +131,14 @@
             <li><a href="{{ privacidade_url }}" {% if request.path == privacidade_url %}aria-current="page"{% endif %}>PRIVACIDADE E LICENÇAS</a></li>
         </ul>
         </nav>
-        <p>WCAG 2.2 AA</p>
-        <p>
+        <p class="footer-badge">WCAG 2.2 AA</p>
+        </div>
+        <p class="footer-note">
             iZone — Plataforma educacional acessível. Conteúdos exibidos por meio
             de APIs públicas (NASA, Wikipédia/Wikimedia Commons, Free Dictionary
             API e Dicionário Aberto), sob suas respectivas licenças e atribuições.
         </p>
+      </div>
     </footer>
 
     <script src="{% static 'js/accessibility.js' %}?v=4"></script>

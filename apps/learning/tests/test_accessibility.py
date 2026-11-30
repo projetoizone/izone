@@ -374,7 +374,10 @@ class ThemeSelectorTests(TestCase):
                 self.assertIn(selector + " {", css)
 
     def test_colours_meet_wcag_contrast_in_every_theme(self):
-        text = [("--text", bg) for bg in ("--bg", "--bg-elevated", "--bg-input")]
+        text = [
+            ("--text", bg)
+            for bg in ("--bg", "--bg-elevated", "--bg-input", "--surface-2")
+        ]
         text += [
             (fg, bg)
             for fg in ("--text-muted", "--link", "--danger")
@@ -383,6 +386,8 @@ class ThemeSelectorTests(TestCase):
         text += [("--accent-ink", "--accent")]
         ui = [("--border", bg) for bg in ("--bg", "--bg-elevated", "--bg-input")]
         ui += [("--focus-ring", bg) for bg in ("--bg", "--bg-elevated")]
+        # the bar under the current menu item and the progress bars
+        ui += [("--indicator", bg) for bg in ("--bg", "--bg-elevated")]
 
         for theme, props in css_themes().items():
             for pairs, minimum in ((text, 4.5), (ui, 3)):
