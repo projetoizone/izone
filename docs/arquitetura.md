@@ -42,7 +42,7 @@ flowchart LR
     paginas["Páginas HTML e CSS<br/>(temas de contraste)"]
     a11y["accessibility.js<br/>barra de acessibilidade<br/>e leitura em voz alta"]
     dictjs["dictionary.js"]
-    gamejs["game.js"]
+    gamejs["game.js<br/>e as classes do jogo<br/>(public/js/spelling/)"]
     fala[("Web Speech API")]
     local[("localStorage")]
   end
@@ -104,7 +104,7 @@ flowchart LR
 | `apps/spelling/` | O jogo Soletrando, com as palavras do Dicionário Aberto e a escrita em Braille. Também é usado na disciplina de TAPOO |
 | `public/html/` | O layout comum `base.html`: link para pular ao conteúdo, cabeçalho com a barra de acessibilidade, menu, região de avisos para leitores de tela e rodapé |
 | `public/css/` | `style.css` com os seis temas de cores em variáveis CSS e o layout responsivo, e uma folha por página |
-| `public/js/` | `accessibility.js` (barra de acessibilidade e leitura em voz alta), `dictionary.js` e `game.js` |
+| `public/js/` | `accessibility.js` (barra de acessibilidade e leitura em voz alta), `dictionary.js` e `game.js`, que monta o jogo a partir das classes de `public/js/spelling/` (Braille, desafios, pontuação, fala, modelo e interface) |
 | `prototype/` | O protótipo estático da Entrega 2, publicado no GitHub Pages. Usa o mesmo `accessibility.js` |
 
 ### Rotas
