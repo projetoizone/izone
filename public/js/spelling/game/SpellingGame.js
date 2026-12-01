@@ -122,4 +122,12 @@ export class SpellingGame extends EventEmitter {
         this.emit("answered", result);
         return result;
     }
+
+    seedRecentWords(words = []) {
+        for (const word of words) {
+            if (typeof word === "string" && word.trim() && !this.#recentWords.includes(word)) {
+                this.#rememberWord(word);
+            }
+        }
+    }
 }

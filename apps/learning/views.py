@@ -15,6 +15,7 @@ from django.views.decorators.http import require_GET
 
 from .forms import SpaceImageSearchForm, WikipediaSearchForm
 from . import dictionary, nasa_images, wikipedia
+from apps.spelling.models import SpellingProgress
 
 
 class HomeView(TemplateView):
@@ -235,6 +236,13 @@ class ComunidadeView(TemplateView):
 
 class MeuPerfilView(LoginRequiredMixin, TemplateView):
     template_name = "learning/meuperfil.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["spelling_progress"] = SpellingProgress.objects.filter(
+            user=self.request.user
+        ).first()
+        return context
 
 
 class DicionarioView(TemplateView):

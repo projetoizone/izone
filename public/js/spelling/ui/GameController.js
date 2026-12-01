@@ -6,12 +6,16 @@ export class GameController {
     #alphabet;
     #scoringFactories;
 
-    constructor({ game, view, speech, alphabet, scoringFactories }) {
+    #progressStore
+
+    constructor({game, view, speech, alphabet, scoringFactories, progressStore}) {
         this.#game = game;
         this.#view = view;
         this.#speech = speech;
         this.#alphabet = alphabet;
         this.#scoringFactories = scoringFactories;
+
+        this.#progressStore = progressStore
 
         // sem voz no navegador não dá para ouvir a palavra; o botão fica desativado,
         // como o "Ouvir página"
@@ -25,7 +29,7 @@ export class GameController {
         // O Braille acompanha a resposta digitada.
         view.onInput(text => {
             if (this.#game.current?.mirrorsInput) {
-                view.renderBraille(text, { revealLetters: true });
+                view.renderBraille(text, {revealLetters: true});
             }
         });
         view.onHear(() => this.#hearAgain());
@@ -48,6 +52,11 @@ export class GameController {
 
     // Inicia a primeira rodada.
     start() {
+        const initialProgress = this.#progressStore?.load();
+        if (initialProgress) {
+            this.#view.showProgress(initialProgress);
+            this.#game.seedRecentWords(initialProgress.recent_words);
+        }
         this.#game.setMode(this.#view.selectedMode);
         this.#game.setLevel(this.#view.selectedLevel);
         this.#loadRound(false);
@@ -126,7 +135,7 @@ export class GameController {
         if (result.status === "correct") {
             view.showFeedback(`Correto! Você ganhou ${result.points} pontos.`);
             view.showScore(result.score, result.streak);
-            view.renderBraille(result.challenge.word, { revealLetters: true });
+            view.renderBraille(result.challenge.word, {revealLetters: true});
             view.showLearning(result.challenge);
             view.showNext("Próxima palavra");
             view.setAnswerEnabled(false);
@@ -134,11 +143,29 @@ export class GameController {
             view.focusNextIfLost();
 
             this.#speech.say(`Correto! A palavra é ${result.challenge.word}.`);
+            this.#saveProgress(result);
         } else {
             view.showScore(this.#game.score, result.streak);
             view.showFeedback("Ainda não está correto. Tente novamente.");
 
             this.#speech.say("Resposta incorreta. Tente novamente.");
+        }
+    }
+
+    async #saveProgress(result) {
+        if (!this.#progressStore) return;
+        try {
+            const updated = await this.#progressStore.saveRound({
+                points: result.points,
+                sessionScore: result.score,
+                streak: result.streak,
+                mode: result.challenge.mode,
+                level: result.challenge.level,
+                word: result.challenge.word,
+            });
+            this.#view.showProgress(updated);
+        } catch (error) {
+            console.error(error);
         }
     }
 }

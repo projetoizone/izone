@@ -98,9 +98,47 @@
       <p id="example"></p>
     </section>
   </div>
+
+  <section id="progress-section" class="card progress-card" aria-labelledby="progress-title" data-progress-url="{% url 'spelling:progress' %}">
+    <h2 id="progress-title">Seu progresso no Soletrando</h2>
+
+    <dl class="progress-stats">
+      <div class="progress-stat">
+        <dt>Pontuação acumulada</dt>
+        <dd id="stat-total-score">{{ initial_progress.total_score }}</dd>
+      </div>
+      <div class="progress-stat">
+        <dt>Recorde na sessão</dt>
+        <dd id="stat-best-score">{{ initial_progress.best_session_score }}</dd>
+      </div>
+      <div class="progress-stat">
+        <dt>Melhor sequência</dt>
+        <dd id="stat-best-streak">{{ initial_progress.best_streak }}</dd>
+      </div>
+      <div class="progress-stat">
+        <dt>Palavras dominadas</dt>
+        <dd id="stat-mastered">{{ initial_progress.mastered_count }}</dd>
+      </div>
+      <div class="progress-stat">
+        <dt>Resolvidas em Braille</dt>
+        <dd id="stat-braille-solved">{{ initial_progress.braille_words_solved }}</dd>
+      </div>
+    </dl>
+
+    {% if request.user.is_authenticated %}
+      <p class="field-hint">Seu progresso é salvo automaticamente na sua conta iZone.</p>
+    {% else %}
+      <p class="field-hint">
+        Progresso salvo neste navegador.
+        <a href="{% url 'accounts:login' %}?next={% url 'spelling:game' %}">Entre na sua conta</a>
+        para manter seu histórico no perfil.
+      </p>
+    {% endif %}
+  </section>
 </main>
 {% endblock %}
 
 {% block postjs %}
-  <script type="module" src="{% static 'js/game.js' %}?v=3"></script>
+  {{ initial_progress|json_script:"initial-progress" }}
+  <script type="module" src="{% static 'js/game.js' %}?v=4"></script>
 {% endblock %}

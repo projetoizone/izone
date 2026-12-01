@@ -19,6 +19,22 @@
 .game-settings .filter-bar { margin-bottom: 0; }
 .game-settings .field { flex: 1 1 14rem; }
 
+.progress-card { margin-top: 1.5rem; }
+.progress-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+.progress-stat {
+  padding: 0.875rem 1rem;
+  background: var(--surface-2);
+  border: var(--card-border-width) solid var(--border-subtle);
+  border-radius: var(--radius);
+}
+.progress-stat dt { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+.progress-stat dd { margin: 0; font-size: 1.5rem; font-weight: 800; }
+
 .braille-display {
   display: flex;
   flex-wrap: wrap;
