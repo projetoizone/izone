@@ -4,18 +4,48 @@
 {% block title %}Soletrando{% endblock %}
 
 {% block css %}
-  <link rel="stylesheet" href="{% static 'css/braille.css' %}?v=3">
+  <link rel="stylesheet" href="{% static 'css/braille.css' %}?v=4">
 {% endblock %}
 
 {% block content %}
 <main id="conteudo-principal">
   <h1 class="page-title">Soletrando</h1>
 
-  <p class="lede">Ouça uma palavra em português, escreva como ela se soletra e veja como ela fica em Braille.</p>
+  <p class="lede">Pratique ortografia em português e leitura em Braille com palavras do dia a dia, acentuação e definições do Dicionário Aberto.</p>
+
+  <section class="card game-settings" aria-labelledby="settings-title">
+    <h2 id="settings-title" class="sr-only">Configurações do desafio</h2>
+    <div class="filter-bar">
+      <div class="field">
+        <label for="game-mode">Modo de jogo</label>
+        <select id="game-mode" name="mode">
+          <option value="spelling" selected>Ouvir e soletrar</option>
+          <option value="braille-reading">Ler em Braille</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="word-level">Nível das palavras</label>
+        <select id="word-level" name="level">
+          {% for value, label in levels %}
+            <option value="{{ value }}" {% if value == default_level %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="scoring-mode">Pontuação</label>
+        <select id="scoring-mode" name="scoring">
+          <option value="streak" selected>Por dificuldade e sequência</option>
+          <option value="fixed">Fixa (10 pts por acerto)</option>
+        </select>
+      </div>
+    </div>
+  </section>
 
   <div class="card-grid">
     <section class="card" aria-labelledby="round-title">
-      <h2 id="round-title">Desafio de soletração</h2>
+      <h2 id="round-title">Desafio atual</h2>
 
       <p id="instructions">Ouça a palavra e digite sua grafia.</p>
 
@@ -45,13 +75,13 @@
 
       <p id="feedback" class="game-status" role="status" aria-live="polite" aria-atomic="true">Pronto para começar?</p>
 
-      <p id="score">Pontuação: 0</p>
+      <p id="score">Pontuação: 0 · Sequência: 0</p>
 
       <button id="next-round" type="button" class="btn btn-primary" hidden>Próxima palavra</button>
     </section>
 
     <section class="card" aria-labelledby="braille-title">
-      <h2 id="braille-title">Aprenda Braille</h2>
+      <h2 id="braille-title">Células em Braille</h2>
       <p id="braille-description">Os pontos preenchidos formam cada letra da sua resposta.</p>
       <div
         id="braille-display"
@@ -72,5 +102,5 @@
 {% endblock %}
 
 {% block postjs %}
-  <script type="module" src="{% static 'js/game.js' %}?v=2"></script>
+  <script type="module" src="{% static 'js/game.js' %}?v=3"></script>
 {% endblock %}

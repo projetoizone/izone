@@ -4,6 +4,7 @@ import requests
 from django.conf import settings
 from django.test import TestCase
 from django.urls import reverse
+from django.core.cache import cache
 
 from . import dicionario_aberto
 
@@ -76,10 +77,13 @@ def dicionario_aberto_api(*words):
 
 @patch("apps.spelling.dicionario_aberto.requests.get")
 class ChallengeApiTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
     def test_returns_a_word_with_its_definition(self, get):
         get.side_effect = dicionario_aberto_api("casa")
 
-        response = self.client.get(reverse("spelling:challenge"))
+        response = self.client.get(reverse("spelling:challenge"), {"nivel": "aleatorio"})
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(
@@ -88,20 +92,21 @@ class ChallengeApiTests(TestCase):
                 "word": "casa",
                 "definition": "Edifício para habitação: uma casa moderna.",
                 "example": "",
+                "level": "aleatorio",
             },
         )
 
     def test_skips_words_the_braille_table_cannot_show(self, get):
-        get.side_effect = dicionario_aberto_api("ação", "pé", "guarda-chuva", "casa")
+        get.side_effect = dicionario_aberto_api("naïve", "pé", "guarda-chuva", "casa")
 
-        response = self.client.get(reverse("spelling:challenge"))
+        response = self.client.get(reverse("spelling:challenge"), {"nivel": "aleatorio"})
 
         self.assertEqual(response.json()["word"], "casa")
 
     def test_gives_up_after_a_few_words(self, get):
-        get.side_effect = dicionario_aberto_api(*["ação"] * 8)
+        get.side_effect = dicionario_aberto_api(*["naïve"] * 8)
 
-        response = self.client.get(reverse("spelling:challenge"))
+        response = self.client.get(reverse("spelling:challenge"), {"nivel": "aleatorio"})
 
         self.assertEqual(response.status_code, 502)
         self.assertEqual(response.json()["error"], dicionario_aberto.NO_WORD)
@@ -117,7 +122,7 @@ class ChallengeApiTests(TestCase):
     def test_reports_an_unexpected_answer(self, get):
         get.return_value = api_response({"wid": 1})
 
-        response = self.client.get(reverse("spelling:challenge"))
+        response = self.client.get(reverse("spelling:challenge"), {"nivel": "aleatorio"})
 
         self.assertEqual(response.status_code, 502)
 
@@ -129,7 +134,7 @@ class ChallengeApiTests(TestCase):
 
         get.side_effect = api
 
-        response = self.client.get(reverse("spelling:challenge"))
+        response = self.client.get(reverse("spelling:challenge"), {"nivel": "aleatorio"})
 
         self.assertEqual(response.json()["definition"], dicionario_aberto.NO_DEFINITION)
 

@@ -1,29 +1,43 @@
 import { SpellingChallenge } from "./SpellingChallenge.js";
-// Busca desafios no servidor e os entrega como objetos SpellingChallenge.
+import { BrailleReadingChallenge } from "./BrailleReadingChallenge.js";
+
+// Busca desafios no servidor e instancia a subclasse de Challenge correspondente ao modo.
 export class ChallengeService {
-  // a mensagem do erro é escrita para ser mostrada na página
-  static LOAD_ERROR = "Não foi possível carregar uma palavra. Tente novamente.";
+    static LOAD_ERROR = "Não foi possível carregar uma palavra. Tente novamente.";
 
-  #url;
+    static #MODES = Object.freeze({
+        spelling: SpellingChallenge,
+        "braille-reading": BrailleReadingChallenge,
+    });
 
-   constructor(url) {
-      this.#url = url;
-   }
+    #url;
 
-   async next() {
-      let response;
-      try {
-         response = await fetch(this.#url);
-      } catch {
-         throw new Error(ChallengeService.LOAD_ERROR); // sem conexão com o servidor
-      }
+    constructor(url) {
+        this.#url = url;
+    }
 
-     const data = await response.json().catch(() => ({}));
+    async next({ mode = "spelling", level = "facil", exclude = [] } = {}) {
+        const params = new URLSearchParams({ nivel: level });
+        if (exclude.length > 0) {
+            params.set("evitar", exclude.join(","));
+        }
+        const separator = this.#url.includes("?") ? "&" : "?";
+        const requestUrl = `${this.#url}${separator}${params.toString()}`;
 
-      if (!response.ok || typeof data.word !== "string") {
-         throw new Error(data.error || ChallengeService.LOAD_ERROR);
-      }
+        let response;
+        try {
+            response = await fetch(requestUrl);
+        } catch {
+            throw new Error(ChallengeService.LOAD_ERROR);
+        }
 
-      return new SpellingChallenge(data);
-   }
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok || typeof data.word !== "string") {
+            throw new Error(data.error || ChallengeService.LOAD_ERROR);
+        }
+
+        const ChallengeClass = ChallengeService.#MODES[mode] ?? SpellingChallenge;
+        return new ChallengeClass(data);
+    }
 }
