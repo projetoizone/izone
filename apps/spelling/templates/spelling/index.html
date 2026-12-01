@@ -4,18 +4,48 @@
 {% block title %}Soletrando{% endblock %}
 
 {% block css %}
-  <link rel="stylesheet" href="{% static 'css/braille.css' %}?v=3">
+  <link rel="stylesheet" href="{% static 'css/braille.css' %}?v=4">
 {% endblock %}
 
 {% block content %}
 <main id="conteudo-principal">
   <h1 class="page-title">Soletrando</h1>
 
-  <p class="lede">Ouça uma palavra em português, escreva como ela se soletra e veja como ela fica em Braille.</p>
+  <p class="lede">Pratique ortografia em português e leitura em Braille com palavras do dia a dia, acentuação e definições do Dicionário Aberto.</p>
+
+  <section class="card game-settings" aria-labelledby="settings-title">
+    <h2 id="settings-title" class="sr-only">Configurações do desafio</h2>
+    <div class="filter-bar">
+      <div class="field">
+        <label for="game-mode">Modo de jogo</label>
+        <select id="game-mode" name="mode">
+          <option value="spelling" selected>Ouvir e soletrar</option>
+          <option value="braille-reading">Ler em Braille</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="word-level">Nível das palavras</label>
+        <select id="word-level" name="level">
+          {% for value, label in levels %}
+            <option value="{{ value }}" {% if value == default_level %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="scoring-mode">Pontuação</label>
+        <select id="scoring-mode" name="scoring">
+          <option value="streak" selected>Por dificuldade e sequência</option>
+          <option value="fixed">Fixa (10 pts por acerto)</option>
+        </select>
+      </div>
+    </div>
+  </section>
 
   <div class="card-grid">
     <section class="card" aria-labelledby="round-title">
-      <h2 id="round-title">Desafio de soletração</h2>
+      <h2 id="round-title">Desafio atual</h2>
 
       <p id="instructions">Ouça a palavra e digite sua grafia.</p>
 
@@ -45,13 +75,13 @@
 
       <p id="feedback" class="game-status" role="status" aria-live="polite" aria-atomic="true">Pronto para começar?</p> <!--WCAG 4.1.3-->
 
-      <p id="score">Pontuação: 0</p>
+      <p id="score">Pontuação: 0 · Sequência: 0</p>
 
       <button id="next-round" type="button" class="btn btn-primary" hidden>Próxima palavra</button>
     </section>
 
     <section class="card" aria-labelledby="braille-title">
-      <h2 id="braille-title">Aprenda Braille</h2>
+      <h2 id="braille-title">Células em Braille</h2>
       <p id="braille-description">Os pontos preenchidos formam cada letra da sua resposta.</p>
       <div
         id="braille-display"
@@ -68,9 +98,47 @@
       <p id="example"></p>
     </section>
   </div>
+
+  <section id="progress-section" class="card progress-card" aria-labelledby="progress-title" data-progress-url="{% url 'spelling:progress' %}">
+    <h2 id="progress-title">Seu progresso no Soletrando</h2>
+
+    <dl class="progress-stats">
+      <div class="progress-stat">
+        <dt>Pontuação acumulada</dt>
+        <dd id="stat-total-score">{{ initial_progress.total_score }}</dd>
+      </div>
+      <div class="progress-stat">
+        <dt>Recorde na sessão</dt>
+        <dd id="stat-best-score">{{ initial_progress.best_session_score }}</dd>
+      </div>
+      <div class="progress-stat">
+        <dt>Melhor sequência</dt>
+        <dd id="stat-best-streak">{{ initial_progress.best_streak }}</dd>
+      </div>
+      <div class="progress-stat">
+        <dt>Palavras dominadas</dt>
+        <dd id="stat-mastered">{{ initial_progress.mastered_count }}</dd>
+      </div>
+      <div class="progress-stat">
+        <dt>Resolvidas em Braille</dt>
+        <dd id="stat-braille-solved">{{ initial_progress.braille_words_solved }}</dd>
+      </div>
+    </dl>
+
+    {% if request.user.is_authenticated %}
+      <p class="field-hint">Seu progresso é salvo automaticamente na sua conta iZone.</p>
+    {% else %}
+      <p class="field-hint">
+        Progresso salvo neste navegador.
+        <a href="{% url 'accounts:login' %}?next={% url 'spelling:game' %}">Entre na sua conta</a>
+        para manter seu histórico no perfil.
+      </p>
+    {% endif %}
+  </section>
 </main>
 {% endblock %}
 
 {% block postjs %}
-  <script type="module" src="{% static 'js/game.js' %}?v=2"></script>
+  {{ initial_progress|json_script:"initial-progress" }}
+  <script type="module" src="{% static 'js/game.js' %}?v=4"></script>
 {% endblock %}

@@ -58,6 +58,17 @@ class MeuPerfilViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, "learning/meuperfil.html")
 
+    def test_logged_in_user_sees_spelling_progress_in_profile(self):
+        from apps.spelling.models import SpellingProgress
+
+        user = User.objects.create_user(username="ana", password=PASSWORD)
+        SpellingProgress.objects.create(user=user, total_score=45, best_streak=4)
+        self.client.force_login(user)
+
+        response = self.client.get(self.url)
+
+        self.assertContains(response, "45 pontos")
+        self.assertContains(response, "Progresso no Soletrando e Braille")
 
 class InstitutionalAndSearchPagesTests(TestCase):
     def test_root_redirects_to_home(self):

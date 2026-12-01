@@ -1,5 +1,5 @@
 export class ScoringStrategy {
-   pointsFor() {
-      throw new Error("pointsFor() deve ser implementado pela subclasse.");
-   }
+    pointsFor(_context = {}) {
+        throw new Error("pointsFor() deve ser implementado pela subclasse.");
+    }
 }

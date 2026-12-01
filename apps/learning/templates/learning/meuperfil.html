@@ -11,6 +11,7 @@
     <ul style="display:flex;gap:1rem;flex-wrap:wrap;">
       <li><a class="btn btn-outline" href="#modulos">Módulos de estudo</a></li>
       <li><a class="btn btn-outline" href="#acessibilidade">Configurações de acessibilidade</a></li>
+      <li><a class="btn btn-outline" href="#progresso-braille">Progresso no Soletrando</a></li>
     </ul>
   </nav>
 
@@ -40,6 +41,24 @@
         <p>Pratique ortografia em português com visualização em Braille.</p>
         <a class="btn btn-primary btn-block" href="{% url 'spelling:game' %}">Acessar módulo<span class="sr-only">: Soletrando</span></a>
       </article>
+    </div>
+  </section>
+
+  <section id="progresso-braille" aria-labelledby="progresso-braille-h" style="margin-top:2.5rem;">
+    <h2 id="progresso-braille-h">Progresso no Soletrando e Braille</h2>
+    <div class="card" style="max-width:560px;">
+      {% if spelling_progress %}
+        <ul class="doc-list" style="margin-bottom:1.25rem;">
+          <li><strong>Pontuação acumulada:</strong> {{ spelling_progress.total_score }} pontos</li>
+          <li><strong>Recorde em uma sessão:</strong> {{ spelling_progress.best_session_score }} pontos</li>
+          <li><strong>Melhor sequência sem erros:</strong> {{ spelling_progress.best_streak }}</li>
+          <li><strong>Palavras dominadas:</strong> {{ spelling_progress.mastered_words.count }}</li>
+          <li><strong>Desafios resolvidos em Braille:</strong> {{ spelling_progress.braille_words_solved }}</li>
+        </ul>
+      {% else %}
+        <p>Você ainda não concluiu rodadas neste jogo. Que tal praticar agora?</p>
+      {% endif %}
+      <a class="btn btn-primary" href="{% url 'spelling:game' %}">Jogar Soletrando e Braille</a>
     </div>
   </section>
 
