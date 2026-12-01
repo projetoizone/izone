@@ -6,24 +6,24 @@
 <nav class="main-nav" aria-label="Principal">
     <div class="container nav-container">
         <ul class="nav-links">
-            <li><a href="{{ home_url }}" {% if request.path == home_url %}aria-current="page"{% endif %}>INÍCIO</a></li>
-            <li><a href="{{ cursos_url }}" {% if request.path == cursos_url %}aria-current="page"{% endif %}>CURSOS</a></li>            
-            <li><a href="{{ tutoriais_url }}" {% if request.path == tutoriais_url %}aria-current="page"{% endif %}>TUTORIAIS</a></li>
-            <li><a href="{{ comunidade_url }}" {% if request.path == comunidade_url %}aria-current="page"{% endif %}>COMUNIDADE</a></li>
+            <li><a href="{{ home_url }}" {% if request.path == home_url %}aria-current="page"{% endif %}>Início</a></li>
+            <li><a href="{{ cursos_url }}" {% if request.path == cursos_url %}aria-current="page"{% endif %}>Cursos</a></li>            
+            <li><a href="{{ tutoriais_url }}" {% if request.path == tutoriais_url %}aria-current="page"{% endif %}>Tutoriais</a></li>
+            <li><a href="{{ comunidade_url }}" {% if request.path == comunidade_url %}aria-current="page"{% endif %}>Comunidade</a></li>
         </ul>
             
         <ul class="nav-auth">
             {% if request.user.is_authenticated %}
-                <li><a href="{{ meuperfil_url }}" {% if request.path == meuperfil_url %}aria-current="page"{% endif %}>MEU PERFIL</a></li>
+                <li><a href="{{ meuperfil_url }}" {% if request.path == meuperfil_url %}aria-current="page"{% endif %}>Meu perfil</a></li>
                 <li>
                     <form action="{{ logout_url }}" method="post" class="logout-form">
                         {% csrf_token %}
-                        <button type="submit" class="nav-logout-btn">SAIR</button>
+                        <button type="submit" class="nav-logout-btn">Sair</button>
                     </form>
                 </li>
             {% else %}
-                <li><a href="{{ signup_url }}" {% if request.path == signup_url %}aria-current="page"{% endif %}>CRIAR CONTA</a></li>
-                <li><a href="{{ login_url }}" {% if request.path == login_url %}aria-current="page"{% endif %}>ENTRAR</a></li>
+                <li><a href="{{ signup_url }}" {% if request.path == signup_url %}aria-current="page"{% endif %}>Criar conta</a></li>
+                <li><a href="{{ login_url }}" {% if request.path == login_url %}aria-current="page"{% endif %}>Entrar</a></li>
             {% endif %}
         </ul>
     </div>

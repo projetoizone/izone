@@ -80,6 +80,7 @@ A desvantagem é que uma mudança na API real não quebra nenhum teste automáti
 | MT-04 | Leitura em voz alta | Ler uma página inteira e um trecho selecionado; pausar, retomar e parar; mudar a velocidade; ler um texto com trechos em inglês | A leitura segue os controles; a frase destacada é a que está sendo lida; a velocidade muda; os trechos em inglês são lidos com pronúncia em inglês |
 | MT-05 | APIs reais | Wikipédia: "fotossíntese", "fotosintese" (sugestão), "EUA" (redirecionamento), "Mercúrio" (desambiguação). NASA: "nebula", e uma imagem. Dicionário: "hello" e "qwertyuiop". Soletrando: três rodadas | Resultados reais; sugestão e redirecionamento corretos; mensagens claras quando a palavra não existe; nenhum erro no console |
 | MT-06 | Container | `docker build` e `docker run` com as variáveis do `.env.example`; abrir as páginas e um arquivo estático | As páginas abrem com CSS e JavaScript; o container para em menos de um segundo. Automatizado no job `image` do CI |
+| MT-07 | Mudança só visual | Antes e depois de uma mudança de CSS ou de layout, rodar `scripts/page_snapshot.py snapshot` com o mesmo arquivo de respostas das APIs (`--cassette`) e depois `compare` | Nenhuma diferença no texto, nos títulos, nos nomes dos links, botões e campos, nos ids e nos atributos `data-*` das 32 páginas. As folhas de estilo podem mudar |
 
 ## Matriz de rastreabilidade
 

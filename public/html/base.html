@@ -63,7 +63,10 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=7">
+    {# as duas fontes do texto e dos títulos começam a carregar junto com a página #}
+    <link rel="preload" href="{% static 'fonts/atkinson-hyperlegible/AtkinsonHyperlegible-Regular.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{% static 'fonts/atkinson-hyperlegible/AtkinsonHyperlegible-Bold.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=8">
     {% block css %}{% endblock %}
 </head>
 <body>
@@ -126,9 +129,9 @@
         <div class="footer-top">
         <nav aria-label="Rodapé">
         <ul>
-            <li><a href="{{ sobre_url }}" {% if request.path == sobre_url %}aria-current="page"{% endif %}>SOBRE O PROJETO</a></li>
-            <li><a href="{{ acessibilidade_url }}" {% if request.path == acessibilidade_url %}aria-current="page"{% endif %}>ACESSIBILIDADE</a></li>
-            <li><a href="{{ privacidade_url }}" {% if request.path == privacidade_url %}aria-current="page"{% endif %}>PRIVACIDADE E LICENÇAS</a></li>
+            <li><a href="{{ sobre_url }}" {% if request.path == sobre_url %}aria-current="page"{% endif %}>Sobre o projeto</a></li>
+            <li><a href="{{ acessibilidade_url }}" {% if request.path == acessibilidade_url %}aria-current="page"{% endif %}>Acessibilidade</a></li>
+            <li><a href="{{ privacidade_url }}" {% if request.path == privacidade_url %}aria-current="page"{% endif %}>Privacidade e licenças</a></li>
         </ul>
         </nav>
         <p class="footer-badge">WCAG 2.2 AA</p>
