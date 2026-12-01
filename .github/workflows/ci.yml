@@ -60,6 +60,20 @@ jobs:
         with:
           name: coverage-html
           path: htmlcov/
+
+  js-tests:
+    name: JavaScript OOP tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Run JavaScript unit tests with coverage
+        run: node --test --experimental-test-coverage apps/spelling/tests_js/*.test.mjs
+
   accessibility:
     name: Accessibility (pa11y-ci)
     runs-on: ubuntu-latest

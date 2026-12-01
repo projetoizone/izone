@@ -24,9 +24,6 @@ CACHE_SECONDS = 60 * 60
 SUPPORTED_CHARS = "abcdefghijklmnopqrstuvwxyzáàâãéêíóôõúç"
 PLAYABLE = re.compile(rf"[{SUPPORTED_CHARS}]{{3,16}}", re.IGNORECASE)
 
-# a tabela Braille do jogo ainda só tem as letras sem acento
-PLAYABLE = re.compile(r"[a-z]{3,12}", re.IGNORECASE)
-
 UNAVAILABLE = "Não foi possível carregar uma palavra. Tente novamente."
 NO_WORD = "Não foi encontrada uma palavra compatível. Tente novamente."
 NO_DEFINITION = "Definição indisponível."

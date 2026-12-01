@@ -1,12 +1,17 @@
+import json
 from unittest.mock import Mock, patch
 
 import requests
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 from django.core.cache import cache
 
-from . import dicionario_aberto
+from . import dicionario_aberto, word_bank
+from .models import MasteredWord, SpellingProgress
+
+User = get_user_model()
 
 
 class GameViewTests(TestCase):
@@ -42,11 +47,48 @@ class GameViewTests(TestCase):
         # the game speaks through the accessibility bar, with the site speed; no voice picker of its own
         self.assertNotIn('id="voice-select"', html)
         self.assertIn('data-challenge-url="/spelling/api/desafio"', html)
+        self.assertIn('data-progress-url="/spelling/api/progresso"', html)
+        self.assertIn('id="game-mode"', html)
+        self.assertIn('id="word-level"', html)
+        self.assertIn('id="scoring-mode"', html)
 
     def test_courses_page_links_to_the_game(self):
         response = self.client.get(reverse("learning:cursos"))
 
         self.assertContains(response, f'href="{reverse("spelling:game")}"')
+
+    def test_authenticated_user_receives_initial_progress_json(self):
+        user = User.objects.create_user(username="bia", password="Password123!")
+        progress = SpellingProgress.objects.create(user=user, total_score=35, best_streak=3)
+        MasteredWord.objects.create(progress=progress, word="café", level="medio")
+        self.client.force_login(user)
+
+        response = self.client.get(reverse("spelling:game"))
+
+        self.assertContains(response, 'id="initial-progress"')
+        self.assertContains(response, '"total_score": 35')
+        self.assertContains(response, '"caf\\u00e9"')
+
+
+class WordBankTests(TestCase):
+    def test_all_curated_words_are_playable_in_braille(self):
+        for level, words in word_bank.CURATED_WORDS.items():
+            for word in words:
+                with self.subTest(level=level, word=word):
+                    self.assertIsNotNone(dicionario_aberto.PLAYABLE.fullmatch(word))
+
+    def test_normalize_level_falls_back_to_default(self):
+        self.assertEqual(word_bank.normalize_level("medio"), "medio")
+        self.assertEqual(word_bank.normalize_level("inexistente"), word_bank.DEFAULT_LEVEL)
+        self.assertEqual(word_bank.normalize_level(None), word_bank.DEFAULT_LEVEL)
+
+    def test_pick_word_avoids_excluded_until_pool_exhausted(self):
+        pool = word_bank.CURATED_WORDS["facil"]
+        picked = word_bank.pick_word("facil", exclude=pool[:-1])
+        self.assertEqual(picked, pool[-1])
+
+        fallback = word_bank.pick_word("facil", exclude=pool)
+        self.assertIn(fallback, pool)
 
 
 ENTRY_XML = (
@@ -143,6 +185,27 @@ class ChallengeApiTests(TestCase):
 
         self.assertEqual(response.status_code, 405)
 
+    def test_curated_level_returns_definition_without_calling_random(self, get):
+        get.return_value = api_response([{"xml": ENTRY_XML}])
+
+        response = self.client.get(reverse("spelling:challenge"), {"nivel": "facil"})
+
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertIn(payload["word"], word_bank.CURATED_WORDS["facil"])
+        self.assertEqual(payload["level"], "facil")
+        self.assertEqual(payload["definition"], "Edifício para habitação: uma casa moderna.")
+        self.assertFalse(get.call_args.args[0].endswith("/random"))
+
+    def test_definition_lookup_uses_cache(self, get):
+        get.return_value = api_response([{"xml": ENTRY_XML}])
+
+        first = dicionario_aberto.definition("casa")
+        second = dicionario_aberto.definition("casa")
+
+        self.assertEqual(first, second)
+        self.assertEqual(get.call_count, 1)
+
 
 class BrailleCellTests(TestCase):
     def test_dots_fill_the_cell_column_by_column(self):
@@ -150,3 +213,92 @@ class BrailleCellTests(TestCase):
         css = (settings.BASE_DIR / "public" / "css" / "braille.css").read_text()
 
         self.assertRegex(css, r"\.braille-cell\s*\{[^}]*grid-auto-flow:\s*column")
+
+
+class ProgressApiTests(TestCase):
+    url = reverse("spelling:progress")
+
+    def setUp(self):
+        self.user = User.objects.create_user(username="leo", password="Password123!")
+
+    def test_anonymous_requests_return_401(self):
+        self.assertEqual(self.client.get(self.url).status_code, 401)
+        response = self.client.post(
+            self.url,
+            data=json.dumps({"points": 10, "session_score": 10, "streak": 1, "word": "casa"}),
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 401)
+
+    def test_get_creates_and_returns_progress(self):
+        self.client.force_login(self.user)
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["total_score"], 0)
+        self.assertTrue(SpellingProgress.objects.filter(user=self.user).exists())
+
+    def test_post_records_solve_and_updates_mastered_words(self):
+        self.client.force_login(self.user)
+
+        first = self.client.post(
+            self.url,
+            data=json.dumps(
+                {
+                    "points": 15,
+                    "session_score": 15,
+                    "streak": 1,
+                    "mode": "braille-reading",
+                    "level": "facil",
+                    "word": "Casa",
+                }
+            ),
+            content_type="application/json",
+        )
+        self.assertEqual(first.status_code, 200)
+        data = first.json()
+        self.assertEqual(data["total_score"], 15)
+        self.assertEqual(data["braille_words_solved"], 1)
+        self.assertEqual(data["mastered_count"], 1)
+
+        second = self.client.post(
+            self.url,
+            data=json.dumps(
+                {
+                    "points": 12,
+                    "session_score": 27,
+                    "streak": 2,
+                    "mode": "spelling",
+                    "level": "facil",
+                    "word": "casa",
+                }
+            ),
+            content_type="application/json",
+        )
+        self.assertEqual(second.status_code, 200)
+        data2 = second.json()
+        self.assertEqual(data2["total_score"], 27)
+        self.assertEqual(data2["best_session_score"], 27)
+        self.assertEqual(data2["best_streak"], 2)
+        self.assertEqual(data2["words_solved"], 2)
+        self.assertEqual(data2["mastered_count"], 1)
+        self.assertEqual(MasteredWord.objects.get(word="casa").times_solved, 2)
+
+    def test_post_rejects_invalid_payloads(self):
+        self.client.force_login(self.user)
+
+        invalid_bodies = [
+            "{bad json",
+            json.dumps(["not-a-dict"]),
+            json.dumps({"points": True, "session_score": 10, "streak": 1, "word": "casa"}),
+            json.dumps({"points": 999, "session_score": 10, "streak": 1, "word": "casa"}),
+            json.dumps({"points": -1, "session_score": 10, "streak": 1, "word": "casa"}),
+            json.dumps({"points": 10, "session_score": 10, "streak": 1, "mode": "invalido", "word": "casa"}),
+            json.dumps({"points": 10, "session_score": 10, "streak": 1, "mode": "spelling", "word": ""}),
+        ]
+
+        for body in invalid_bodies:
+            with self.subTest(body=body):
+                res = self.client.post(self.url, data=body, content_type="application/json")
+                self.assertEqual(res.status_code, 400)

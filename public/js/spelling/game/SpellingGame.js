@@ -58,7 +58,7 @@ export class SpellingGame extends EventEmitter {
         this.#current = await this.#service.next({
             mode: this.#mode,
             level: this.#level,
-            exclude: this.#recentWords,
+            exclude: [...this.#recentWords],
         });
         this.#rememberWord(this.#current.word);
         this.#answered = false;
