@@ -30,7 +30,7 @@ export class BrailleCell {
 }
 ```
 
-Porque foi aplicado: garante que invariantes (pontos válidos entre 1 e 6, pontuação alterada apenas por `checkAnswer()`, imutabilidade dos dados do desafio) não possam ser violadas por código externo.
+Por que foi aplicado: garante que invariantes (pontos válidos entre 1 e 6, pontuação alterada apenas por `checkAnswer()`, imutabilidade dos dados do desafio) não possam ser violadas por código externo.
 
 ## 2. Herança
 **Onde foi aplicada:**
@@ -51,7 +51,7 @@ export class BrailleReadingChallenge extends Challenge {
 }
 ```
 
-Porque foi aplicada: evita duplicar o armazenamento imutável do desafio e o mecanismo de eventos em cada classe, além de explicitar na hierarquia de tipos quais classes podem substituir umas às outras.
+Por que foi aplicada: evita duplicar o armazenamento imutável do desafio e o mecanismo de eventos em cada classe, além de explicitar na hierarquia de tipos quais classes podem substituir umas às outras.
 
 ## 3. Polimorfismo
 **Onde foi aplicado:**
@@ -71,7 +71,7 @@ view.renderBraille(challenge.initialBrailleText, {
 });
 ```
 
-Porque foi aplicado: permite trocar regras de pontuação, adicionar novos modos de Braille ou alterar o armazenamento sem modificar `SpellingGame` nem `GameController`
+Por que foi aplicado: permite trocar regras de pontuação, adicionar novos modos de Braille ou alterar o armazenamento sem modificar `SpellingGame` nem `GameController`
 
 ## 4. Abstração
 **Onde foi aplicada:**

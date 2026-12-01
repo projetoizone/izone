@@ -97,7 +97,7 @@ Os recursos que vão além da WCAG respondem ao que o levantamento com usuários
 | 1. Definição do problema e escolha da API | Entrega 1 e a seção [Do problema à solução](#do-problema-à-solução) |
 | 2. Especificação dos requisitos | As histórias de usuário com critérios de aceitação (issues #6 a #24) e a [matriz de rastreabilidade](plano-de-testes.md#matriz-de-rastreabilidade) |
 | 3. Coerência e usabilidade do protótipo | O protótipo estático da Entrega 2 no GitHub Pages, e a aplicação, que manteve o seu layout e os seus recursos |
-| 4. Qualidade da implementação | [Arquitetura](arquitetura.md), 98% de cobertura, CI e a imagem Docker |
+| 4. Qualidade da implementação | [Arquitetura](arquitetura.md), 97% de cobertura, CI e a imagem Docker |
 | 5. Documentação e relatórios parciais | Entregas 1, 2 e 3, e este relatório |
 | 6. Participação de todos os membros | O histórico de pull requests e de commits no GitHub |
 | 7. Criatividade e impacto social | Uma plataforma de estudos feita para pessoas com deficiência visual, e o Soletrando, que ensina Braille |
@@ -134,7 +134,7 @@ Os recursos que vão além da WCAG respondem ao que o levantamento com usuários
 | Implementar as histórias #22 (países) e #23 (obras de arte) | Completam as áreas de conhecimento da Entrega 1. O REST Countries v5 precisa de uma chave, e o Met Museum, da nova pesquisa `/v1.1/search` |
 | Completar a história #19 | Editar e excluir a conta pela própria plataforma e guardar o progresso nos conteúdos |
 | Testar com usuários de leitores de tela | Sessões com pessoas cegas e com baixa visão, com NVDA, Orca, VoiceOver e TalkBack |
-| Testes automáticos do JavaScript e auditoria automática de acessibilidade no CI | O JavaScript da barra de acessibilidade e do jogo só é verificado pelos roteiros manuais e com auditoria automática do pa11y-ci |
+| Testes automáticos do JavaScript e auditoria automática de acessibilidade no CI | O JavaScript da barra de acessibilidade só é verificado pelos roteiros manuais e com auditoria automática do pa11y-ci |
 | Traduzir as descrições da NASA para o português | As descrições são o conteúdo principal da página de astronomia, e muitos usuários não leem inglês |
 | Cache compartilhado entre os processos do servidor | O cache atual fica na memória de cada processo |
 | As [refatorações planejadas](refatoracoes.md#próximas-refatorações) | Um cliente HTTP comum|

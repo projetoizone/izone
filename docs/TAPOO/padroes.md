@@ -5,15 +5,9 @@
 Este catálogo descreve os padrões de projeto aplicados na refatoração do jogo de
 soletração. Para cada padrão, indica-se o problema que ele resolveu no projeto, as alternativas consideradas, o motivo da escolha e os trade-offs, com trechos reais do código.
 
-[//]: # (A refatoração foi feita sem mudar o comportamento do jogo &#40;ver o relatório de boas práticas&#41;. Por isso, os padrões foram usados para organizar o código que já existia, e não para acrescentar funcionalidades.)
-
 O catálogo começa a partir da refatoração inicial, focada na utilização de práticas de POO para organizar o código que já existia, e depois com a evolução a partir da introdução do segundo modo (`BrailleReadingChallenge`), da segunda estratégia (`StreakScoring`) e da camada de persistência (`ProgressStore`)
 
-Os padrões utilizados são Observer e Strategy, que são padrões de projeto clássicos
-(catálogo GoF), e MVC, que é um padrão de arquitetura: ele organiza o código em
-camadas, e não resolve um problema de uma única classe como os outros dois. Os três
-foram vistos em aula. A injeção de dependência e outras técnicas de organização do
-código aparecem no relatório de boas práticas, e não neste catálogo.
+Os principais padrões utilizados são Observer e Strategy, que são padrões de projeto clássicos (catálogo GoF), e MVC, que é um padrão de arquitetura: ele organiza o código em camadas, e não resolve um problema de uma única classe como os outros dois. Esses três foram vistos em aula. Além disso, foram usados os paadões Repository e Simple Factory. A injeção de dependência e outras técnicas de organização do código aparecem no relatório de boas práticas, e não neste catálogo.
 
 ## 2. Resumo dos padrões utilizados
 
@@ -114,7 +108,7 @@ view.onScoringChange(key => {
 });
 ```
 
-**Porque foi escolhido**: Deixa o contrato explícito (pointsFor(context)), exercita abstração e polimorfismo reais e respeita o princípio aberto/fechado: nenhuma nova regra de pontuação exige alterar SpellingGame.
+**Por que foi escolhido**: Deixa o contrato explícito (pointsFor(context)), exercita abstração e polimorfismo reais e respeita o princípio aberto/fechado: nenhuma nova regra de pontuação exige alterar SpellingGame.
 
 **Trade-offs**:
 
@@ -126,6 +120,8 @@ view.onScoringChange(key => {
 **Onde:** `ProgressStore` (contrato), `ApiProgressStore` (conta Django), `LocalProgressStore` (navegador), `game.js` (escolha na inicialização) e `GameController` (consumo).
 
 **Problema:** Usuários autenticados devem salvar pontuação, recorde e palavras dominadas no banco de dados (`/spelling/api/progresso`), mas visitantes anônimos também precisam jogar e manter o histórico sem serem obrigados a criar conta. Espalhar `if (window.user.is_authenticated)` pelo controlador misturaria regras de fluxo com HTTP, X-CSRFToken e localStorage.
+
+**Solução no código:**
 
 ```js
 // ProgressStore (contrato abstrato)
@@ -155,7 +151,7 @@ const updated = await this.#progressStore.saveRound({
 this.#view.showProgress(updated);
 ```
 
-**Porque foi escolhido:** Isola completamente a origem dos dados (API REST Django vs. localStorage) por trás de uma mesma interface assíncrona, permitindo testar a persistência local sem navegador (fakeStorage) e a persistência remota com fetch simulado.
+**Por que foi escolhido:** Isola completamente a origem dos dados (API REST Django vs. localStorage) por trás de uma mesma interface assíncrona, permitindo testar a persistência local sem navegador (fakeStorage) e a persistência remota com fetch simulado.
 
 **Trade-offs:**
 
@@ -186,7 +182,7 @@ export class ChallengeService {
 }
 ```
 
-**Porque foi escolhido:** Como os dois desafios recebem o mesmo objeto data vindo do servidor, uma Simple Factory baseada em mapa estático (#MODES) resolve a criação polimórfica em duas linhas, sem a burocracia de criar uma hierarquia paralela de classes Factory Method.
+**Por que foi escolhido:** Como os dois desafios recebem o mesmo objeto data vindo do servidor, uma Simple Factory baseada em mapa estático (#MODES) resolve a criação polimórfica em duas linhas, sem a burocracia de criar uma hierarquia paralela de classes Factory Method.
 
 **Trade-offs:**
 
@@ -215,4 +211,4 @@ view.onSubmit(answer => this.#submit(answer));
 
 - Ganho: cada parte pode mudar ou ser testada sem as outras. O modelo roda sem DOM.
 
-- Custos: mais classes, mais arquivos e mais ligações a manter; o GameController ainda assume o fluxo de soletração (ouvir e digitar). Um modo novo pode exigir ajustes nele; GameView tem uma API grande, com cerca de vinte métodos. Se crescer mais, pode merecer ser dividida.
+- Custos: mais classes, mais arquivos e mais ligações a manter. Um modo novo pode exigir ajustes nele; `GameView` tem uma API grande, com cerca de vinte métodos. Se crescer mais, pode merecer ser dividida.

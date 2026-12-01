@@ -72,7 +72,7 @@ Medida de novo em cada merge, com o código daquele momento:
 | Wikipédia (#52, 25/11) | 128 | 94% |
 | Soletrando com o Dicionário Aberto (#53, 28/11) | 139 | 94% |
 | Testes do dicionário de inglês (esta entrega) | 148 | 98% |
-| Adição de diconary.py, refatoração dos testes e adição do pa11y-ci |155 |97% |
+| Adição de dictionary.py, refatoração dos testes e adição do pa11y-ci |155 |97% |
 
 A queda para 91% veio da página do dicionário de inglês, que entrou sem testes. Os testes desta entrega cobrem essa página, e a cobertura voltou a 98%.
 
@@ -115,13 +115,14 @@ Os testes do dicionário de inglês, escritos nesta entrega, não encontraram de
 
 ### Defeitos conhecidos, ainda abertos
 
-- O JavaScript não tem testes automáticos (ver os riscos no [plano de testes](plano-de-testes.md#riscos-e-limitações)).
+- O JavaScript não tem testes automáticos (apenas o jogo tem testes, não a parte de accessibilidade). Ver os riscos no [plano de testes](plano-de-testes.md#riscos-e-limitações).
 
 ## Como reproduzir
 
 ```sh
 uv run coverage run manage.py test
 uv run coverage report
+node --test --experimental-test-coverage apps/spelling/tests_js/*.test.mjs # roda testes js 
 ```
 
 O CI roda os mesmos comandos em cada pull request. O resumo da cobertura aparece na página de cada execução, e o relatório completo fica disponível para download como `coverage-html`.

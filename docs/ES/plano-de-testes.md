@@ -116,7 +116,7 @@ Observações:
 
 | Risco | Efeito | Como é tratado |
 |---|---|---|
-| O JavaScript não tem testes automáticos | Uma mudança em `accessibility.js`, `dictionary.js` ou `game.js` pode quebrar sem o CI perceber | Roteiros MT-01 e MT-04 a cada mudança no JavaScript; testes que conferem o JavaScript contra o HTML e o CSS. Testes de JavaScript estão planejados |
+| O JavaScript não tem testes automáticos | Uma mudança em `accessibility.js` ou `dictionary.js` pode quebrar sem o CI perceber | Roteiros MT-01 e MT-04 a cada mudança no JavaScript; testes que conferem o JavaScript contra o HTML e o CSS. Testes de JavaScript estão planejados |
 | As APIs mudam sem aviso | A integração quebra em produção com todos os testes passando | Roteiro MT-05 antes de cada entrega; mensagens de erro claras na página |
 | As vozes da leitura em voz alta variam por navegador e sistema | O destaque de palavras não aparece com algumas vozes | O destaque da frase funciona com todas as vozes; o roteiro MT-04 registra a voz usada |
 | Poucos testes com usuários reais de leitores de tela | Problemas que só um usuário experiente notaria | Roteiro MT-02 com NVDA ou Orca; sessões com usuários estão no plano de evolução |

@@ -22,8 +22,9 @@ Algumas refatorações vieram junto com uma correção ou uma funcionalidade nov
 | R10 | Tirar a configuração do código | `../../config/settings.py` | #54, #56 |
 | R11 | Dividir o `game.js` em classes | `../../public/js/game.js`, `public/js/spelling/` | #55 |
 | R12 | Remover templates sem rota (*Código Morto*)| `learning/curso-detalhe.html`, `learning/tutorial-detalhe.html` e `learning/login.html` | #59 |
-| R13 | Trocar os valores soltos do CSS por variáveis de tema e reorganizar o visual | `../../public/css`, templates | #64, #66, #67, #68 e #69 |
-| R14 | Remover a folha de estilos sem uso do jogo (*Código Morto*) | `public/css/gameStyle.css` | #69 |
+| R13 | Dividir arquivo de testes com mais de 2.000 linhas em `learning/`| `apps/learning/tests.py` | #59 |
+| R14 | Trocar os valores soltos do CSS por variáveis de tema e reorganizar o visual | `../../public/css`, templates | #64, #66, #67, #68 e #69 |
+| R15 | Remover a folha de estilos sem uso do jogo (*Código Morto*) | `public/css/gameStyle.css` | #69 |
 
 ## R1. Dividir o backend em três apps
 
@@ -124,10 +125,18 @@ Algumas refatorações vieram junto com uma correção ou uma funcionalidade nov
 - **Problema:** `learning/curso-detalhe.html`, `learning/tutorial-detalhe.html` e `learning/login.html` nunca eram utilizados.
 - **Refatoração:** remocão dos arquivos.
 - **Resultado:** melhor organização de arquivos e sem necessidade de manter código não utilizado
-- **Garantia:**  os testes automáticos passaram no CI antes e depois.
+- **Garantia:** os testes automáticos passaram no CI antes e depois.
 - **Pull request:** #59
 
-## R13. Trocar os valores soltos do CSS por variáveis de tema e reorganizar o visual
+## R13. Dividir arquivo de testes com mais de 2.000 linhas em `learning/`
+
+- **Problema:** arquivo `apps/learning/tests.py` com mais de 2.000 linhas, difícil manter e debuggar.
+- **Refatoração:** divisão em vários arquivos na pasta `apps/learning/tests/`.
+- **Resultado:** melhor organização de arquivos e mais fácil manter
+- **Garantia:** os testes automáticos continuam rodando e passando no CI.
+- **Pull request:** #59
+
+## R14. Trocar os valores soltos do CSS por variáveis de tema e reorganizar o visual
 
 - **Problema:** cores de sombra, raios, larguras e espaçamentos se repetiam como números soltos em `style.css` e nas folhas de cada página. Alguns templates tinham estilos `style="…"` no HTML, que nenhum tema alcançava: as listas de filtro de tutoriais, por exemplo, ficavam com a fonte pequena do navegador. Mudar o visual exigia mexer em muitos lugares, sem saber se o conteúdo das páginas mudava junto.
 - **Refatoração:** *Substituir Número Mágico por Constante Simbólica*: cada tema ganhou variáveis para superfícies, bordas, sombras, raios e o indicador (`--surface-2`, `--border-subtle`, `--shadow`, `--radius`, `--indicator`), e as regras passaram a usá-las. *Extrair Classe*: os estilos dentro do HTML viraram classes (`filter-group`, `filter-bar`, `hero`, `card-soon`, `back-link`), e os componentes repetidos (botões, campos, cartões, etiquetas, avisos e paginação) passaram a ter uma regra só. O trabalho foi feito em cinco fases: ferramentas, superfícies e tipografia, cabeçalho e rodapé, componentes e páginas. Na última fase entrou a fonte Atkinson Hyperlegible, feita para leitores com baixa visão.
@@ -136,7 +145,7 @@ Algumas refatorações vieram junto com uma correção ou uma funcionalidade nov
 - **Mudança de comportamento junto:** na fase 5, os títulos, o menu e o rodapé, que estavam em letras maiúsculas, passaram a ter só a inicial maiúscula, porque o texto em maiúsculas é mais difícil de ler para pessoas com baixa visão ou dislexia. O script confirmou que a única diferença no texto foi entre maiúsculas e minúsculas.
 - **Pull requests:** #64 (fases 0 a 2), #66 (fase 3), #67 (fase 4), #68 (o contraste do título da página inicial no pa11y) e #69 (fase 5).
 
-## R14. Remover a folha de estilos sem uso do jogo (*Código Morto*)
+## R15. Remover a folha de estilos sem uso do jogo (*Código Morto*)
 
 - **Problema:** `public/css/gameStyle.css` não era carregada por nenhuma página nem pelo protótipo; o Soletrando usa `braille.css`.
 - **Refatoração:** *Remover Código Morto*.
@@ -150,5 +159,4 @@ Encontradas durante esta entrega, e planejadas para a evolução do projeto:
 | Refatoração | Problema | Ganho |
 |---|---|---|
 | *Extrair Módulo*: um cliente HTTP comum | A NASA e a Wikipédia usam `urllib`, os dicionários usam `requests`, e cada módulo repete o tempo limite e a tradução dos erros. Só dois deles têm cache | Um só lugar para o tempo limite, o User-Agent, o cache e as mensagens de erro |
-| Dividir `apps/learning/tests.py` | O arquivo passou de 1.700 linhas | Testes organizados por funcionalidade, num pacote `tests/` |
 | *Renomear*: `create_user_prefences` | Erro de digitação no nome do sinal | Nome correto, fácil de encontrar |
