@@ -168,7 +168,7 @@ h3, h4 { font-size: 1.125rem; font-weight: 700; margin: 0 0 0.5rem; }
 .a11y-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .a11y-btn {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  min-width: 44px; min-height: 44px; /* WCAG 2.5.8 */
+  min-width: 44px; min-height: 44px; /* WCAG 2.5.5: 44x44 px (também atende o 2.5.8, que pede 24 px) */
   padding: 0 0.75rem;
   background: transparent; color: var(--text);
   border: 2px solid var(--border); border-radius: 8px;

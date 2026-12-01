@@ -82,6 +82,7 @@ export class GameView {
    focusAnswerIfLost() { this.#focusIfLost(this.#input); }
    focusNextIfLost() { this.#focusIfLost(this.#nextButton); }
 
+   // o foco so muda quando se perdeu, sem tirar a pessoa do lugar (WCAG 2.4.3)
    #focusIfLost(element) {
      const active = document.activeElement;
      const lost = !active || active === document.body

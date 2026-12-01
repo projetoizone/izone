@@ -3,7 +3,7 @@
 {% load static %}
 
 {% block navbar %}
-<nav class="main-nav" aria-label="Principal">
+<nav class="main-nav" aria-label="Principal"> <!--WCAG 3.2.3; aria-current: WCAG 4.1.2-->
     <div class="container nav-container">
         <ul class="nav-links">
             <li><a href="{{ home_url }}" {% if request.path == home_url %}aria-current="page"{% endif %}>Início</a></li>

@@ -21,7 +21,7 @@
           <article class="card">
             <h3>{{ item.title }}</h3>
             <p>{{ item.description }}</p>
-            <a class="btn btn-primary btn-block" href="{% url item.url_name %}">Acessar<span class="sr-only">: {{ item.title }}</span></a>
+            <a class="btn btn-primary btn-block" href="{% url item.url_name %}">Acessar<span class="sr-only">: {{ item.title }}</span></a> <!--WCAG 2.4.4-->
           </article>
         {% endfor %}
       </div>
