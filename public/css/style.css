@@ -502,6 +502,11 @@ kbd {
 }
 .hero .page-title { font-size: clamp(1.875rem, 4vw, 3rem); }
 .hero .lede { margin-bottom: 0; }
+/* texto à esquerda e símbolo de acessibilidade à direita; em tela estreita o símbolo desce para
+   baixo do texto. A cor é a do texto do tema, com contraste em todos os temas (WCAG 1.4.11) */
+.hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; }
+.hero-text { flex: 1 1 20rem; min-width: 0; }
+.hero-symbol { flex: none; width: clamp(5rem, 14vw, 9rem); height: auto; color: var(--text); }
 
 /* Avisos: pesquisa não concluída e erros do formulário. A borda grossa à esquerda marca o aviso
    além da cor (WCAG 1.4.1) */
