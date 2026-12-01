@@ -72,6 +72,7 @@ function showTheme() {
   const select = document.querySelector('[data-action="theme"]');
   if (select) select.value = currentThemeOption(select).value;
   const contrastBtn = document.querySelector('[data-action="toggle-contrast"]');
+  // aria-pressed diz ao leitor de tela se o botao esta ligado (WCAG 4.1.2)
   if (contrastBtn) contrastBtn.setAttribute("aria-pressed", root.getAttribute("data-contrast") === "high" ? "true" : "false");
   const themeBtn = document.querySelector('[data-action="toggle-theme"]');
   if (themeBtn) themeBtn.setAttribute("aria-pressed", root.getAttribute("data-theme") === "light" ? "true" : "false");
@@ -203,23 +204,26 @@ document.addEventListener("DOMContentLoaded", () => {
     const savedRate = parseFloat(localStorage.getItem("izone-tts-rate"));
     let rate = RATES.includes(savedRate) ? savedRate : 1;
 
+    // mesmo formato da lista de temas em base.html: a etiqueta vem logo antes da lista e aponta
+    // para ela com for/id, em vez de envolve-la (WCAG 1.3.1 e 3.3.2, tecnica G162). O texto fica
+    // escondido na tela, mas o leitor de tela fala o nome do campo ao tocar nele
+    const speedField = document.createElement("span");
+    speedField.className = "a11y-field";
     const speedLabel = document.createElement("label");
-    speedLabel.className = "a11y-field";
-    const speedText = document.createElement("span");
-    // o texto fica escondido na tela, mas o leitor de tela fala o nome do campo ao tocar nele
-    speedText.className = "sr-only";
-    speedText.textContent = "Velocidade";
+    speedLabel.className = "sr-only";
+    speedLabel.htmlFor = "a11y-velocidade";
+    speedLabel.textContent = "Velocidade da leitura";
     const speedSelect = document.createElement("select");
+    speedSelect.id = "a11y-velocidade";
     speedSelect.dataset.action = "tts-rate";
-    speedSelect.setAttribute("aria-label", "Velocidade da leitura");
     for (const value of RATES) {
       const option = document.createElement("option");
       option.value = String(value);
       option.textContent = value === 1 ? "1x (normal)" : formatRate(value);
       speedSelect.append(option);
     }
-    speedLabel.append(speedText, speedSelect);
-    stopBtn.after(speedLabel);
+    speedField.append(speedLabel, speedSelect);
+    stopBtn.after(speedField);
 
     // botao liga/desliga: fala o nome do item que recebe o foco (Tab ou toque).
     // Fica desligado por padrao para nao repetir o que o leitor de tela do sistema ja fala
@@ -234,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
       focusBtn.classList.toggle("is-active", speakFocus);
     };
     showFocusToggle();
-    speedLabel.after(focusBtn);
+    speedField.after(focusBtn);
 
     // o perfil tem um controle deslizante para a mesma velocidade
     const profileSlider = document.getElementById("pref-velocidade");
@@ -266,7 +270,7 @@ document.addEventListener("DOMContentLoaded", () => {
       else if (selectedText) setLabel(ttsBtn, "Ouvir trecho", "Ouvir trecho selecionado");
       else setLabel(ttsBtn, "Ouvir página");
       ttsBtn.classList.toggle("is-active", state !== "idle");
-      // o botao parar some quando a leitura termina; o foco volta para o botao principal
+      // o botao parar some quando a leitura termina; o foco volta para o botao principal (WCAG 2.4.3)
       if (state === "idle" && document.activeElement === stopBtn) ttsBtn.focus();
       stopBtn.hidden = state === "idle";
     };

@@ -450,3 +450,26 @@ class ReadAloudLanguageTests(TestCase):
 
         self.assertContains(response, "Trechos em inglês")
         self.assertContains(response, "As imagens têm texto alternativo.")
+
+
+class SpeedFieldLabelTests(TestCase):
+    def test_speed_list_is_labelled_like_the_theme_list(self):
+        # G162: the label comes right before the list and points to it with for/id,
+        # instead of wrapping it (WCAG 1.3.1 and 3.3.2)
+        js = (settings.BASE_DIR / "public" / "js" / "accessibility.js").read_text()
+
+        self.assertIn('speedLabel.htmlFor = "a11y-velocidade";', js)
+        self.assertIn('speedSelect.id = "a11y-velocidade";', js)
+        self.assertIn("speedField.append(speedLabel, speedSelect);", js)
+        self.assertNotIn('document.createElement("label");\n    speedLabel.className = "a11y-field"', js)
+
+
+class SearchFieldLabelTests(TestCase):
+    def test_search_label_comes_right_before_the_field(self):
+        # G162 (WCAG 1.3.1 and 3.3.2): nothing between the label and the field it names
+        html = self.client.get(reverse("learning:home")).content.decode()
+
+        self.assertRegex(
+            html,
+            r'<label class="sr-only" for="busca">[^<]*</label>\s*<input\s+type="search"\s+id="busca"',
+        )

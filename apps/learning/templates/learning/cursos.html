@@ -10,7 +10,7 @@
   <div class="with-sidebar">
     <form class="card sidebar" method="get" action="{% url 'learning:cursos' %}" aria-label="Filtros de cursos">
       <fieldset class="filter-group">
-        <legend>Categoria</legend>
+        <legend>Categoria</legend> <!--WCAG 1.3.1-->
         {% for value, label in categories %}
           <div class="checkbox-field">
             <input
@@ -67,7 +67,7 @@
               <article class="card">
                 <h3>{{ course.title }}</h3>
                 <p>{{ course.description }}</p>
-                <a class="btn btn-primary btn-block" href="{% url course.url_name %}">Acessar curso<span class="sr-only">: {{ course.title }}</span></a>
+                <a class="btn btn-primary btn-block" href="{% url course.url_name %}">Acessar curso<span class="sr-only">: {{ course.title }}</span></a> <!--WCAG 2.4.4-->
               </article>
             {% endfor %}
           </div>

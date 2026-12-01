@@ -66,7 +66,7 @@
     {# as duas fontes do texto e dos títulos começam a carregar junto com a página #}
     <link rel="preload" href="{% static 'fonts/atkinson-hyperlegible/AtkinsonHyperlegible-Regular.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{% static 'fonts/atkinson-hyperlegible/AtkinsonHyperlegible-Bold.woff2' %}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=8">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=9">
     {% block css %}{% endblock %}
 </head>
 <body>
@@ -78,7 +78,7 @@
 
         <div class="a11y-bar" role="group" aria-label="Opções de acessibilidade">
             <div class="a11y-group">
-            <button type="button" class="a11y-btn" data-action="font-increase" aria-label="A+ Aumentar tamanho da fonte">A+</button>
+            <button type="button" class="a11y-btn" data-action="font-increase" aria-label="A+ Aumentar tamanho da fonte">A+</button> <!--WCAG 1.4.4-->
             <button type="button" class="a11y-btn" data-action="font-decrease" aria-label="A- Diminuir tamanho da fonte">A-</button>
             </div>
             <div class="a11y-group">
@@ -101,8 +101,10 @@
         </div>
 
         <form class="search-field" role="search" action="{{ busca_url }}" method="get">
-            <label class="sr-only" for="busca">Pesquisar cursos, tópicos e tutoriais</label>
             <span class="search-box">
+            <!-- a etiqueta fica dentro da caixa, logo antes do campo: com o span entre os dois, validadores que
+                 seguem a técnica G162 acusam a etiqueta fora do lugar --> <!--WCAG 1.3.1 e 3.3.2-->
+            <label class="sr-only" for="busca">Pesquisar cursos, tópicos e tutoriais</label>
             <input
                 type="search"
                 id="busca"
@@ -120,7 +122,7 @@
 
     </header>
 
-    <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="a11y-announcer" class="sr-only" role="status" aria-live="polite"></div> <!--WCAG 4.1.3-->
 
     {% block content %}{% endblock %}
     
@@ -144,7 +146,7 @@
       </div>
     </footer>
 
-    <script src="{% static 'js/accessibility.js' %}?v=4"></script>
+    <script src="{% static 'js/accessibility.js' %}?v=5"></script>
 <!--    <script src="{% static 'js/demo-interactions.js' %}"></script>-->
     {% block postjs %}{% endblock %}
 </body>

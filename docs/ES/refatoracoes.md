@@ -149,7 +149,6 @@ Encontradas durante esta entrega, e planejadas para a evolução do projeto:
 
 | Refatoração | Problema | Ganho |
 |---|---|---|
-| *Mover Função*: tirar a consulta à Free Dictionary API de `views.py` para um módulo `dictionary.py` | É a única integração cuja consulta fica dentro da *view* | Todas as APIs no mesmo padrão: um módulo por API, testável sozinho |
 | *Extrair Módulo*: um cliente HTTP comum | A NASA e a Wikipédia usam `urllib`, os dicionários usam `requests`, e cada módulo repete o tempo limite e a tradução dos erros. Só dois deles têm cache | Um só lugar para o tempo limite, o User-Agent, o cache e as mensagens de erro |
 | Dividir `apps/learning/tests.py` | O arquivo passou de 1.700 linhas | Testes organizados por funcionalidade, num pacote `tests/` |
 | *Renomear*: `create_user_prefences` | Erro de digitação no nome do sinal | Nome correto, fácil de encontrar |

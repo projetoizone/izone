@@ -6,8 +6,25 @@
 {% block content %}
 <main id="conteudo-principal">
   <div class="hero">
-  <h1 class="page-title">Bem-vindo ao iZone</h1>
-  <p class="lede">Sua plataforma de aprendizado acessível e inclusiva.<br>Explore nosso conteúdo adaptado para todos.</p>
+    <div class="hero-text">
+      <h1 class="page-title">Bem-vindo ao iZone</h1>
+      <p class="lede">Sua plataforma de aprendizado acessível e inclusiva.<br>Explore nosso conteúdo adaptado para todos.</p>
+    </div>
+
+    {% comment %}
+      Símbolo de acessibilidade desenhado aqui, em SVG: pega a cor do texto do tema escolhido.
+      Não recebe foco pelo Tab, porque não é clicável; o leitor de tela lê a descrição do title
+    {% endcomment %}
+    <svg class="hero-symbol" viewBox="0 0 100 100" role="img" aria-labelledby="hero-symbol-title" focusable="false"> <!--WCAG 1.1.1 e 1.4.11-->
+      <title id="hero-symbol-title">Símbolo de acessibilidade: uma pessoa de braços abertos dentro de um círculo, representando acesso para todas as pessoas</title>
+      <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="6"/>
+      <circle cx="50" cy="25" r="8" fill="currentColor"/>
+      <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 40 Q50 48 78 40"/>
+        <path d="M50 44 V62"/>
+        <path d="M40 80 L50 62 L60 80"/>
+      </g>
+    </svg>
   </div>
 
   <h2>Recursos disponíveis</h2>

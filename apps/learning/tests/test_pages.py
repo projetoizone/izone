@@ -136,3 +136,31 @@ class NavigationAndCatalogTests(TestCase):
 
         self.assertContains(response, "Leitura em voz alta integrada")
         self.assertNotContains(response, "Teclas de atalho essenciais")
+
+
+class HomeAccessibilitySymbolTests(TestCase):
+    def test_symbol_is_described_and_left_out_of_the_tab_order(self):
+        html = self.client.get(reverse("learning:home")).content.decode()
+
+        # the screen reader reads the title as the image's name; the symbol is not a control,
+        # so it must not be a Tab stop
+        self.assertRegex(
+            html,
+            r'<svg class="hero-symbol"[^>]*role="img"[^>]*aria-labelledby="hero-symbol-title"',
+        )
+        self.assertRegex(html, r'<title id="hero-symbol-title">Símbolo de acessibilidade: [^<]+</title>')
+        self.assertNotRegex(html, r'<svg class="hero-symbol"[^>]*tabindex')
+
+    def test_symbol_takes_the_theme_text_color(self):
+        html = self.client.get(reverse("learning:home")).content.decode()
+        symbol = html[html.index('<svg class="hero-symbol"') : html.index("</svg>")]
+
+        # no fixed colors: every shape uses currentColor, so it follows the six themes
+        self.assertNotRegex(symbol, r'(fill|stroke)="#')
+        self.assertIn('stroke="currentColor"', symbol)
+
+    def test_template_comment_does_not_show_on_the_page(self):
+        # {# #} only works on one line; a longer note must use {% comment %}
+        response = self.client.get(reverse("learning:home"))
+
+        self.assertNotContains(response, "{#")
