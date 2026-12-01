@@ -39,7 +39,7 @@ Cada passo mostra uma API e um recurso de acessibilidade. Use só o teclado semp
 
 **Antes de apresentar**
 
-1. Rode a aplicação. Com o `uv`, copie o `.env.example` para `.env`, preencha a `DJANGO_SECRET_KEY` e rode:
+1. Rode a aplicação. Com o `uv`, copie o `../../.env.example` para `.env`, preencha a `DJANGO_SECRET_KEY` e rode:
 
    ```sh
    uv run python manage.py migrate

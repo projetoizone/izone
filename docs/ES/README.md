@@ -48,7 +48,7 @@ Em todas as páginas, a barra de acessibilidade oferece seis temas de cores, o a
 
 ### Como executar
 
-Os passos para rodar os testes e a imagem Docker estão no [README do projeto](../README.md). Para rodar no próprio computador, copie o `.env.example` para `.env`, preencha a `DJANGO_SECRET_KEY` e rode:
+Os passos para rodar os testes e a imagem Docker estão no [README do projeto](../../README.md). Para rodar no próprio computador, copie o `../../.env.example` para `.env`, preencha a `DJANGO_SECRET_KEY` e rode:
 
 ```sh
 uv run python manage.py migrate
