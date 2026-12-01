@@ -471,12 +471,14 @@ kbd {
 }
 
 /* Página inicial: o título e a apresentação ficam num painel com um brilho na cor de destaque.
+   O brilho é uma sombra interna sobre um fundo liso, e não um gradiente: com gradiente no fundo,
+   o axe (pa11y) não consegue medir o contraste do texto e acusa erro.
    Nos temas de alto contraste e no amarelo, --accent-soft é transparente e o painel fica liso. */
 .hero {
   margin: 0 0 2.5rem; padding: 2.5rem clamp(1.25rem, 4vw, 3rem);
-  background: radial-gradient(120% 140% at 0% 0%, var(--accent-soft), transparent 60%), var(--bg-elevated);
+  background: var(--bg-elevated);
   border: var(--card-border-width) solid var(--border-subtle); border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: inset 14rem 9rem 12rem -6rem var(--accent-soft), var(--shadow-sm);
 }
 .hero .page-title { font-size: clamp(1.875rem, 4vw, 3rem); }
 .hero .lede { margin-bottom: 0; }
