@@ -10,25 +10,25 @@ Algumas refatorações vieram junto com uma correção ou uma funcionalidade nov
 
 | # | Refatoração | Onde | Pull request |
 |---|---|---|---|
-| R1 | Dividir o backend em três apps | `apps/` | #33 |
-| R2 | Extrair a validação das preferências | `apps/accounts/preferences.py` | #40 |
+| R1 | Dividir o backend em três apps | `../../apps` | #33 |
+| R2 | Extrair a validação das preferências | `../../apps/accounts/preferences.py` | #40 |
 | R3 | Reaproveitar o layout comum na página do Soletrando | `spelling/index.html` | #40 |
-| R4 | Extrair a função `focusIfLost()` | `public/js/game.js` | #43 |
-| R5 | Extrair o layout `.with-sidebar` e o espaçamento `--gutter` | `public/css/style.css` | #46 |
-| R6 | Trocar o algoritmo que monta o texto lido em voz alta | `public/js/accessibility.js` | #47 |
-| R7 | Extrair `applyTheme()` e `showTheme()` | `public/js/accessibility.js` | #48, #49 |
-| R8 | Generalizar o *mixin* de status e extrair a paginação | `apps/learning/views.py` | #52 |
-| R9 | Mover as chamadas ao Dicionário Aberto do navegador para o servidor | `apps/spelling/`, `public/js/game.js` | #53 |
-| R10 | Tirar a configuração do código | `config/settings.py` | #54, #56 |
-| R11 | Dividir o `game.js` em classes | `public/js/game.js`, `public/js/spelling/` | #55 |
+| R4 | Extrair a função `focusIfLost()` | `../../public/js/game.js` | #43 |
+| R5 | Extrair o layout `.with-sidebar` e o espaçamento `--gutter` | `../../public/css/style.css` | #46 |
+| R6 | Trocar o algoritmo que monta o texto lido em voz alta | `../../public/js/accessibility.js` | #47 |
+| R7 | Extrair `applyTheme()` e `showTheme()` | `../../public/js/accessibility.js` | #48, #49 |
+| R8 | Generalizar o *mixin* de status e extrair a paginação | `../../apps/learning/views.py` | #52 |
+| R9 | Mover as chamadas ao Dicionário Aberto do navegador para o servidor | `../../apps/spelling`, `public/js/game.js` | #53 |
+| R10 | Tirar a configuração do código | `../../config/settings.py` | #54, #56 |
+| R11 | Dividir o `game.js` em classes | `../../public/js/game.js`, `public/js/spelling/` | #55 |
 | R12 | Remover templates sem rota (*Código Morto*)| `learning/curso-detalhe.html`, `learning/tutorial-detalhe.html` e `learning/login.html` | #59 |
-| R13 | Trocar os valores soltos do CSS por variáveis de tema e reorganizar o visual | `public/css/`, templates | #64, #66, #67, #68 e #69 |
+| R13 | Trocar os valores soltos do CSS por variáveis de tema e reorganizar o visual | `../../public/css`, templates | #64, #66, #67, #68 e #69 |
 | R14 | Remover a folha de estilos sem uso do jogo (*Código Morto*) | `public/css/gameStyle.css` | #69 |
 
 ## R1. Dividir o backend em três apps
 
 - **Problema:** todo o backend ficava numa única app Django, `app/`. O jogo Soletrando, que também é da disciplina de TAPOO, ia entrar no mesmo lugar que as contas e a plataforma de estudos.
-- **Refatoração:** *Mover Função* e *Extrair Módulo*, em escala de app. O código foi dividido em `apps/accounts` (contas e preferências), `apps/learning` (a plataforma) e `apps/spelling` (o jogo), cada uma com as suas rotas, modelos, *views* e testes.
+- **Refatoração:** *Mover Função* e *Extrair Módulo*, em escala de app. O código foi dividido em `../../apps/accounts` (contas e preferências), `apps/learning` (a plataforma) e `apps/spelling` (o jogo), cada uma com as suas rotas, modelos, *views* e testes.
 - **Resultado:** cada app pode mudar sem mexer nas outras, e as rotas ficaram organizadas por área: `/learning/`, `/accounts/`, `/spelling/`.
 - **Garantia:** na época, o projeto ainda não tinha testes automáticos. Os primeiros vieram com o PR #38. A reorganização só moveu arquivos e ajustou as rotas e as configurações: 90 linhas adicionadas e 32 removidas, em 37 arquivos.
 - **Pull request:** #33 (fecha a issue #30).
@@ -36,7 +36,7 @@ Algumas refatorações vieram junto com uma correção ou uma funcionalidade nov
 ## R2. Extrair a validação das preferências
 
 - **Problema:** a validação do tema, do contraste e do tamanho da fonte estava dentro de `UpdatePreferencesView`. O cadastro também precisava validar as mesmas preferências, o que levaria a uma segunda cópia.
-- **Refatoração:** *Extrair Função*, e depois *Mover Função* para um módulo próprio: `clean_preferences()` e `update_preferences()` em `apps/accounts/preferences.py`, usadas pelas duas *views*.
+- **Refatoração:** *Extrair Função*, e depois *Mover Função* para um módulo próprio: `clean_preferences()` e `update_preferences()` em `../../apps/accounts/preferences.py`, usadas pelas duas *views*.
 - **Resultado:** uma única regra de validação para as preferências, em qualquer lugar onde elas são salvas.
 - **Garantia:** os 10 testes de `UpdatePreferencesViewTests` continuaram passando. Os novos testes do cadastro passam pela mesma função.
 - **Mudança de comportamento no mesmo PR:** o cadastro passou a guardar as preferências escolhidas antes dele. Duas mensagens de erro foram corrigidas.
@@ -98,7 +98,7 @@ Algumas refatorações vieram junto com uma correção ou uma funcionalidade nov
 ## R9. Mover as chamadas ao Dicionário Aberto do navegador para o servidor
 
 - **Problema:** o `game.js` chamava a API do Dicionário Aberto direto do navegador (`fetchJSON`, `getRandomWord`, `getWordDefinition`), enquanto o resto do site consulta as APIs pelo servidor. Os erros eram tratados de outra forma, e nada disso tinha teste.
-- **Refatoração:** *Mover Função*, entre camadas. A consulta passou para `apps/spelling/dicionario_aberto.py`, e o jogo pede a palavra da rodada à rota `/spelling/api/desafio`. Junto, as duas funções `speak()` do `game.js` viraram uma só.
+- **Refatoração:** *Mover Função*, entre camadas. A consulta passou para `../../apps/spelling/dicionario_aberto.py`, e o jogo pede a palavra da rodada à rota `/spelling/api/desafio`. Junto, as duas funções `speak()` do `game.js` viraram uma só.
 - **Resultado:** o `game.js` caiu de 439 para 338 linhas, e o jogo segue o mesmo padrão do dicionário de inglês.
 - **Garantia:** 7 testes novos (`ChallengeApiTests`) cobrem a consulta, com o Dicionário Aberto trocado por respostas falsas.
 - **Pull request:** #53.
@@ -106,7 +106,7 @@ Algumas refatorações vieram junto com uma correção ou uma funcionalidade nov
 ## R10. Tirar a configuração do código
 
 - **Problema:** a chave secreta do Django, o modo de depuração, os endereços aceitos e o banco de dados estavam escritos no `settings.py`. A chave secreta estava no repositório público, e implantar exigiria editar o código.
-- **Refatoração:** *Substituir Literal por Variável de Ambiente*, aplicando o princípio de configuração no ambiente: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS` e `DJANGO_CSRF_TRUSTED_ORIGINS` (#54), e depois `DATABASE_URL` (#56), lidos do ambiente ou de um arquivo `.env` fora do repositório.
+- **Refatoração:** *Substituir Literal por Variável de Ambiente*, aplicando o princípio de configuração no ambiente: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS` e `DJANGO_CSRF_TRUSTED_ORIGINS` (#54), e depois `DATABASE_URL` (#56), lidos do ambiente ou de um arquivo `../../.env` fora do repositório.
 - **Resultado:** nenhum segredo no código, e a mesma imagem Docker serve para qualquer ambiente.
 - **Garantia:** os testes passaram com a configuração vinda do ambiente. O CI pegou a falta da chave no seu próprio ambiente antes do merge (ver o [relatório de testes](relatorio-de-testes.md#defeitos-encontrados)).
 - **Pull requests:** #54 e #56.
@@ -114,8 +114,8 @@ Algumas refatorações vieram junto com uma correção ou uma funcionalidade nov
 ## R11. Dividir o `game.js` em classes
 
 - **Problema:** o `game.js` concentrava num só arquivo o alfabeto Braille, o desenho das células, a busca das palavras, a pontuação, a fala e a interface do jogo.
-- **Refatoração:** *Extrair Classe*, várias vezes, e o padrão *Strategy* para a pontuação. O código foi dividido em classes, cada uma num arquivo de `public/js/spelling/`: `BrailleAlphabet`, `BrailleCell` e `BrailleRenderer`; `Challenge`, `SpellingChallenge` e `ChallengeService`; `ScoringStrategy` e `FixedScoring`; `SpeechService`, `GameController`, `GameView`, `SpellingGame`, `EventEmitter` e `TextNormalizer`.
-- **Resultado:** o `game.js` caiu de 338 para 44 linhas, que só montam as peças e as ligam. As 14 classes ficam em módulos JavaScript em `public/js/spelling/`, separadas em Braille, desafios, pontuação, fala, modelo (`SpellingGame`, que avisa a interface por eventos, no padrão *Observer*) e interface (`GameView` e `GameController`). Uma nova regra de pontuação vira uma nova estratégia, sem mexer no jogo.
+- **Refatoração:** *Extrair Classe*, várias vezes, e o padrão *Strategy* para a pontuação. O código foi dividido em classes, cada uma num arquivo de `../../public/js/spelling`: `BrailleAlphabet`, `BrailleCell` e `BrailleRenderer`; `Challenge`, `SpellingChallenge` e `ChallengeService`; `ScoringStrategy` e `FixedScoring`; `SpeechService`, `GameController`, `GameView`, `SpellingGame`, `EventEmitter` e `TextNormalizer`.
+- **Resultado:** o `game.js` caiu de 338 para 44 linhas, que só montam as peças e as ligam. As 14 classes ficam em módulos JavaScript em `../../public/js/spelling`, separadas em Braille, desafios, pontuação, fala, modelo (`SpellingGame`, que avisa a interface por eventos, no padrão *Observer*) e interface (`GameView` e `GameController`). Uma nova regra de pontuação vira uma nova estratégia, sem mexer no jogo.
 - **Garantia:** os testes automáticos do Soletrando passaram no CI antes e depois. Como o JavaScript não tem testes automáticos, o jogo foi conferido no Chrome em 30/11, com o Dicionário Aberto de verdade: errar e acertar a palavra, a pontuação, a definição depois do acerto, o foco indo para "Próxima palavra" e voltando ao campo de resposta na rodada seguinte, sem erros no console. O comportamento ficou o mesmo, inclusive a função `focusIfLost()` da R4, que virou um método da `GameView`.
 - **Pull request:** #55, feito para a disciplina de TAPOO e incorporado em 30/11.
 
@@ -132,7 +132,7 @@ Algumas refatorações vieram junto com uma correção ou uma funcionalidade nov
 - **Problema:** cores de sombra, raios, larguras e espaçamentos se repetiam como números soltos em `style.css` e nas folhas de cada página. Alguns templates tinham estilos `style="…"` no HTML, que nenhum tema alcançava: as listas de filtro de tutoriais, por exemplo, ficavam com a fonte pequena do navegador. Mudar o visual exigia mexer em muitos lugares, sem saber se o conteúdo das páginas mudava junto.
 - **Refatoração:** *Substituir Número Mágico por Constante Simbólica*: cada tema ganhou variáveis para superfícies, bordas, sombras, raios e o indicador (`--surface-2`, `--border-subtle`, `--shadow`, `--radius`, `--indicator`), e as regras passaram a usá-las. *Extrair Classe*: os estilos dentro do HTML viraram classes (`filter-group`, `filter-bar`, `hero`, `card-soon`, `back-link`), e os componentes repetidos (botões, campos, cartões, etiquetas, avisos e paginação) passaram a ter uma regra só. O trabalho foi feito em cinco fases: ferramentas, superfícies e tipografia, cabeçalho e rodapé, componentes e páginas. Na última fase entrou a fonte Atkinson Hyperlegible, feita para leitores com baixa visão.
 - **Resultado:** um visual novo nos seis temas, com as cores ainda conferidas pelos testes de contraste. Os layouts de duas colunas são medidos em `rem` e voltam a uma coluna com A+, como no zoom.
-- **Garantia:** o script `scripts/page_snapshot.py` renderiza 32 páginas e guarda o texto, os títulos, os nomes dos links, botões e campos, os ids e os atributos `data-*`, que são o que o usuário e o JavaScript usam. Comparado antes e depois de cada fase, não encontrou diferença (roteiro MT-07 do [plano de testes](plano-de-testes.md)). Os testes automáticos e o pa11y-ci passaram no CI, e o roteiro MT-03 (ampliação) foi repetido em cada fase.
+- **Garantia:** o script `../../scripts/page_snapshot.py` renderiza 32 páginas e guarda o texto, os títulos, os nomes dos links, botões e campos, os ids e os atributos `data-*`, que são o que o usuário e o JavaScript usam. Comparado antes e depois de cada fase, não encontrou diferença (roteiro MT-07 do [plano de testes](plano-de-testes.md)). Os testes automáticos e o pa11y-ci passaram no CI, e o roteiro MT-03 (ampliação) foi repetido em cada fase.
 - **Mudança de comportamento junto:** na fase 5, os títulos, o menu e o rodapé, que estavam em letras maiúsculas, passaram a ter só a inicial maiúscula, porque o texto em maiúsculas é mais difícil de ler para pessoas com baixa visão ou dislexia. O script confirmou que a única diferença no texto foi entre maiúsculas e minúsculas.
 - **Pull requests:** #64 (fases 0 a 2), #66 (fase 3), #67 (fase 4), #68 (o contraste do título da página inicial no pa11y) e #69 (fase 5).
 

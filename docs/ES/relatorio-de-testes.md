@@ -20,9 +20,9 @@ Este relatório registra os testes executados até 30/11/2026, seguindo o [plano
 
 | App | Testes | O que cobrem |
 |---|---|---|
-| `apps/learning` | 112 | Páginas, estrutura para leitores de tela, temas, ampliação, leitura em voz alta, NASA, Wikipédia e dicionário de inglês |
-| `apps/accounts` | 30 | Cadastro, login, logout, perfil e preferências salvas na conta |
-| `apps/spelling` | 13 | Página do Soletrando, palavras do Dicionário Aberto e a célula Braille |
+| `../../apps/learning` | 112 | Páginas, estrutura para leitores de tela, temas, ampliação, leitura em voz alta, NASA, Wikipédia e dicionário de inglês |
+| `../../apps/accounts` | 30 | Cadastro, login, logout, perfil e preferências salvas na conta |
+| `../../apps/spelling` | 13 | Página do Soletrando, palavras do Dicionário Aberto e a célula Braille |
 
 ### Por classe
 
@@ -48,11 +48,11 @@ Medida com coverage.py, incluindo os ramos de cada `if`. Os módulos que não ap
 
 | Módulo | Linhas | Não executadas | Ramos | Ramos parciais | Cobertura |
 |---|---:|---:|---:|---:|---:|
-| `apps/learning/dictionary.py`|62 |4 |14 |2 |92% |
-| `apps/learning/nasa_images.py` | 143 | 9 | 26 | 3 | 93% |
-| `apps/learning/wikipedia.py` | 193 | 4 | 38 | 2 | 97% |
-| `apps/spelling/dicionario_aberto.py` | 44 | 0 | 12 | 1 | 98% |
-| `apps/learning/views.py` | 178 |2 | 26 | 3 | 98% |
+| `../../apps/learning/dictionary.py`|62 |4 |14 |2 |92% |
+| `../../apps/learning/nasa_images.py` | 143 | 9 | 26 | 3 | 93% |
+| `../../apps/learning/wikipedia.py` | 193 | 4 | 38 | 2 | 97% |
+| `../../apps/spelling/dicionario_aberto.py` | 44 | 0 | 12 | 1 | 98% |
+| `../../apps/learning/views.py` | 178 |2 | 26 | 3 | 98% |
 | **Total** | **767** | **13** | **130** | **7** | **98%** |
 
 As linhas não executadas são verificações defensivas contra respostas malformadas das APIs, como um número de resultados que não é um número.

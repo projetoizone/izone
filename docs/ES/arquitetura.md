@@ -26,7 +26,7 @@ A aplicação segue o MVC do jeito que o Django o organiza:
 
 - **Model:** os modelos (`models.py`) e os módulos que consultam as APIs (`nasa_images.py`, `wikipedia.py`, `dicionario_aberto.py`). Cada módulo de API devolve objetos próprios (*dataclasses*), já validados e no formato que as páginas usam, e nunca o JSON bruto da API.
 - **Controller:** as *views* do Django (`views.py`) e as rotas (`urls.py`). Uma *view* valida o pedido com um formulário, chama o modelo e escolhe o template e o status HTTP.
-- **View:** os templates (`templates/`) e os arquivos estáticos (`public/`). Os templates herdam de um layout comum, `public/html/base.html`.
+- **View:** os templates (`templates/`) e os arquivos estáticos (`../../public`). Os templates herdam de um layout comum, `public/html/base.html`.
 
 Há dois padrões de integração com as APIs:
 
@@ -100,14 +100,14 @@ flowchart LR
 
 | Pasta | Responsabilidade |
 |---|---|
-| `config/` | Configurações (lidas do ambiente ou do arquivo `.env`), rotas principais e o ponto de entrada WSGI do gunicorn |
-| `apps/accounts/` | Contas e preferências: modelos `User` e `UserPreferences`, cadastro, login, logout, a rota que salva as preferências e um *context processor* que entrega as preferências da conta a todo template |
-| `apps/learning/` | As páginas da plataforma (início, cursos, tutoriais, comunidade, perfil, acessibilidade) e as integrações com a NASA, a Wikipédia e a Free Dictionary API |
-| `apps/spelling/` | O jogo Soletrando, com as palavras do Dicionário Aberto e a escrita em Braille. Também é usado na disciplina de TAPOO |
-| `public/html/` | O layout comum `base.html`: link para pular ao conteúdo, cabeçalho com a barra de acessibilidade, menu, região de avisos para leitores de tela e rodapé |
-| `public/css/` | `style.css` com os seis temas de cores em variáveis CSS e o layout responsivo, e uma folha por página |
-| `public/js/` | `accessibility.js` (barra de acessibilidade e leitura em voz alta), `dictionary.js` e `game.js`, que monta o jogo a partir das classes de `public/js/spelling/` (Braille, desafios, pontuação, fala, modelo e interface) |
-| `prototype/` | O protótipo estático da Entrega 2, publicado no GitHub Pages. Usa o mesmo `accessibility.js` |
+| `../../config` | Configurações (lidas do ambiente ou do arquivo `../../.env`), rotas principais e o ponto de entrada WSGI do gunicorn |
+| `../../apps/accounts` | Contas e preferências: modelos `User` e `UserPreferences`, cadastro, login, logout, a rota que salva as preferências e um *context processor* que entrega as preferências da conta a todo template |
+| `../../apps/learning` | As páginas da plataforma (início, cursos, tutoriais, comunidade, perfil, acessibilidade) e as integrações com a NASA, a Wikipédia e a Free Dictionary API |
+| `../../apps/spelling` | O jogo Soletrando, com as palavras do Dicionário Aberto e a escrita em Braille. Também é usado na disciplina de TAPOO |
+| `../../public/html` | O layout comum `base.html`: link para pular ao conteúdo, cabeçalho com a barra de acessibilidade, menu, região de avisos para leitores de tela e rodapé |
+| `../../public/css` | `style.css` com os seis temas de cores em variáveis CSS e o layout responsivo, e uma folha por página |
+| `../../public/js` | `accessibility.js` (barra de acessibilidade e leitura em voz alta), `dictionary.js` e `game.js`, que monta o jogo a partir das classes de `../../public/js/spelling` (Braille, desafios, pontuação, fala, modelo e interface) |
+| `../../prototype` | O protótipo estático da Entrega 2, publicado no GitHub Pages. Usa o mesmo `accessibility.js` |
 
 ### Rotas
 
@@ -137,10 +137,10 @@ flowchart LR
 
 | API | Módulo | O que o iZone consulta | Chave | Cache |
 |---|---|---|---|---|
-| Wikipédia em português | `apps/learning/wikipedia.py` | Pesquisa (`generator=search`), texto do artigo (TextExtracts), imagem principal e seus créditos (Wikimedia Commons) | Não | 1 hora |
-| NASA Image and Video Library | `apps/learning/nasa_images.py` | Pesquisa por assunto e período (`/search`) e cada imagem com descrição, autor e centro da NASA | Não | 1 hora |
-| Free Dictionary API | `apps/learning/views.py` (`get_definition`) | Verbetes em inglês: pronúncias com áudio, classes gramaticais, definições, exemplos, sinônimos e licença | Não | Não |
-| Dicionário Aberto | `apps/spelling/dicionario_aberto.py` | Uma palavra aleatória e as suas definições em português | Não | Não |
+| Wikipédia em português | `../../apps/learning/wikipedia.py` | Pesquisa (`generator=search`), texto do artigo (TextExtracts), imagem principal e seus créditos (Wikimedia Commons) | Não | 1 hora |
+| NASA Image and Video Library | `../../apps/learning/nasa_images.py` | Pesquisa por assunto e período (`/search`) e cada imagem com descrição, autor e centro da NASA | Não | 1 hora |
+| Free Dictionary API | `../../apps/learning/views.py` (`get_definition`) | Verbetes em inglês: pronúncias com áudio, classes gramaticais, definições, exemplos, sinônimos e licença | Não | Não |
+| Dicionário Aberto | `../../apps/spelling/dicionario_aberto.py` | Uma palavra aleatória e as suas definições em português | Não | Não |
 
 As integrações seguem as mesmas regras:
 
@@ -257,11 +257,11 @@ A página `/learning/acessibilidade` documenta todos esses recursos e os atalhos
 
 ## Configuração e implantação
 
-As configurações vêm de variáveis de ambiente ou do arquivo `.env` (modelo em `.env.example`): `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS` e `DATABASE_URL`. Nenhum segredo fica no repositório.
+As configurações vêm de variáveis de ambiente ou do arquivo `../../.env` (modelo em `.env.example`): `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS` e `DATABASE_URL`. Nenhum segredo fica no repositório.
 
-O `Dockerfile` monta a imagem de produção:
+O `../../Dockerfile` monta a imagem de produção:
 
-- dependências instaladas pelo `uv.lock`, sempre as mesmas versões;
+- dependências instaladas pelo `../../uv.lock`, sempre as mesmas versões;
 - arquivos estáticos coletados na montagem e servidos comprimidos pelo WhiteNoise;
 - gunicorn rodando com um usuário sem privilégios, e o código só para leitura;
 - migrações aplicadas quando o container inicia.
