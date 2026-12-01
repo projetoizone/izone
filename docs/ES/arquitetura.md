@@ -81,7 +81,6 @@ flowchart LR
   lviews --> dict --> apidict
   lviews --> nasa --> apinasa
   lviews --> wiki --> apiwiki
-  lviews -- "requests" --> apidict
   nasa & wiki & dict --> cache
   sviews --> dicab --> apidicab
   aviews --> models --> banco
@@ -139,8 +138,8 @@ flowchart LR
 |---|---|---|---|---|
 | Wikipédia em português | `../../apps/learning/wikipedia.py` | Pesquisa (`generator=search`), texto do artigo (TextExtracts), imagem principal e seus créditos (Wikimedia Commons) | Não | 1 hora |
 | NASA Image and Video Library | `../../apps/learning/nasa_images.py` | Pesquisa por assunto e período (`/search`) e cada imagem com descrição, autor e centro da NASA | Não | 1 hora |
-| Free Dictionary API | `../../apps/learning/views.py` (`get_definition`) | Verbetes em inglês: pronúncias com áudio, classes gramaticais, definições, exemplos, sinônimos e licença | Não | Não |
-| Dicionário Aberto | `../../apps/spelling/dicionario_aberto.py` | Uma palavra aleatória e as suas definições em português | Não | Não |
+| Free Dictionary API | `../../apps/learning/views.py` (`get_definition`) | Verbetes em inglês: pronúncias com áudio, classes gramaticais, definições, exemplos, sinônimos e licença | Não | 1 hora |
+| Dicionário Aberto | `../../apps/spelling/dicionario_aberto.py` | Uma palavra aleatória e as suas definições em português | Não | 1 hora |
 
 As integrações seguem as mesmas regras:
 

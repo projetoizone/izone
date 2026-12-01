@@ -27,7 +27,7 @@ Este relatório indica, para cada prática, a classe ou o módulo em que ela foi
 | Camada | Classes |
 |---|---|
 | Utilitários | `TextNormalizer`, `EventEmitter` |
-| Braille | `BrailleCell`, `BrailleAlphabet, `BrailleRenderer` |
+| Braille | `BrailleCell`, `BrailleAlphabet`, `BrailleRenderer` |
 | Desafios | `Challenge`, `ChallengeService`, `SpellingChallenge`, `BrailleReadingChallenge` |
 | Pontuação | `ScoringStrategy`, `FixedScoring`, `StreakScoring`|
 | Voz | `SpeechService` |
@@ -88,7 +88,7 @@ JavaScript não tem interfaces, mas os contratos foram mantidos pequenos:
 
 - `SpeechService` não conhece o DOM: recebe `onStatus` e `onError` e quem decide o que mostrar é `game.js`.
 
-- `GameController` recebe `game`, `view` e `speech` já prontos.
+- `GameController` recebe `game`, `view`, `speech`, `alphabet`, `scoringFactories` e `progressController` já prontos.
 
 - O arquivo `game.js` é a raiz de composição: é o único lugar que cria as instâncias concretas e as conecta.
 
@@ -108,6 +108,7 @@ JavaScript não tem interfaces, mas os contratos foram mantidos pequenos:
 | Visão | `GameView`, `BrailleRenderer` |
 | Controlador | `GameController` |
 | Serviços | `ChallengeService`, `SpeechService` |
+| Persistência | `ProgressStore`, `LocalProgressStore`, `ApiProgressStore`|
 
 `SpellingGame` não acessa document em nenhum momento, e `GameView` não contém regra de jogo. Dentro do Braille, os dados (`BrailleAlphabet`) ficam separados do desenho (`BrailleRenderer`), o que permite mudar um sem mexer no outro.
 
@@ -119,7 +120,7 @@ JavaScript não tem interfaces, mas os contratos foram mantidos pequenos:
 
 ## 6. Reuso de código
 
-- `TextNormalizer.normalize()` concentra a normalização de texto. Antes, as mesmas chamadas de normalize e `toLocaleLowerCase("pt-BR")` eram escritas duas vezes dentro de `checkAnswer`, uma para a resposta e outra para a palavra esperada. Agora `SpellingChallenge.check()` chama o método para os dois lados.
+- `TextNormalizer.normalize()` concentra a normalização de texto. Antes, as mesmas chamadas de normalize e `toLocaleLowerCase("pt-BR")` eram escritas duas vezes dentro de `checkAnswer`, uma para a resposta e outra para a palavra esperada. Agora `SpellingChallenge.check()` e `BrailleReadingChallenge.check()` chama o método para os dois lados.
  	
 - `GameView.#focusIfLost()` é compartilhado por `focusAnswerIfLost()` e `focusNextIfLost()`.
  	

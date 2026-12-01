@@ -9,7 +9,7 @@ Ao mesmo tempo, familiares, professores e estudantes videntes frequentemente tê
 O módulo **Soletrando e Braille** (app `apps/spelling` dentro da plataforma **iZone**) atende diretamente a esses dois grupos:
 
 - **Pessoas com deficiência visual ou baixa visão:** praticam ortografia e decifração Braille com síntese de voz integrada à barra de acessibilidade (`window.izone.speak`), alto contraste, ampliação de fonte até 200%, foco gerenciado e rótulos `aria-label` que anunciam os pontos das células sem revelar a resposta antecipadamente.
-- **Educadores, familiares e estudantes que veem:** acompanham em tempo real a formação das células de 6 pontos (incluindo as 12 letras acentuadas e o `ç` da Grafia Braille para a Língua Portuguesa) e consolidam o vocabulário com definições reais do **Dicionário Aberto**.
+- **Educadores, familiares e estudantes que enxergam:** acompanham em tempo real a formação das células de 6 pontos (incluindo as 12 letras acentuadas e o `ç` da Grafia Braille para a Língua Portuguesa) e consolidam o vocabulário com definições reais do **Dicionário Aberto**.
 
 ## 2. Escopo implementado
 
