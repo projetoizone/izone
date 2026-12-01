@@ -262,7 +262,7 @@ main > p, main > section > p, main .doc-list { max-width: 72ch; }
 .a11y-group + .a11y-group { padding-left: 0.375rem; border-left: 1px solid var(--border-subtle); }
 .a11y-btn {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  min-width: 44px; min-height: 44px; /* WCAG 2.5.8 */
+  min-width: 44px; min-height: 44px; /* WCAG 2.5.5: 44x44 px (também atende o 2.5.8, que pede 24 px) */
   padding: 0 0.75rem;
   background: var(--surface-2); color: var(--text);
   border: var(--card-border-width) solid var(--border-subtle); border-radius: 10px;
