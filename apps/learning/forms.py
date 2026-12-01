@@ -56,3 +56,16 @@ class WikipediaSearchForm(forms.Form):
             "max_length": "Use no máximo 300 caracteres.",
         },
     )
+
+
+class PaisSearchForm(forms.Form):
+    q = forms.CharField(
+        label="País",
+        max_length=100,
+        help_text="O nome do país em português. Por exemplo: Brasil, Portugal, Japão.",
+        widget=forms.TextInput(attrs={"type": "search"}),
+        error_messages={
+            "required": "Digite o nome de um país para pesquisar.",
+            "max_length": "Use no máximo 100 caracteres.",
+        },
+    )

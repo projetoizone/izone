@@ -1,0 +1,58 @@
+{% extends 'learning/base.html' %}
+{% load static %}
+
+{% block title %}{% if pais %}{{ pais.nome }}{% elif error %}País indisponível{% else %}País não encontrado{% endif %} - Países{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/paises.css' %}">
+{% endblock %}
+
+{% block content %}
+<main id="conteudo-principal">
+  <p class="paises-back"><a href="{{ back_url }}">{% if back_to_results %}Voltar aos resultados{% else %}Pesquisar países{% endif %}</a></p>
+
+  {% if pais %}
+  <h1 class="page-title">{{ pais.nome }}</h1>
+  <p class="lede">{% if pais.subregiao %}{{ pais.subregiao }}{% if pais.regiao %} ({{ pais.regiao }}){% endif %}{% else %}{{ pais.regiao }}{% endif %}</p>
+
+  <div class="paises-text">
+    <nav class="paises-contents" aria-labelledby="nesta-pagina-h">
+      <h2 id="nesta-pagina-h">Nesta página</h2>
+      <ul>
+        <li><a href="#ficha">Ficha do país</a></li>
+        {% if pais.historico %}<li><a href="#historico">Histórico</a></li>{% endif %}
+      </ul>
+    </nav>
+
+    <section aria-labelledby="ficha-h">
+      <h2 id="ficha-h">Ficha do país</h2>
+
+      <dl class="paises-ficha">
+        {% for label, value in pais.ficha %}
+        <div class="paises-ficha-row">
+          <dt>{{ label }}</dt>
+          <dd>{{ value }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </section>
+
+    {% if pais.historico %}
+    <section aria-labelledby="historico-h">
+      <h2 id="historico-h">Histórico</h2>
+
+      <p>{{ pais.historico }}</p>
+    </section>
+    {% endif %}
+  </div>
+
+  <p class="paises-source">Informações do <a href="https://paises.ibge.gov.br/">Portal Países do IBGE</a>, o sistema de informações sobre países do Instituto Brasileiro de Geografia e Estatística.</p>
+  {% elif error %}
+  <h1 class="page-title">País indisponível</h1>
+  <p>{{ error }}</p>
+  {% else %}
+  <h1 class="page-title">País não encontrado</h1>
+  <p>O IBGE não tem informações para a sigla “{{ view.kwargs.sigla|upper }}”. <a href="{% url 'learning:paises' %}">Pesquise pelo nome do país</a>.</p>
+  {% endif %}
+</main>
+{% endblock %}

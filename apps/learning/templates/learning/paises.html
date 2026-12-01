@@ -1,0 +1,82 @@
+{% extends 'learning/base.html' %}
+{% load static %}
+
+{% block title %}{% if form.errors %}Erro: {% elif query %}{{ query }} - {% endif %}Países{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/paises.css' %}">
+{% endblock %}
+
+{% block content %}
+<main id="conteudo-principal">
+  <h1 class="page-title">PAÍSES</h1>
+
+  <p class="lede">Conheça os países do mundo em português: capital, região, línguas, moedas, área e história, com os dados do IBGE.</p>
+
+  <section class="card paises-search" aria-labelledby="pesquisa-h">
+    <h2 id="pesquisa-h">Pesquisar país</h2>
+
+    <form method="get" action="{% url 'learning:paises' %}" role="search" aria-label="Países" novalidate>
+      <div class="field">
+        <label for="{{ form.q.id_for_label }}">{{ form.q.label }}</label>
+        {{ form.q }}
+        <p class="field-hint" id="{{ form.q.auto_id }}_helptext">{{ form.q.help_text }}</p>
+        {% if form.q.errors %}<p class="field-error" id="{{ form.q.auto_id }}_error">{{ form.q.errors.0 }}</p>{% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary">Pesquisar</button>
+    </form>
+  </section>
+
+  {% if error %}
+  <section class="card" aria-labelledby="resultados-h">
+    <h2 id="resultados-h" tabindex="-1" autofocus>Pesquisa não concluída</h2>
+    <p>{{ error }}</p>
+  </section>
+  {% elif query %}
+  <section aria-labelledby="resultados-h">
+    <h2 id="resultados-h" tabindex="-1" autofocus>Resultados para “{{ query }}”</h2>
+    {% if suggestion %}<p>Você quis dizer <a href="{{ suggestion_url }}">{{ suggestion }}</a>?</p>{% endif %}
+
+    {% if results %}
+    <p>{{ results|length }} país{{ results|length|pluralize }} encontrado{{ results|length|pluralize }}.</p>
+
+    <ul class="paises-results">
+      {% for pais in results %}
+      <li class="card paises-result">
+        <h3><a href="{% url 'learning:pais' pais.slug %}?{{ search_query }}">{{ pais.nome }}</a></h3>
+        <p>{{ pais.regiao }}{% if pais.subregiao %} · {{ pais.subregiao }}{% endif %}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>Nenhum país encontrado. Confira a ortografia ou navegue pela lista de regiões em <a href="{% url 'learning:paises' %}">Países</a>.</p>
+    {% endif %}
+  </section>
+  {% else %}
+  <section aria-labelledby="regioes-h">
+    <h2 id="regioes-h">Todos os {{ total }} países</h2>
+
+    <nav class="paises-contents" aria-label="Regiões">
+      <ul>
+        {% for regiao, paises_da_regiao in regions %}<li><a href="#regiao-{{ forloop.counter }}">{{ regiao }}</a></li>{% endfor %}
+      </ul>
+    </nav>
+
+    {% for regiao, paises_da_regiao in regions %}
+    <section class="paises-regiao" aria-labelledby="regiao-{{ forloop.counter }}-h">
+      <h3 id="regiao-{{ forloop.counter }}-h">{{ regiao }}</h3>
+
+      <ul class="paises-lista">
+        {% for pais in paises_da_regiao %}
+        <li><a href="{% url 'learning:pais' pais.slug %}">{{ pais.nome }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <p class="paises-source">Dados do <a href="https://paises.ibge.gov.br/">Portal Países do IBGE</a>, o sistema de informações sobre países do Instituto Brasileiro de Geografia e Estatística.</p>
+</main>
+{% endblock %}

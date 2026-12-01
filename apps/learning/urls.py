@@ -19,6 +19,10 @@ urlpatterns = [
         views.WikipediaArtigoView.as_view(),
         name="wikipedia_artigo",
     ),
+
+    # Países do IBGE
+    path("cursos/paises", views.PaisesView.as_view(), name="paises"),
+    path("cursos/paises/<str:sigla>", views.PaisDetalheView.as_view(), name="pais"),
     path("tutoriais", views.TutoriaisView.as_view(), name="tutoriais"),
     path("comunidade", views.ComunidadeView.as_view(), name="comunidade"),
     path("meuperfil", views.MeuPerfilView.as_view(), name="meuperfil"),

@@ -35,6 +35,7 @@
       <h2 id="apis-busca-h">Pesquisar “{{ query }}” nas APIs integradas</h2>
       <ul class="doc-list">
         <li><a href="{% url 'learning:wikipedia' %}?q={{ query|urlencode }}">Consultar “{{ query }}” na Wikipédia em português</a></li>
+        <li><a href="{% url 'learning:paises' %}?q={{ query|urlencode }}">Consultar “{{ query }}” nos países do IBGE</a></li>
         <li><a href="{% url 'learning:astronomia' %}?q={{ query|urlencode }}">Buscar “{{ query }}” nas imagens da NASA (ideal em inglês)</a></li>
         <li><a href="{% url 'learning:dictionary' %}">Abrir o Dicionário de Inglês para pesquisar termos</a></li>
       </ul>

@@ -28,6 +28,7 @@ PAGES = (
 
 URLOPEN = "apps.learning.nasa_images.urlopen"
 WIKI_URLOPEN = "apps.learning.wikipedia.urlopen"
+IBGE_URLOPEN = "apps.learning.paises.urlopen"
 WIKI_THUMB = (
     "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/"
     "Aspen_tree_in_sunlight.jpg/250px-Aspen_tree_in_sunlight.jpg"
@@ -267,3 +268,86 @@ def dictionary_response(data, status=200):
     else:
         response.raise_for_status.return_value = None
     return response
+
+
+def ibge_country(sigla="BR", nome="Brasil", **data):
+    """A country as the IBGE Países API returns it."""
+    return {
+        "id": {
+            "M49": 76,
+            "ISO-3166-1-ALPHA-2": sigla,
+            "ISO-3166-1-ALPHA-3": sigla + "X",
+        },
+        "nome": {
+            "abreviado": nome,
+            "abreviado-EN": "Brazil",
+            "abreviado-ES": "Brasil",
+        },
+        "area": {
+            "total": "8509360,850",
+            "unidade": {
+                "nome": "quilômetros quadrados",
+                "símbolo": "km2",
+                "multiplicador": 1,
+            },
+        },
+        "localizacao": {
+            "regiao": {"id": {"M49": 19}, "nome": "América"},
+            "sub-regiao": {"id": {"M49": 419}, "nome": "América Latina e Caribe"},
+            "regiao-intermediaria": {"id": {"M49": 5}, "nome": "América do sul"},
+        },
+        "linguas": [{"id": {"ISO-639-1": "pt", "ISO-639-2": "por"}, "nome": "português"}],
+        "governo": {"capital": {"nome": "Brasília"}},
+        "unidades-monetarias": [
+            {
+                "id": {"ISO-4217-ALPHA": "BRL", "ISO-4217-NUMERICO": "986"},
+                "nome": "Real brasileiro",
+            }
+        ],
+        "historico": "Maior país da América do Sul.\n\nSegue a história do país nesta página do IBGE.",
+        **data,
+    }
+
+
+def ibge_api(*countries):
+    """A urlopen replacement that answers like the IBGE Países API."""
+
+    def urlopen(request, timeout):
+        code = urlsplit(request.full_url).path.rsplit("/", 1)[-1]
+        if not code or code == "paises":
+            body = list(countries)
+        else:
+            body = [
+                country
+                for country in countries
+                if country["id"]["ISO-3166-1-ALPHA-2"] == code.upper()
+            ]
+        return BytesIO(json.dumps(body).encode())
+
+    return urlopen
+
+
+class PaisesApiMixin:
+    def setUp(self):
+        cache.clear()
+        patcher = patch(IBGE_URLOPEN)
+        self.urlopen = patcher.start()
+        self.addCleanup(patcher.stop)
+        self.answer(ibge_country())
+
+    def answer(self, *countries):
+        self.urlopen.side_effect = ibge_api(*countries)
+
+    def requests(self):
+        calls = []
+        for call in self.urlopen.call_args_list:
+            url = call.args[0].full_url
+            self.assertTrue(
+                url.startswith("https://servicodados.ibge.gov.br/api/v1/paises")
+            )
+            self.assertIn("timeout", call.kwargs)
+            calls.append(url)
+        return calls
+
+    def requested(self):
+        return self.requests()[-1]

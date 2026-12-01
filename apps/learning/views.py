@@ -13,8 +13,8 @@ from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_GET
 
-from .forms import SpaceImageSearchForm, WikipediaSearchForm
-from . import dictionary, nasa_images, wikipedia
+from .forms import PaisSearchForm, SpaceImageSearchForm, WikipediaSearchForm
+from . import dictionary, nasa_images, paises, wikipedia
 
 
 class HomeView(TemplateView):
@@ -64,6 +64,13 @@ class CursosView(TemplateView):
             "description": "Ouça palavras em português, escreva como elas se soletram e veja cada letra em Braille.",
             "url_name": "spelling:game",
             "categories": ("idiomas", "inclusao"),
+            "difficulty": "facil",
+        },
+        {
+            "title": "Países do Mundo",
+            "description": "Fichas de 193 países em português, com dados do IBGE: capital, região, línguas, moedas, área e história.",
+            "url_name": "learning:paises",
+            "categories": ("ciencias", "enciclopedia"),
             "difficulty": "facil",
         },
     )
@@ -266,6 +273,12 @@ class BuscaView(TemplateView):
             "keywords": "wikipédia enciclopédia artigo pesquisa leitura história ciência geografia",
         },
         {
+            "title": "Países do Mundo (IBGE)",
+            "description": "Consulte capital, região, línguas, moedas, área e história de 193 países, em português.",
+            "url_name": "learning:paises",
+            "keywords": "países país geografia ibge capital região língua idioma moeda área histórico mundo",
+        },
+        {
             "title": "Dicionário de Inglês",
             "description": "Busque definições, fonética, áudio de pronúncia, sinônimos e exemplos em inglês.",
             "url_name": "learning:dictionary",
@@ -466,6 +479,77 @@ class WikipediaView(StatusFromContextMixin, TemplateView):
             f"{reverse('learning:wikipedia')}?{urlencode({'q': results.suggestion})}"
         )
         context.update(page_links("learning:wikipedia", form, page, results.pages))
+        return context
+
+
+class PaisesView(StatusFromContextMixin, TemplateView):
+    template_name = "learning/paises.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        form = PaisSearchForm(self.request.GET or None)
+        context["form"] = form
+        if form.is_bound and not form.is_valid():
+            # depois de pesquisar, o foco vai para o campo a corrigir
+            if form.errors:
+                form.fields["q"].widget.attrs["autofocus"] = True
+            return context
+
+        query = form.cleaned_data["q"] if form.is_bound else ""
+        try:
+            if query:
+                results, suggestion = paises.search(query)
+                context.update(
+                    query=query,
+                    results=results,
+                    suggestion=suggestion,
+                    suggestion_url=f"{reverse('learning:paises')}?{urlencode({'q': suggestion})}"
+                    if suggestion
+                    else "",
+                    # cada resultado leva a pesquisa junto, para o link de voltar
+                    search_query=urlencode({"q": query}),
+                )
+                return context
+        except paises.PaisesError as error:
+            context.update(error=str(error), status=502)
+            return context
+
+        try:
+            countries = paises.countries()
+        except paises.PaisesError as error:
+            context.update(error=str(error), status=502)
+            return context
+        context.update(regions=paises.regions(countries), total=len(countries))
+        return context
+
+
+class PaisDetalheView(StatusFromContextMixin, TemplateView):
+    template_name = "learning/pais.html"
+
+    def get(self, request, *args, **kwargs):
+        context = self.get_context_data(**kwargs)
+        pais = context.get("pais")
+        # siglas em maiusculas, como /cursos/paises/BR, levam ao endereco canonico
+        if pais and pais.slug != kwargs["sigla"]:
+            url = reverse("learning:pais", args=[pais.slug])
+            if request.GET:
+                url += "?" + request.GET.urlencode()
+            return redirect(url)
+        return self.render_context(context)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.update(back_link(self.request, PaisSearchForm, "learning:paises", 1))
+        try:
+            pais = paises.get_country(kwargs["sigla"])
+        except paises.PaisesError as error:
+            context.update(error=str(error), status=502)
+            return context
+        if pais is None:
+            context["status"] = 404
+            return context
+
+        context["pais"] = pais
         return context
 
 
