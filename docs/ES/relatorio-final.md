@@ -47,7 +47,7 @@ As preferências de acessibilidade (tema, tamanho do texto, velocidade da leitur
 
 | Planejado na Entrega 1 ou 2 | Entregue | Situação |
 |---|---|---|
-| Pesquisa de conteúdos educacionais | Pesquisas na Wikipédia, no acervo da NASA e no dicionário | Atendido. A pesquisa geral do cabeçalho ainda leva a uma página inexistente (defeito conhecido) |
+| Pesquisa de conteúdos educacionais | Pesquisas na Wikipédia, no acervo da NASA e no dicionário | Atendido.  |
 | Escolha da área de conhecimento | Página Cursos, com um curso por API | Atendido |
 | Conteúdos de cinco APIs: NASA APOD, Free Dictionary, Wikipédia, REST Countries e Met Museum | NASA (acervo de imagens no lugar da APOD), Free Dictionary e Wikipédia, mais o Dicionário Aberto | Parcial: três das cinco, mais uma nova. Geografia (#22) e arte (#23) ficaram para a evolução |
 | Navegação completa pelo teclado | Roteiro MT-01 em todas as páginas | Atendido |
@@ -57,7 +57,7 @@ As preferências de acessibilidade (tema, tamanho do texto, velocidade da leitur
 | Alternativas textuais para conteúdos visuais | Descrições da NASA, texto alternativo da imagem principal da Wikipédia, nome da célula Braille | Atendido |
 | Mensagens de erro e resultados acessíveis | Região `aria-live`, erros ligados a cada campo do formulário | Atendido |
 | Conta de usuário (#19) | Cadastro, login e preferências salvas | Parcial: editar e excluir a conta só pelo admin, e o progresso nos conteúdos não é gravado |
-| Testes automatizados do Django | 148 testes, 98% de cobertura, CI em cada pull request | Atendido, e ampliado com o teste da imagem Docker |
+| Testes automatizados do Django | 155 testes, 97% de cobertura, CI em cada pull request | Atendido, e ampliado com o teste da imagem Docker |
 | Hospedagem gratuita, a definir | Imagem Docker publicada a cada merge, pronta para qualquer serviço de containers | Parcial: a hospedagem ainda não foi escolhida |
 
 ### Acessibilidade: critérios da WCAG 2.2 atendidos
@@ -134,7 +134,7 @@ Os recursos que vão além da WCAG respondem ao que o levantamento com usuários
 | Implementar as histórias #22 (países) e #23 (obras de arte) | Completam as áreas de conhecimento da Entrega 1. O REST Countries v5 precisa de uma chave, e o Met Museum, da nova pesquisa `/v1.1/search` |
 | Completar a história #19 | Editar e excluir a conta pela própria plataforma e guardar o progresso nos conteúdos |
 | Testar com usuários de leitores de tela | Sessões com pessoas cegas e com baixa visão, com NVDA, Orca, VoiceOver e TalkBack |
-| Testes automáticos do JavaScript e auditoria automática de acessibilidade no CI | O JavaScript da barra de acessibilidade e do jogo só é verificado pelos roteiros manuais. Uma auditoria automática (pa11y-ci) está em desenvolvimento |
+| Testes automáticos do JavaScript e auditoria automática de acessibilidade no CI | O JavaScript da barra de acessibilidade e do jogo só é verificado pelos roteiros manuais e com auditoria automática do pa11y-ci |
 | Traduzir as descrições da NASA para o português | As descrições são o conteúdo principal da página de astronomia, e muitos usuários não leem inglês |
 | Cache compartilhado entre os processos do servidor | O cache atual fica na memória de cada processo |
 | As [refatorações planejadas](refatoracoes.md#próximas-refatorações) | Um cliente HTTP comum|

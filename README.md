@@ -1,6 +1,6 @@
 # izone
 
-A documentação do projeto (arquitetura, plano e relatório de testes, refatorações, relatório final e roteiro da apresentação) está em [`docs/`](docs/README.md).
+A documentação do projeto (arquitetura, plano e relatório de testes, refatorações, relatório final e roteiro da apresentação) está em [`docs/`](docs/ES/README.md).
 
 ## Testes
 
@@ -32,3 +32,14 @@ Com o servidor Django em execução (`uv run python manage.py runserver 127.0.0.
 ```sh
 npx pa11y-ci --config .pa11yci.json --json > pa11y-report.json
 uv run python scripts/pa11y_report.py pa11y-report.json pa11y-report
+```
+
+## Uso de Inteligência Artificial
+
+Durante o desenvolvimento e a documentação do projeto, ferramentas de Inteligência Artificial (modelos de linguagem / assistentes de código) foram utilizadas como apoio para:
+
+- Revisão de código e identificação de melhorias de acessibilidade (WCAG 2.2) e manutenibilidade;
+- Apoio na escrita e reorganização de testes automatizados e na configuração da auditoria com `pa11y-ci` no CI;
+- Revisão técnica de documentação e geração inicial de diagramas Mermaid/UML.
+
+Todas as sugestões geradas foram analisadas, adaptadas e validadas manualmente pela equipe antes da integração na branch `main`, mediante execução dos testes automatizados (`manage.py test` e `coverage`), auditoria automática (`pa11y-ci`), roteiros manuais em navegador e revisão por pull request.
