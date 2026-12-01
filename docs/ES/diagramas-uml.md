@@ -1,4 +1,4 @@
-# Diagramas UML do iZone (Projeto A)
+# Diagramas UML do iZone
 
 Este documento reúne os diagramas UML do iZone, refletindo a implementação atual na `main`.
 
