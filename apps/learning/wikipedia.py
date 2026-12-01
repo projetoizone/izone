@@ -21,7 +21,7 @@ from django.utils.html import strip_tags
 
 API_URL = "https://pt.wikipedia.org/w/api.php"
 INDEX_URL = "https://pt.wikipedia.org/w/index.php"
-USER_AGENT = "iZone/0.1 (https://github.com/projetoizone/izone)"
+USER_AGENT = "iZone/1.0 (https://github.com/projetoizone/izone)"
 PAGE_SIZE = 10
 MAX_RESULTS = 10_000  # a pesquisa nao mostra resultados alem do 10.000o
 MAX_PAGE = MAX_RESULTS // PAGE_SIZE
