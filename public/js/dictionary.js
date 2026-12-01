@@ -353,6 +353,7 @@
         const word = input.value.trim();
 
         if (!word) {
+            // campo vazio: o foco volta para ele (WCAG 2.4.3)
             input.focus();
             return;
         }

@@ -44,7 +44,7 @@
     <ul class="wiki-results">
       {% for result in results.results %}
       <li class="card wiki-result">
-        {% if result.thumbnail %}<img src="{{ result.thumbnail }}" alt="" loading="lazy">{% endif %}
+        {% if result.thumbnail %}<img src="{{ result.thumbnail }}" alt="" loading="lazy">{% endif %} <!--WCAG 1.1.1-->
         <div>
           <h3><a href="{% url 'learning:wikipedia_artigo' result.slug %}?{{ search_query }}">{{ result.title }}</a></h3>
           {% if result.description %}<p>{{ result.description }}</p>{% endif %}

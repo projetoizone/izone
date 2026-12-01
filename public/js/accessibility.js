@@ -72,6 +72,7 @@ function showTheme() {
   const select = document.querySelector('[data-action="theme"]');
   if (select) select.value = currentThemeOption(select).value;
   const contrastBtn = document.querySelector('[data-action="toggle-contrast"]');
+  // aria-pressed diz ao leitor de tela se o botao esta ligado (WCAG 4.1.2)
   if (contrastBtn) contrastBtn.setAttribute("aria-pressed", root.getAttribute("data-contrast") === "high" ? "true" : "false");
   const themeBtn = document.querySelector('[data-action="toggle-theme"]');
   if (themeBtn) themeBtn.setAttribute("aria-pressed", root.getAttribute("data-theme") === "light" ? "true" : "false");
@@ -266,7 +267,7 @@ document.addEventListener("DOMContentLoaded", () => {
       else if (selectedText) setLabel(ttsBtn, "Ouvir trecho", "Ouvir trecho selecionado");
       else setLabel(ttsBtn, "Ouvir página");
       ttsBtn.classList.toggle("is-active", state !== "idle");
-      // o botao parar some quando a leitura termina; o foco volta para o botao principal
+      // o botao parar some quando a leitura termina; o foco volta para o botao principal (WCAG 2.4.3)
       if (state === "idle" && document.activeElement === stopBtn) ttsBtn.focus();
       stopBtn.hidden = state === "idle";
     };

@@ -88,7 +88,7 @@
   --reading-text: var(--accent);
 }
 
-/* Alto contraste */
+/* Alto contraste (WCAG 1.4.6) */
 :root[data-contrast="high"] {
   color-scheme: dark;
   --bg: #000000;
@@ -109,7 +109,7 @@
   --shadow-sm: none;
   --shadow: none;
 }
-:root[data-theme="light"][data-contrast="high"] {
+:root[data-theme="light"][data-contrast="high"] { /* WCAG 1.4.6 */
   color-scheme: light;
   --bg: #ffffff;
   --bg-elevated: #ffffff;
@@ -177,6 +177,7 @@
 /* Reset */
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: calc(100% * var(--fs-step)); scroll-behavior: smooth; }
+/* quem pede menos movimento no sistema fica sem animações (WCAG 2.3.3) */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
@@ -285,6 +286,7 @@ main > p, main > section > p, main .doc-list { max-width: 72ch; }
   text-decoration-line: underline; text-decoration-thickness: 0.15em;
   text-decoration-color: var(--reading-text);
 }
+/* modo de alto contraste do Windows: o destaque da leitura continua visível (WCAG 1.4.1 e 1.4.11) */
 @media (forced-colors: active) {
   ::highlight(tts-sentence) { background-color: Highlight; color: HighlightText; }
   ::highlight(tts-word) { text-decoration-color: HighlightText; }
@@ -594,7 +596,7 @@ main { padding: 2.5rem var(--gutter) 1rem; max-width: var(--max-width); margin: 
 }
 .toast-visible { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) {
-  .toast { transition: none; }
+  .toast { transition: none; } /* WCAG 2.3.3 */
 }
 
 /* Impressão: só o conteúdo, em preto sobre branco em qualquer tema, sem cabeçalho, menu, rodapé

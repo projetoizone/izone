@@ -12,13 +12,13 @@
   <p class="space-back back-link"><a href="{{ back_url }}">{% if back_to_results %}Voltar aos resultados{% else %}Pesquisar imagens astronômicas{% endif %}</a></p>
 
   {% if image %}
-  <h1 class="page-title" lang="en">{{ image.title }}</h1>
+  <h1 class="page-title" lang="en">{{ image.title }}</h1> <!--WCAG 3.1.2-->
 
   <div class="space-layout">
   {% with shown=image.shown %}{% if shown %}
   <figure class="space-figure">
     {# o texto alternativo identifica a imagem; a descricao completa vem logo abaixo, com titulo proprio #}
-    <img src="{{ shown.url }}"{% if image.srcset %} srcset="{{ image.srcset }}" sizes="(min-width: 80rem) 72rem, 100vw"{% endif %}{% if shown.width and shown.height %} width="{{ shown.width }}" height="{{ shown.height }}"{% endif %} alt="{{ image.title }}" lang="en">
+    <img src="{{ shown.url }}"{% if image.srcset %} srcset="{{ image.srcset }}" sizes="(min-width: 80rem) 72rem, 100vw"{% endif %}{% if shown.width and shown.height %} width="{{ shown.width }}" height="{{ shown.height }}"{% endif %} alt="{{ image.title }}" lang="en"> <!--WCAG 1.1.1-->
     <figcaption>Crédito: {{ image.credit }}</figcaption>
   </figure>
   {% endif %}{% endwith %}
@@ -34,7 +34,7 @@
 
   <h2 id="descricao">Descrição da imagem</h2>
   <p class="field-hint">Texto da NASA, em inglês. O botão Ouvir página da barra de acessibilidade lê esta descrição com uma voz em inglês, se o navegador tiver uma.</p>
-  <div class="space-description" lang="en">
+  <div class="space-description" lang="en"> <!--WCAG 3.1.2-->
     {% for paragraph in image.description %}<p>{{ paragraph }}</p>{% empty %}<p>{{ image.title }}</p>{% endfor %}
   </div>
 
