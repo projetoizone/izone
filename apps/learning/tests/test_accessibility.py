@@ -51,7 +51,7 @@ class AcessibilidadeViewTests(TestCase):
         response = self.client.get(reverse("learning:home"))
 
         self.assertContains(
-            response, f'<a href="{self.url}">ACESSIBILIDADE</a>', html=True
+            response, f'<a href="{self.url}">Acessibilidade</a>', html=True
         )
 
     def test_footer_marks_the_current_page(self):
@@ -59,7 +59,7 @@ class AcessibilidadeViewTests(TestCase):
 
         self.assertContains(
             response,
-            f'<a href="{self.url}" aria-current="page">ACESSIBILIDADE</a>',
+            f'<a href="{self.url}" aria-current="page">Acessibilidade</a>',
             html=True,
         )
 

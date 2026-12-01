@@ -1,8 +1,30 @@
 /* iZone - estilos */
 
+/* Fonte Atkinson Hyperlegible, do Braille Institute, feita para leitores com baixa visão: letras
+   parecidas (I, l e 1; O e 0) têm formas diferentes. Licença SIL OFL 1.1, em
+   public/fonts/atkinson-hyperlegible/OFL.txt. Os arquivos têm só o alfabeto latino, que inclui os
+   acentos do português; outros caracteres usam a fonte do sistema. font-display: swap mostra o
+   texto na fonte do sistema enquanto a fonte carrega. */
+@font-face {
+  font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible/AtkinsonHyperlegible-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible/AtkinsonHyperlegible-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible/AtkinsonHyperlegible-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible"; font-style: italic; font-weight: 700; font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible/AtkinsonHyperlegible-BoldItalic.woff2") format("woff2");
+}
+
 /* Cores
    Cada tema define as mesmas variáveis. As cores de texto e de bordas de campos têm o contraste
-   conferido pelos testes (learning/tests.py, ThemeSelectorTests). --border-subtle e as sombras
+   conferido pelos testes (apps/learning/tests/test_accessibility.py). --border-subtle e as sombras
    só separam superfícies; nos temas de alto contraste e no amarelo elas viram bordas fortes.
    color-scheme faz as caixas de seleção, as listas e as barras de rolagem do navegador seguirem o tema. */
 :root {
@@ -29,7 +51,7 @@
   --radius-sm: 8px;
   --radius: 12px;
   --radius-lg: 16px;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --max-width: 1280px;
   --fs-step: 1; /* muda com A+ e A- */
   --gutter: min(1.5rem, 5vw); /* margem lateral: nao cresce com a fonte em telas estreitas */
@@ -296,7 +318,6 @@ main > p, main > section > p, main .doc-list { max-width: 72ch; }
 .main-nav a {
   display: inline-block; padding: 0.875rem 1rem;
   text-decoration: none; color: var(--text); font-weight: 600;
-  letter-spacing: 0.02em;
   transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 .main-nav a:hover { background: var(--accent-soft); box-shadow: inset 0 -3px 0 var(--border); }
@@ -331,7 +352,6 @@ main > p, main > section > p, main .doc-list { max-width: 72ch; }
   font-size: 1rem;
   padding: 0.875rem 1rem;
   cursor: pointer;
-  letter-spacing: 0.02em;
 }
 
 .nav-logout-btn:hover { background: var(--accent-soft); box-shadow: inset 0 -3px 0 var(--border); }
@@ -575,4 +595,25 @@ main { padding: 2.5rem var(--gutter) 1rem; max-width: var(--max-width); margin: 
 .toast-visible { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) {
   .toast { transition: none; }
+}
+
+/* Impressão: só o conteúdo, em preto sobre branco em qualquer tema, sem cabeçalho, menu, rodapé
+   e formulários de pesquisa. Os links para outros sites mostram o endereço depois do texto. */
+@media print {
+  :root, :root[data-theme], :root[data-contrast], :root[data-theme][data-contrast] {
+    color-scheme: light;
+    --bg: #ffffff; --bg-elevated: #ffffff; --bg-input: #ffffff; --surface-2: #ffffff;
+    --text: #000000; --text-muted: #333333; --link: #000000; --danger: #000000;
+    --border: #555555; --border-subtle: #999999; --indicator: #000000;
+    --accent: #000000; --accent-ink: #ffffff; --accent-soft: transparent;
+    --shadow-sm: none; --shadow: none;
+  }
+  .skip-link, .site-header, .main-nav, .site-footer, .toast, .back-link, .section-nav,
+  form[role="search"], .space-search, .wiki-search, .space-pages, .wiki-pages, .dictionary-form {
+    display: none !important;
+  }
+  main { max-width: none; padding: 0; }
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.875em; overflow-wrap: anywhere; }
+  .card, figure, .key-table tr, .wiki-contents, .space-facts > div { break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; }
 }
